@@ -1,0 +1,124 @@
+/* Menus and sidebar */
+"Check for Updates…" = "Check for Updates…";
+"Settings…" = "Settings…";
+"Fetchly Help" = "Fetchly Help";
+"Report an Issue" = "Report an Issue";
+"Downloads" = "Downloads";
+"Paste Link and Get" = "Paste Link and Get";
+"Resume All" = "Resume All";
+"Open Downloads Folder" = "Open Downloads Folder";
+"All Downloads" = "All Downloads";
+"In Progress" = "In Progress";
+"Finished" = "Finished";
+"Browse" = "Browse";
+"Find Videos" = "Find Videos";
+"General" = "General";
+"Settings" = "Settings";
+"Free and open source" = "Free and open source";
+"1 download" = "1 download";
+"%lld downloads" = "%lld downloads";
+
+/* Downloads */
+"Nothing downloading" = "Nothing downloading";
+"No finished downloads" = "No finished downloads";
+"No downloads yet" = "No downloads yet";
+"Fetchly quit while downloading. %lld paused." = "Fetchly quit while downloading. %lld paused.";
+"Install ffmpeg to save videos" = "Install ffmpeg to save videos";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video.";
+"Open in Browser" = "Open in Browser";
+"Clear Finished" = "Clear Finished";
+"Paste a video link above, or drop one on this window." = "Paste a video link above, or drop one on this window.";
+"Paste a video link, or drop one here" = "Paste a video link, or drop one here";
+"Get" = "Get";
+"Three steps to your first video" = "Three steps to your first video";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run.";
+"Install yt-dlp." = "Install yt-dlp.";
+"Install yt-dlp" = "Install yt-dlp";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Pick a quality. ffmpeg asks to install the first time you save.";
+"Install" = "Install";
+"Best" = "Best";
+"Untitled" = "Untitled";
+
+/* Jobs */
+"Waiting" = "Waiting";
+"Paused" = "Paused";
+"Failed" = "Failed";
+"Saved" = "Saved";
+"Pause" = "Pause";
+"Resume" = "Resume";
+"Try Again" = "Try Again";
+"Show in Finder" = "Show in Finder";
+"Remove" = "Remove";
+"Remove this download?" = "Remove this download?";
+"Its partial download is deleted. A finished video stays in your folder." = "Its partial download is deleted. A finished video stays in your folder.";
+"Open" = "Open";
+"Copy Link" = "Copy Link";
+"Starting…" = "Starting…";
+"Processing…" = "Processing…";
+
+/* Browser */
+"Back" = "Back";
+"Forward" = "Forward";
+"Stop" = "Stop";
+"Reload" = "Reload";
+"Enter an address or search" = "Enter an address or search";
+"Copy-protected, can't download" = "Copy-protected, can't download";
+"Open a page with a video" = "Open a page with a video";
+"No video found yet. Start playing it." = "No video found yet. Start playing it.";
+"Download Video" = "Download Video";
+"Download Video · %lld" = "Download Video · %lld";
+"Video %lld · %@" = "Video %lld · %@";
+"Reading…" = "Reading…";
+"Install yt-dlp in Downloads first." = "Install yt-dlp in Downloads first.";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in.";
+"Close" = "Close";
+
+/* Settings */
+"Appearance" = "Appearance";
+"Theme" = "Theme";
+"System" = "System";
+"Light" = "Light";
+"Dark" = "Dark";
+"At a time" = "At a time";
+"Save to" = "Save to";
+"Choose…" = "Choose…";
+"Network" = "Network";
+"Use browser sign-in" = "Use browser sign-in";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security.";
+"Built-in Browser" = "Built-in Browser";
+"Sign-ins" = "Sign-ins";
+"Clear Sign-ins…" = "Clear Sign-ins…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "Sites you sign in to under Browse stay signed in, and their downloads use that sign-in.";
+"Clear the built-in browser's sign-ins?" = "Clear the built-in browser's sign-ins?";
+"Clear" = "Clear";
+"You'll be signed out of every site, and its history and caches are cleared too." = "You'll be signed out of every site, and its history and caches are cleared too.";
+"Components" = "Components";
+"Not installed" = "Not installed";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day.";
+"Check for Updates" = "Check for Updates";
+"Pause downloads to update yt-dlp." = "Pause downloads to update yt-dlp.";
+"Wait for the current link to finish." = "Wait for the current link to finish.";
+"Check yt-dlp for a new release." = "Check yt-dlp for a new release.";
+"Updates" = "Updates";
+"Check for updates automatically" = "Check for updates automatically";
+"Check Now" = "Check Now";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install.";
+"About" = "About";
+"Version" = "Version";
+"Source code" = "Source code";
+"None" = "None";
+
+/* Store and core errors */
+"Paste a link that starts with http:// or https://." = "Paste a link that starts with http:// or https://.";
+"Updated to %@." = "Updated to %@.";
+"the latest version" = "the latest version";
+"yt-dlp is up to date." = "yt-dlp is up to date.";
+"Download of %@ failed (HTTP %lld)." = "Download of %@ failed (HTTP %lld).";
+"%@ did not match its published checksum." = "%@ did not match its published checksum.";
+"No published checksum for %@." = "No published checksum for %@.";
+"Could not unpack %@." = "Could not unpack %@.";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp returned metadata Fetchly could not read.";
+"yt-dlp took too long to read this page." = "yt-dlp took too long to read this page.";
+"yt-dlp stopped without saying why." = "yt-dlp stopped without saying why.";
+"Could not start %@: %@" = "Could not start %@: %@";

@@ -1,0 +1,124 @@
+/* Menús y barra lateral */
+"Check for Updates…" = "Buscar actualizaciones…";
+"Settings…" = "Ajustes…";
+"Fetchly Help" = "Ayuda de Fetchly";
+"Report an Issue" = "Informar de un problema";
+"Downloads" = "Descargas";
+"Paste Link and Get" = "Pegar enlace y obtener";
+"Resume All" = "Reanudar todo";
+"Open Downloads Folder" = "Abrir carpeta de descargas";
+"All Downloads" = "Todas las descargas";
+"In Progress" = "En curso";
+"Finished" = "Finalizadas";
+"Browse" = "Explorar";
+"Find Videos" = "Buscar vídeos";
+"General" = "General";
+"Settings" = "Ajustes";
+"Free and open source" = "Gratis y de código abierto";
+"1 download" = "1 descarga";
+"%lld downloads" = "%lld descargas";
+
+/* Descargas */
+"Nothing downloading" = "No hay descargas en curso";
+"No finished downloads" = "Aún no hay descargas finalizadas";
+"No downloads yet" = "Aún no hay descargas";
+"Fetchly quit while downloading. %lld paused." = "Fetchly se cerró mientras descargaba. %lld en pausa.";
+"Install ffmpeg to save videos" = "Instala ffmpeg para guardar vídeos";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg une el vídeo y el audio en un MP4 y convierte el audio a MP3. Unos 56 MB, verificado con su SHA-256. Las descargas en espera comienzan cuando esté listo.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp no puede leer este sitio. Abre la página en el navegador integrado, reproduce el vídeo y pulsa «Descargar vídeo».";
+"Open in Browser" = "Abrir en el navegador";
+"Clear Finished" = "Borrar finalizadas";
+"Paste a video link above, or drop one on this window." = "Pega un enlace de vídeo arriba o arrástralo a esta ventana.";
+"Paste a video link, or drop one here" = "Pega un enlace de vídeo o arrástralo aquí";
+"Get" = "Obtener";
+"Three steps to your first video" = "Tres pasos para tu primer vídeo";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly no incluye herramientas: las descarga la primera vez. Unos 55 MB para yt-dlp y QuickJS, verificados con su SHA-256 antes de ejecutarse.";
+"Install yt-dlp." = "Instala yt-dlp.";
+"Install yt-dlp" = "Instalar yt-dlp";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Elige una calidad. ffmpeg pedirá instalarse la primera vez que guardes.";
+"Install" = "Instalar";
+"Best" = "Mejor";
+"Untitled" = "Sin título";
+
+/* Tareas */
+"Waiting" = "En espera";
+"Paused" = "En pausa";
+"Failed" = "Fallido";
+"Saved" = "Guardado";
+"Pause" = "Pausar";
+"Resume" = "Reanudar";
+"Try Again" = "Reintentar";
+"Show in Finder" = "Mostrar en el Finder";
+"Remove" = "Eliminar";
+"Remove this download?" = "¿Eliminar esta descarga?";
+"Its partial download is deleted. A finished video stays in your folder." = "Se eliminará la descarga parcial. Un vídeo terminado permanece en tu carpeta.";
+"Open" = "Abrir";
+"Copy Link" = "Copiar enlace";
+"Starting…" = "Iniciando…";
+"Processing…" = "Procesando…";
+
+/* Navegador */
+"Back" = "Atrás";
+"Forward" = "Adelante";
+"Stop" = "Detener";
+"Reload" = "Recargar";
+"Enter an address or search" = "Introduce una dirección o busca";
+"Copy-protected, can't download" = "Protegido por DRM, no se puede descargar";
+"Open a page with a video" = "Abre una página con un vídeo";
+"No video found yet. Start playing it." = "Aún no se ha encontrado ningún vídeo. Empieza a reproducirlo.";
+"Download Video" = "Descargar vídeo";
+"Download Video · %lld" = "Descargar vídeo · %lld";
+"Video %lld · %@" = "Vídeo %lld · %@";
+"Reading…" = "Leyendo…";
+"Install yt-dlp in Downloads first." = "Instala yt-dlp primero en Descargas.";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "Introduce una dirección o busca arriba, reproduce el vídeo y pulsa «Descargar vídeo». Las sesiones iniciadas aquí se mantienen y se usan al descargar.";
+"Close" = "Cerrar";
+
+/* Ajustes */
+"Appearance" = "Apariencia";
+"Theme" = "Tema";
+"System" = "Sistema";
+"Light" = "Claro";
+"Dark" = "Oscuro";
+"At a time" = "A la vez";
+"Save to" = "Guardar en";
+"Choose…" = "Elegir…";
+"Network" = "Red";
+"Use browser sign-in" = "Usar sesión del navegador";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "Solo es necesario para vídeos de miembros o con restricción de edad. Safari necesita Acceso total al disco para Fetchly en Ajustes del Sistema → Privacidad y seguridad.";
+"Built-in Browser" = "Navegador integrado";
+"Sign-ins" = "Sesiones";
+"Clear Sign-ins…" = "Borrar sesiones…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "Las sesiones iniciadas en Explorar se mantienen y se usan al descargar.";
+"Clear the built-in browser's sign-ins?" = "¿Borrar las sesiones del navegador integrado?";
+"Clear" = "Borrar";
+"You'll be signed out of every site, and its history and caches are cleared too." = "Se cerrará la sesión en todos los sitios y también se borrarán su historial y cachés.";
+"Components" = "Componentes";
+"Not installed" = "No instalado";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "Instalados en la carpeta propia de Fetchly y verificados con SHA-256 antes de ejecutarse. yt-dlp se actualiza una vez al día.";
+"Check for Updates" = "Buscar actualizaciones";
+"Pause downloads to update yt-dlp." = "Pausa las descargas para actualizar yt-dlp.";
+"Wait for the current link to finish." = "Espera a que termine el análisis del enlace actual.";
+"Check yt-dlp for a new release." = "Comprueba si hay una nueva versión de yt-dlp.";
+"Updates" = "Actualizaciones";
+"Check for updates automatically" = "Buscar actualizaciones automáticamente";
+"Check Now" = "Comprobar ahora";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "Las actualizaciones vienen de las versiones de GitHub de este proyecto y se verifican con la clave EdDSA de Sparkle antes de instalarse.";
+"About" = "Acerca de";
+"Version" = "Versión";
+"Source code" = "Código fuente";
+"None" = "Ninguno";
+
+/* Estado y errores */
+"Paste a link that starts with http:// or https://." = "Pega un enlace que empiece por http:// o https://.";
+"Updated to %@." = "Actualizado a %@.";
+"the latest version" = "la última versión";
+"yt-dlp is up to date." = "yt-dlp está actualizado.";
+"Download of %@ failed (HTTP %lld)." = "La descarga de %@ falló (HTTP %lld).";
+"%@ did not match its published checksum." = "%@ no coincide con su suma de comprobación publicada.";
+"No published checksum for %@." = "No hay suma de comprobación publicada para %@.";
+"Could not unpack %@." = "No se pudo descomprimir %@.";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp devolvió metadatos que Fetchly no pudo leer.";
+"yt-dlp took too long to read this page." = "yt-dlp tardó demasiado en leer esta página.";
+"yt-dlp stopped without saying why." = "yt-dlp se detuvo sin indicar el motivo.";
+"Could not start %@: %@" = "No se pudo iniciar %@: %@";

@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+# Legacy binary lockfile; bun.lock (text) is the committed one.
+bun.lockb
+
+# Build outputs
+dist/
+build/
+.output/
+.astro/
+
+# IDE & Editor
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+bun-debug.log*
+
+# Runtime data
+*.tsbuildinfo
+data/
+
+# Environment files
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Void deploy state
+.void/
+.void-wrangler.jsonc
+.cloudflare/
+.wrangler/
+.tanstack/
+
+# Application specific
+uploads/
+downloads/
+secrets.json
+
+# Exported signing identity (the release p12 lives in GitHub secrets)
+*.p12
+
+# A cookie jar is a live account session
+cookies.txt
+
+# Project scaffolding
+.cta.json
+
+# Design-review snapshots (rerun /impeccable critique to rebuild)
+.impeccable/

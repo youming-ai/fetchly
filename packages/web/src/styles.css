@@ -1,0 +1,88 @@
+/* Scan only src/. Otherwise Tailwind would also scan the built client bundle
+   that the prerender pass sees, emit different CSS there, and point index.html
+   at a stylesheet hash that was never written. */
+@import "tailwindcss" source(".");
+/* Self-hosted fonts: no third-party request on every page load. */
+@import "./fonts.css";
+
+/* Dark-only page: draw native controls, scrollbars and the canvas for it. */
+:root {
+	color-scheme: dark;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* Brand-coloured selection in every region, header and footer included. */
+::selection {
+	background-color: rgb(167 139 250 / 0.3);
+}
+
+/* The micro-label: every section marker, nav item, table head and button in the
+   page uses it, so the page reads as an instrument rather than a brochure. */
+.label {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	@apply m-0;
+	background-color: #000;
+	color: var(--color-paper);
+	font-family:
+		"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+		"Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+@theme {
+	--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--color-ink: #000000;
+	--color-paper: #ededed;
+	--color-muted: #a1a1a1;
+	--color-dim: #8a8a8a;
+	--color-line: rgb(255 255 255 / 0.09);
+	--color-brand: #a78bfa;
+	--color-brand-light: #c4b5fd;
+}
+
+/* Japanese and Chinese have no spaces between words: `text-balance` splits them
+   mid-glyph, and Latin display tracking squeezes the glyphs until they touch. Each
+   heading keeps its authored break and a scale that suits denser characters. */
+:lang(ja) :is(h1, h2),
+:lang(zh) :is(h1, h2) {
+	text-wrap: wrap;
+	letter-spacing: -0.01em;
+	line-break: strict;
+}
+:lang(ja) h1,
+:lang(zh) h1 {
+	/* 10 CJK glyphs at this size still fit a 390px phone's measure. */
+	font-size: clamp(1.75rem, 8.4vw, 3.5rem);
+	line-height: 1.15;
+}
+:lang(ja) h2,
+:lang(zh) h2 {
+	font-size: clamp(1.625rem, 5vw, 2.5rem);
+	line-height: 1.25;
+}
+
+/* The label class is 11px; in CJK that is the smallest legible size, so eyebrows
+   keep their tracking but drop the uppercase-only treatment's tight fit. */
+:lang(ja) .label,
+:lang(zh) .label {
+	letter-spacing: 0.12em;
+}

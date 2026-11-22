@@ -1,0 +1,124 @@
+/* メニューとサイドバー */
+"Check for Updates…" = "アップデートを確認…";
+"Settings…" = "設定…";
+"Fetchly Help" = "Fetchly ヘルプ";
+"Report an Issue" = "問題を報告";
+"Downloads" = "ダウンロード";
+"Paste Link and Get" = "リンクを貼り付けて取得";
+"Resume All" = "すべて再開";
+"Open Downloads Folder" = "ダウンロードフォルダを開く";
+"All Downloads" = "すべてのダウンロード";
+"In Progress" = "進行中";
+"Finished" = "完了";
+"Browse" = "ブラウズ";
+"Find Videos" = "動画を探す";
+"General" = "一般";
+"Settings" = "設定";
+"Free and open source" = "無料・オープンソース";
+"1 download" = "1件のダウンロード";
+"%lld downloads" = "%lld件のダウンロード";
+
+/* ダウンロード */
+"Nothing downloading" = "ダウンロード中の項目はありません";
+"No finished downloads" = "完了したダウンロードはありません";
+"No downloads yet" = "ダウンロードはまだありません";
+"Fetchly quit while downloading. %lld paused." = "ダウンロード中にFetchlyが終了しました。%lld件が一時停止中です。";
+"Install ffmpeg to save videos" = "動画を保存するにはffmpegをインストール";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpegは動画と音声を1つのMP4にまとめ、音声をMP3に変換します。約56 MBで、実行前にSHA-256で検証されます。準備ができると待機中のダウンロードが始まります。";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlpはこのサイトを読み取れません。内蔵ブラウザでページを開き、動画を再生してから「動画を保存」をクリックしてください。";
+"Open in Browser" = "ブラウザで開く";
+"Clear Finished" = "完了した項目を消去";
+"Paste a video link above, or drop one on this window." = "上に動画リンクを貼り付けるか、このウィンドウにドロップしてください。";
+"Paste a video link, or drop one here" = "動画リンクを貼り付けるか、ここにドロップ";
+"Get" = "取得";
+"Three steps to your first video" = "最初の動画を保存する3つのステップ";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchlyはツールを同梱せず、初回使用時にダウンロードします。yt-dlpとQuickJSで約55 MB、実行前にSHA-256で検証されます。";
+"Install yt-dlp." = "yt-dlpをインストール。";
+"Install yt-dlp" = "yt-dlpをインストール";
+"Pick a quality. ffmpeg asks to install the first time you save." = "画質を選択してください。初回保存時にffmpegのインストールを求められます。";
+"Install" = "インストール";
+"Best" = "最高";
+"Untitled" = "無題";
+
+/* ジョブ */
+"Waiting" = "待機中";
+"Paused" = "一時停止中";
+"Failed" = "失敗";
+"Saved" = "保存済み";
+"Pause" = "一時停止";
+"Resume" = "再開";
+"Try Again" = "再試行";
+"Show in Finder" = "Finderで表示";
+"Remove" = "削除";
+"Remove this download?" = "このダウンロードを削除しますか？";
+"Its partial download is deleted. A finished video stays in your folder." = "未完了のダウンロードは削除されます。完了した動画はフォルダに残ります。";
+"Open" = "開く";
+"Copy Link" = "リンクをコピー";
+"Starting…" = "開始中…";
+"Processing…" = "処理中…";
+
+/* ブラウザ */
+"Back" = "戻る";
+"Forward" = "進む";
+"Stop" = "停止";
+"Reload" = "再読み込み";
+"Enter an address or search" = "アドレスを入力または検索";
+"Copy-protected, can't download" = "DRM保護のためダウンロードできません";
+"Open a page with a video" = "動画のあるページを開く";
+"No video found yet. Start playing it." = "動画はまだ見つかっていません。再生を開始してください。";
+"Download Video" = "動画を保存";
+"Download Video · %lld" = "動画を保存 · %lld";
+"Video %lld · %@" = "動画 %lld · %@";
+"Reading…" = "読み取り中…";
+"Install yt-dlp in Downloads first." = "先に「ダウンロード」でyt-dlpをインストールしてください。";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "上でアドレスを入力するか検索し、動画を再生してから「動画を保存」をクリックしてください。ここでログインしたサイトはログイン状態が保たれ、ダウンロードに使われます。";
+"Close" = "閉じる";
+
+/* 設定 */
+"Appearance" = "外観";
+"Theme" = "テーマ";
+"System" = "システム";
+"Light" = "ライト";
+"Dark" = "ダーク";
+"At a time" = "同時ダウンロード数";
+"Save to" = "保存先";
+"Choose…" = "選択…";
+"Network" = "ネットワーク";
+"Use browser sign-in" = "ブラウザのログインを使用";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "メンバー限定または年齢制限のある動画にのみ必要です。Safariを使うには、システム設定 → プライバシーとセキュリティでFetchlyにフルディスクアクセスを許可してください。";
+"Built-in Browser" = "内蔵ブラウザ";
+"Sign-ins" = "ログイン";
+"Clear Sign-ins…" = "ログインを消去…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "ブラウズでログインしたサイトはログイン状態が保たれ、ダウンロードに使われます。";
+"Clear the built-in browser's sign-ins?" = "内蔵ブラウザのログインを消去しますか？";
+"Clear" = "消去";
+"You'll be signed out of every site, and its history and caches are cleared too." = "すべてのサイトからログアウトされ、履歴とキャッシュも消去されます。";
+"Components" = "コンポーネント";
+"Not installed" = "未インストール";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "Fetchly専用フォルダにインストールされ、実行前にSHA-256で検証されます。yt-dlpは1日1回自動更新されます。";
+"Check for Updates" = "アップデートを確認";
+"Pause downloads to update yt-dlp." = "yt-dlpを更新するにはダウンロードを一時停止してください。";
+"Wait for the current link to finish." = "現在のリンクの読み取りが終わるまでお待ちください。";
+"Check yt-dlp for a new release." = "yt-dlpの新しいリリースを確認します。";
+"Updates" = "アップデート";
+"Check for updates automatically" = "自動的にアップデートを確認";
+"Check Now" = "今すぐ確認";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "アップデートはこのプロジェクトのGitHubリリースから取得され、インストール前にSparkleのEdDSAキーで検証されます。";
+"About" = "このアプリについて";
+"Version" = "バージョン";
+"Source code" = "ソースコード";
+"None" = "なし";
+
+/* 状態とエラー */
+"Paste a link that starts with http:// or https://." = "http:// または https:// で始まるリンクを貼り付けてください。";
+"Updated to %@." = "%@ に更新しました。";
+"the latest version" = "最新バージョン";
+"yt-dlp is up to date." = "yt-dlpは最新です。";
+"Download of %@ failed (HTTP %lld)." = "%@ のダウンロードに失敗しました（HTTP %lld）。";
+"%@ did not match its published checksum." = "%@ が公開されたチェックサムと一致しません。";
+"No published checksum for %@." = "%@ の公開チェックサムがありません。";
+"Could not unpack %@." = "%@ を解凍できませんでした。";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlpがFetchlyで読み取れないメタデータを返しました。";
+"yt-dlp took too long to read this page." = "yt-dlpがこのページを読み取るのに時間がかかりすぎました。";
+"yt-dlp stopped without saying why." = "yt-dlpが理由不明のまま停止しました。";
+"Could not start %@: %@" = "%@ を起動できませんでした: %@";

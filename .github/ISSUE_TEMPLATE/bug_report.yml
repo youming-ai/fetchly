@@ -1,0 +1,32 @@
+name: Bug report
+description: A link that will not download, a crash, or something that looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what Fetchly showed instead (paste the error text).
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The page or video URL, if you can share it. Only links to content you have the right to download.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Fetchly and yt-dlp versions (Settings → About and Components), and your macOS version.
+      placeholder: Fetchly 0.4.0, yt-dlp 2026.11.01, macOS 26.1
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How was it downloaded
+      options:
+        - Pasted link
+        - Built-in browser
+        - Not a download problem

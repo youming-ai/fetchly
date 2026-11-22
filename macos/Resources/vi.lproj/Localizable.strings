@@ -1,0 +1,124 @@
+/* Menu và thanh bên */
+"Check for Updates…" = "Kiểm tra cập nhật…";
+"Settings…" = "Cài đặt…";
+"Fetchly Help" = "Trợ giúp Fetchly";
+"Report an Issue" = "Báo lỗi";
+"Downloads" = "Tải xuống";
+"Paste Link and Get" = "Dán liên kết và lấy thông tin";
+"Resume All" = "Tiếp tục tất cả";
+"Open Downloads Folder" = "Mở thư mục Tải xuống";
+"All Downloads" = "Tất cả tải xuống";
+"In Progress" = "Đang thực hiện";
+"Finished" = "Đã xong";
+"Browse" = "Duyệt";
+"Find Videos" = "Tìm video";
+"General" = "Chung";
+"Settings" = "Cài đặt";
+"Free and open source" = "Miễn phí và mã nguồn mở";
+"1 download" = "1 tải xuống";
+"%lld downloads" = "%lld tải xuống";
+
+/* Tải xuống */
+"Nothing downloading" = "Không có mục nào đang tải";
+"No finished downloads" = "Chưa có mục tải xuống hoàn tất";
+"No downloads yet" = "Chưa có mục tải xuống";
+"Fetchly quit while downloading. %lld paused." = "Fetchly đã thoát khi đang tải. %lld mục đã tạm dừng.";
+"Install ffmpeg to save videos" = "Cài ffmpeg để lưu video";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg ghép video và âm thanh thành một MP4 và chuyển âm thanh sang MP3. Khoảng 56 MB, được kiểm tra bằng SHA-256. Các mục đang chờ sẽ bắt đầu khi sẵn sàng.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp không đọc được trang này. Mở trang trong trình duyệt tích hợp, phát video rồi bấm “Tải video”.";
+"Open in Browser" = "Mở trong trình duyệt";
+"Clear Finished" = "Xóa mục đã xong";
+"Paste a video link above, or drop one on this window." = "Dán liên kết video ở trên hoặc kéo thả vào cửa sổ này.";
+"Paste a video link, or drop one here" = "Dán liên kết video hoặc kéo thả vào đây";
+"Get" = "Lấy";
+"Three steps to your first video" = "Ba bước để lưu video đầu tiên";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly không đóng gói công cụ nào: chúng được tải ở lần dùng đầu tiên. Khoảng 55 MB cho yt-dlp và QuickJS, được kiểm tra bằng SHA-256 trước khi chạy.";
+"Install yt-dlp." = "Cài yt-dlp.";
+"Install yt-dlp" = "Cài yt-dlp";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Chọn chất lượng. ffmpeg sẽ được đề nghị cài ở lần lưu đầu tiên.";
+"Install" = "Cài";
+"Best" = "Tốt nhất";
+"Untitled" = "Không có tiêu đề";
+
+/* Tác vụ */
+"Waiting" = "Đang chờ";
+"Paused" = "Đã tạm dừng";
+"Failed" = "Thất bại";
+"Saved" = "Đã lưu";
+"Pause" = "Tạm dừng";
+"Resume" = "Tiếp tục";
+"Try Again" = "Thử lại";
+"Show in Finder" = "Hiện trong Finder";
+"Remove" = "Xóa";
+"Remove this download?" = "Xóa mục tải xuống này?";
+"Its partial download is deleted. A finished video stays in your folder." = "Phần tải xuống chưa hoàn tất sẽ bị xóa. Video đã xong vẫn ở trong thư mục của bạn.";
+"Open" = "Mở";
+"Copy Link" = "Sao chép liên kết";
+"Starting…" = "Đang bắt đầu…";
+"Processing…" = "Đang xử lý…";
+
+/* Trình duyệt */
+"Back" = "Quay lại";
+"Forward" = "Tiến tới";
+"Stop" = "Dừng";
+"Reload" = "Tải lại";
+"Enter an address or search" = "Nhập địa chỉ hoặc tìm kiếm";
+"Copy-protected, can't download" = "Được bảo vệ bằng DRM, không thể tải";
+"Open a page with a video" = "Mở trang có video";
+"No video found yet. Start playing it." = "Chưa tìm thấy video. Hãy bắt đầu phát.";
+"Download Video" = "Tải video";
+"Download Video · %lld" = "Tải video · %lld";
+"Video %lld · %@" = "Video %lld · %@";
+"Reading…" = "Đang đọc…";
+"Install yt-dlp in Downloads first." = "Hãy cài yt-dlp trong Tải xuống trước.";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "Nhập địa chỉ hoặc tìm kiếm ở trên, phát video rồi bấm “Tải video”. Các trang đăng nhập ở đây sẽ giữ phiên và được dùng khi tải.";
+"Close" = "Đóng";
+
+/* Cài đặt */
+"Appearance" = "Giao diện";
+"Theme" = "Chủ đề";
+"System" = "Hệ thống";
+"Light" = "Sáng";
+"Dark" = "Tối";
+"At a time" = "Cùng lúc";
+"Save to" = "Lưu vào";
+"Choose…" = "Chọn…";
+"Network" = "Mạng";
+"Use browser sign-in" = "Dùng đăng nhập trình duyệt";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "Chỉ cần cho video dành cho thành viên hoặc giới hạn độ tuổi. Safari cần quyền Truy cập toàn bộ ổ đĩa cho Fetchly trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật.";
+"Built-in Browser" = "Trình duyệt tích hợp";
+"Sign-ins" = "Đăng nhập";
+"Clear Sign-ins…" = "Xóa đăng nhập…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "Các trang đăng nhập trong Duyệt sẽ giữ phiên và được dùng khi tải.";
+"Clear the built-in browser's sign-ins?" = "Xóa đăng nhập của trình duyệt tích hợp?";
+"Clear" = "Xóa";
+"You'll be signed out of every site, and its history and caches are cleared too." = "Bạn sẽ đăng xuất khỏi mọi trang; lịch sử và bộ nhớ đệm cũng sẽ bị xóa.";
+"Components" = "Thành phần";
+"Not installed" = "Chưa cài";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "Được cài trong thư mục riêng của Fetchly và kiểm tra bằng SHA-256 trước khi chạy. yt-dlp tự cập nhật mỗi ngày một lần.";
+"Check for Updates" = "Kiểm tra cập nhật";
+"Pause downloads to update yt-dlp." = "Tạm dừng tải xuống để cập nhật yt-dlp.";
+"Wait for the current link to finish." = "Chờ liên kết hiện tại xử lý xong.";
+"Check yt-dlp for a new release." = "Kiểm tra bản phát hành mới của yt-dlp.";
+"Updates" = "Cập nhật";
+"Check for updates automatically" = "Tự động kiểm tra cập nhật";
+"Check Now" = "Kiểm tra ngay";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "Cập nhật đến từ các bản phát hành GitHub của dự án này và được kiểm tra bằng khóa EdDSA của Sparkle trước khi cài.";
+"About" = "Giới thiệu";
+"Version" = "Phiên bản";
+"Source code" = "Mã nguồn";
+"None" = "Không";
+
+/* Trạng thái và lỗi */
+"Paste a link that starts with http:// or https://." = "Dán liên kết bắt đầu bằng http:// hoặc https://.";
+"Updated to %@." = "Đã cập nhật lên %@.";
+"the latest version" = "phiên bản mới nhất";
+"yt-dlp is up to date." = "yt-dlp đã là bản mới nhất.";
+"Download of %@ failed (HTTP %lld)." = "Tải %@ thất bại (HTTP %lld).";
+"%@ did not match its published checksum." = "%@ không khớp với checksum đã công bố.";
+"No published checksum for %@." = "Không có checksum đã công bố cho %@.";
+"Could not unpack %@." = "Không thể giải nén %@.";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp trả về siêu dữ liệu mà Fetchly không đọc được.";
+"yt-dlp took too long to read this page." = "yt-dlp mất quá nhiều thời gian để đọc trang này.";
+"yt-dlp stopped without saying why." = "yt-dlp đã dừng mà không nêu lý do.";
+"Could not start %@: %@" = "Không thể khởi chạy %@: %@";

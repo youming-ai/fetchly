@@ -1,0 +1,124 @@
+/* 選單與側邊欄 */
+"Check for Updates…" = "檢查更新…";
+"Settings…" = "設定…";
+"Fetchly Help" = "Fetchly 說明";
+"Report an Issue" = "回報問題";
+"Downloads" = "下載";
+"Paste Link and Get" = "貼上連結並解析";
+"Resume All" = "全部繼續";
+"Open Downloads Folder" = "開啟下載項目檔案夾";
+"All Downloads" = "所有下載";
+"In Progress" = "進行中";
+"Finished" = "已完成";
+"Browse" = "瀏覽";
+"Find Videos" = "尋找影片";
+"General" = "一般";
+"Settings" = "設定";
+"Free and open source" = "免費且開源";
+"1 download" = "1 個下載";
+"%lld downloads" = "%lld 個下載";
+
+/* 下載 */
+"Nothing downloading" = "沒有正在下載的項目";
+"No finished downloads" = "尚無已完成的下載";
+"No downloads yet" = "尚無下載";
+"Fetchly quit while downloading. %lld paused." = "Fetchly 結束時有下載未完成，%lld 個已暫停。";
+"Install ffmpeg to save videos" = "安裝 ffmpeg 以儲存影片";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg 會將影片與音訊合併為一個 MP4，並將音訊轉換為 MP3。約 56 MB，執行前會校驗 SHA-256。等待中的下載會在安裝完成後自動開始。";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp 無法讀取此網站。請在內建瀏覽器中開啟頁面、播放影片，然後按一下「下載影片」。";
+"Open in Browser" = "在瀏覽器中開啟";
+"Clear Finished" = "清除已完成";
+"Paste a video link above, or drop one on this window." = "在上方貼上影片連結，或將連結拖入此視窗。";
+"Paste a video link, or drop one here" = "貼上影片連結，或拖放到這裡";
+"Get" = "解析";
+"Three steps to your first video" = "三步儲存你的第一支影片";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly 不綁定任何工具，首次使用時會下載。yt-dlp 與 QuickJS 約 55 MB，執行前會校驗 SHA-256。";
+"Install yt-dlp." = "安裝 yt-dlp。";
+"Install yt-dlp" = "安裝 yt-dlp";
+"Pick a quality. ffmpeg asks to install the first time you save." = "選擇畫質。首次儲存時會提示安裝 ffmpeg。";
+"Install" = "安裝";
+"Best" = "最佳";
+"Untitled" = "無標題";
+
+/* 任務 */
+"Waiting" = "等待中";
+"Paused" = "已暫停";
+"Failed" = "失敗";
+"Saved" = "已儲存";
+"Pause" = "暫停";
+"Resume" = "繼續";
+"Try Again" = "重試";
+"Show in Finder" = "在 Finder 中顯示";
+"Remove" = "移除";
+"Remove this download?" = "移除此下載？";
+"Its partial download is deleted. A finished video stays in your folder." = "未完成的下載會被刪除；已完成的影片會保留在你的檔案夾中。";
+"Open" = "開啟";
+"Copy Link" = "複製連結";
+"Starting…" = "正在開始…";
+"Processing…" = "正在處理…";
+
+/* 瀏覽器 */
+"Back" = "上一頁";
+"Forward" = "下一頁";
+"Stop" = "停止";
+"Reload" = "重新載入";
+"Enter an address or search" = "輸入網址或搜尋";
+"Copy-protected, can't download" = "受 DRM 保護，無法下載";
+"Open a page with a video" = "開啟含有影片的網頁";
+"No video found yet. Start playing it." = "尚未找到影片。請先播放影片。";
+"Download Video" = "下載影片";
+"Download Video · %lld" = "下載影片 · %lld";
+"Video %lld · %@" = "影片 %lld · %@";
+"Reading…" = "正在讀取…";
+"Install yt-dlp in Downloads first." = "請先在「下載」中安裝 yt-dlp。";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "在上方輸入網址或搜尋、播放影片，然後按一下「下載影片」。在這裡登入過的網站會保持登入狀態，下載時會沿用該登入資訊。";
+"Close" = "關閉";
+
+/* 設定 */
+"Appearance" = "外觀";
+"Theme" = "主題";
+"System" = "跟隨系統";
+"Light" = "淺色";
+"Dark" = "深色";
+"At a time" = "同時下載數";
+"Save to" = "儲存到";
+"Choose…" = "選擇…";
+"Network" = "網路";
+"Use browser sign-in" = "使用瀏覽器登入狀態";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "僅會員或年齡限制影片需要。Safari 需要在「系統設定」→「隱私權與安全性」中為 Fetchly 開啟全磁碟取用權限。";
+"Built-in Browser" = "內建瀏覽器";
+"Sign-ins" = "登入狀態";
+"Clear Sign-ins…" = "清除登入狀態…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "在「瀏覽」中登入的網站會保持登入狀態，下載時會沿用該登入資訊。";
+"Clear the built-in browser's sign-ins?" = "清除內建瀏覽器的登入狀態？";
+"Clear" = "清除";
+"You'll be signed out of every site, and its history and caches are cleared too." = "你會登出所有網站，其歷史記錄與快取也會被清除。";
+"Components" = "元件";
+"Not installed" = "未安裝";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "安裝在 Fetchly 專屬檔案夾中，執行前會校驗 SHA-256。yt-dlp 每天自動更新一次。";
+"Check for Updates" = "檢查更新";
+"Pause downloads to update yt-dlp." = "請暫停下載後再更新 yt-dlp。";
+"Wait for the current link to finish." = "請等待目前連結解析完成。";
+"Check yt-dlp for a new release." = "檢查 yt-dlp 是否有新版本。";
+"Updates" = "更新";
+"Check for updates automatically" = "自動檢查更新";
+"Check Now" = "立即檢查";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "更新來自本專案的 GitHub Releases，安裝前會校驗 Sparkle 的 EdDSA 金鑰。";
+"About" = "關於";
+"Version" = "版本";
+"Source code" = "原始碼";
+"None" = "無";
+
+/* 狀態與錯誤 */
+"Paste a link that starts with http:// or https://." = "請貼上以 http:// 或 https:// 開頭的連結。";
+"Updated to %@." = "已更新至 %@。";
+"the latest version" = "最新版本";
+"yt-dlp is up to date." = "yt-dlp 已是最新版本。";
+"Download of %@ failed (HTTP %lld)." = "下載 %@ 失敗（HTTP %lld）。";
+"%@ did not match its published checksum." = "%@ 與發佈的校驗值不符。";
+"No published checksum for %@." = "找不到 %@ 的公開校驗值。";
+"Could not unpack %@." = "無法解壓縮 %@。";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp 傳回了 Fetchly 無法讀取的中繼資料。";
+"yt-dlp took too long to read this page." = "yt-dlp 讀取此頁面逾時。";
+"yt-dlp stopped without saying why." = "yt-dlp 已停止，但未說明原因。";
+"Could not start %@: %@" = "無法啟動 %@：%@";

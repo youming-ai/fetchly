@@ -1,0 +1,124 @@
+/* 菜单与侧栏 */
+"Check for Updates…" = "检查更新…";
+"Settings…" = "设置…";
+"Fetchly Help" = "Fetchly 帮助";
+"Report an Issue" = "报告问题";
+"Downloads" = "下载";
+"Paste Link and Get" = "粘贴链接并解析";
+"Resume All" = "全部继续";
+"Open Downloads Folder" = "打开“下载”文件夹";
+"All Downloads" = "全部下载";
+"In Progress" = "进行中";
+"Finished" = "已完成";
+"Browse" = "浏览";
+"Find Videos" = "查找视频";
+"General" = "通用";
+"Settings" = "设置";
+"Free and open source" = "免费且开源";
+"1 download" = "1 个下载";
+"%lld downloads" = "%lld 个下载";
+
+/* 下载 */
+"Nothing downloading" = "没有正在下载的任务";
+"No finished downloads" = "暂无已完成的下载";
+"No downloads yet" = "还没有下载";
+"Fetchly quit while downloading. %lld paused." = "Fetchly 退出时有下载未完成，%lld 个已暂停。";
+"Install ffmpeg to save videos" = "安装 ffmpeg 以保存视频";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg 会把视频和音频合并为一个 MP4，并把音频转换为 MP3。约 56 MB，运行前会校验 SHA-256。等待中的下载会在安装完成后自动开始。";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp 无法读取此网站。请在内置浏览器中打开页面，播放视频，然后点按“下载视频”。";
+"Open in Browser" = "在浏览器中打开";
+"Clear Finished" = "清除已完成";
+"Paste a video link above, or drop one on this window." = "在上方粘贴视频链接，或将链接拖入此窗口。";
+"Paste a video link, or drop one here" = "粘贴视频链接，或拖放到这里";
+"Get" = "解析";
+"Three steps to your first video" = "三步保存你的第一个视频";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly 不捆绑任何工具，首次使用时会下载。yt-dlp 和 QuickJS 约 55 MB，运行前会校验 SHA-256。";
+"Install yt-dlp." = "安装 yt-dlp。";
+"Install yt-dlp" = "安装 yt-dlp";
+"Pick a quality. ffmpeg asks to install the first time you save." = "选择画质。首次保存时会提示安装 ffmpeg。";
+"Install" = "安装";
+"Best" = "最佳";
+"Untitled" = "无标题";
+
+/* 任务 */
+"Waiting" = "等待中";
+"Paused" = "已暂停";
+"Failed" = "失败";
+"Saved" = "已保存";
+"Pause" = "暂停";
+"Resume" = "继续";
+"Try Again" = "重试";
+"Show in Finder" = "在访达中显示";
+"Remove" = "移除";
+"Remove this download?" = "移除此下载？";
+"Its partial download is deleted. A finished video stays in your folder." = "未完成的下载会被删除；已完成的视频会保留在你的文件夹中。";
+"Open" = "打开";
+"Copy Link" = "复制链接";
+"Starting…" = "正在开始…";
+"Processing…" = "正在处理…";
+
+/* 浏览器 */
+"Back" = "后退";
+"Forward" = "前进";
+"Stop" = "停止";
+"Reload" = "重新载入";
+"Enter an address or search" = "输入网址或搜索";
+"Copy-protected, can't download" = "受 DRM 保护，无法下载";
+"Open a page with a video" = "打开包含视频的网页";
+"No video found yet. Start playing it." = "还没有发现视频。请先播放视频。";
+"Download Video" = "下载视频";
+"Download Video · %lld" = "下载视频 · %lld";
+"Video %lld · %@" = "视频 %lld · %@";
+"Reading…" = "正在读取…";
+"Install yt-dlp in Downloads first." = "请先在“下载”中安装 yt-dlp。";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "在上方输入网址或搜索，播放视频，然后点按“下载视频”。在这里登录过的网站会保持登录状态，下载时会沿用该登录信息。";
+"Close" = "关闭";
+
+/* 设置 */
+"Appearance" = "外观";
+"Theme" = "主题";
+"System" = "跟随系统";
+"Light" = "浅色";
+"Dark" = "深色";
+"At a time" = "同时下载数";
+"Save to" = "保存到";
+"Choose…" = "选择…";
+"Network" = "网络";
+"Use browser sign-in" = "使用浏览器登录状态";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "仅会员或年龄限制视频需要。Safari 需要在“系统设置”→“隐私与安全性”中为 Fetchly 开启完全磁盘访问权限。";
+"Built-in Browser" = "内置浏览器";
+"Sign-ins" = "登录状态";
+"Clear Sign-ins…" = "清除登录状态…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "在“浏览”中登录的网站会保持登录状态，下载时会沿用该登录信息。";
+"Clear the built-in browser's sign-ins?" = "清除内置浏览器的登录状态？";
+"Clear" = "清除";
+"You'll be signed out of every site, and its history and caches are cleared too." = "你会退出所有网站，其历史记录和缓存也会被清除。";
+"Components" = "组件";
+"Not installed" = "未安装";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "安装在 Fetchly 专属文件夹中，运行前会校验 SHA-256。yt-dlp 每天自动更新一次。";
+"Check for Updates" = "检查更新";
+"Pause downloads to update yt-dlp." = "请暂停下载后再更新 yt-dlp。";
+"Wait for the current link to finish." = "请等待当前链接解析完成。";
+"Check yt-dlp for a new release." = "检查 yt-dlp 是否有新版本。";
+"Updates" = "更新";
+"Check for updates automatically" = "自动检查更新";
+"Check Now" = "立即检查";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "更新来自本项目的 GitHub Releases，安装前会校验 Sparkle 的 EdDSA 密钥。";
+"About" = "关于";
+"Version" = "版本";
+"Source code" = "源代码";
+"None" = "无";
+
+/* 状态与错误 */
+"Paste a link that starts with http:// or https://." = "请粘贴以 http:// 或 https:// 开头的链接。";
+"Updated to %@." = "已更新到 %@。";
+"the latest version" = "最新版本";
+"yt-dlp is up to date." = "yt-dlp 已是最新版本。";
+"Download of %@ failed (HTTP %lld)." = "下载 %@ 失败（HTTP %lld）。";
+"%@ did not match its published checksum." = "%@ 与发布的校验值不匹配。";
+"No published checksum for %@." = "未找到 %@ 的公开校验值。";
+"Could not unpack %@." = "无法解压 %@。";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp 返回了 Fetchly 无法读取的元数据。";
+"yt-dlp took too long to read this page." = "yt-dlp 读取此页面超时。";
+"yt-dlp stopped without saying why." = "yt-dlp 已停止，但没有说明原因。";
+"Could not start %@: %@" = "无法启动 %@：%@";

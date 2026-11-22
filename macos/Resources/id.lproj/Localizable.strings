@@ -1,0 +1,124 @@
+/* Menu dan bilah samping */
+"Check for Updates…" = "Periksa pembaruan…";
+"Settings…" = "Pengaturan…";
+"Fetchly Help" = "Bantuan Fetchly";
+"Report an Issue" = "Laporkan masalah";
+"Downloads" = "Unduhan";
+"Paste Link and Get" = "Tempel tautan dan ambil";
+"Resume All" = "Lanjutkan semua";
+"Open Downloads Folder" = "Buka folder Unduhan";
+"All Downloads" = "Semua unduhan";
+"In Progress" = "Sedang berjalan";
+"Finished" = "Selesai";
+"Browse" = "Jelajahi";
+"Find Videos" = "Cari video";
+"General" = "Umum";
+"Settings" = "Pengaturan";
+"Free and open source" = "Gratis dan open source";
+"1 download" = "1 unduhan";
+"%lld downloads" = "%lld unduhan";
+
+/* Unduhan */
+"Nothing downloading" = "Tidak ada unduhan yang berjalan";
+"No finished downloads" = "Belum ada unduhan selesai";
+"No downloads yet" = "Belum ada unduhan";
+"Fetchly quit while downloading. %lld paused." = "Fetchly keluar saat mengunduh. %lld dijeda.";
+"Install ffmpeg to save videos" = "Instal ffmpeg untuk menyimpan video";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg menggabungkan video dan audio menjadi satu MP4 dan mengonversi audio ke MP3. Sekitar 56 MB, diperiksa dengan SHA-256. Unduhan yang menunggu akan dimulai setelah siap.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp tidak dapat membaca situs ini. Buka halaman di browser bawaan, putar video, lalu klik “Unduh video”.";
+"Open in Browser" = "Buka di browser";
+"Clear Finished" = "Hapus yang selesai";
+"Paste a video link above, or drop one on this window." = "Tempel tautan video di atas atau seret ke jendela ini.";
+"Paste a video link, or drop one here" = "Tempel tautan video atau seret ke sini";
+"Get" = "Ambil";
+"Three steps to your first video" = "Tiga langkah untuk video pertama Anda";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly tidak menyertakan alat apa pun: alat diunduh saat pertama kali digunakan. Sekitar 55 MB untuk yt-dlp dan QuickJS, diperiksa dengan SHA-256 sebelum dijalankan.";
+"Install yt-dlp." = "Instal yt-dlp.";
+"Install yt-dlp" = "Instal yt-dlp";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Pilih kualitas. ffmpeg akan diminta dipasang saat pertama kali menyimpan.";
+"Install" = "Instal";
+"Best" = "Terbaik";
+"Untitled" = "Tanpa judul";
+
+/* Tugas */
+"Waiting" = "Menunggu";
+"Paused" = "Dijeda";
+"Failed" = "Gagal";
+"Saved" = "Tersimpan";
+"Pause" = "Jeda";
+"Resume" = "Lanjutkan";
+"Try Again" = "Coba lagi";
+"Show in Finder" = "Tampilkan di Finder";
+"Remove" = "Hapus";
+"Remove this download?" = "Hapus unduhan ini?";
+"Its partial download is deleted. A finished video stays in your folder." = "Unduhan yang belum selesai akan dihapus. Video yang sudah selesai tetap ada di folder Anda.";
+"Open" = "Buka";
+"Copy Link" = "Salin tautan";
+"Starting…" = "Memulai…";
+"Processing…" = "Memproses…";
+
+/* Browser */
+"Back" = "Kembali";
+"Forward" = "Maju";
+"Stop" = "Berhenti";
+"Reload" = "Muat ulang";
+"Enter an address or search" = "Masukkan alamat atau cari";
+"Copy-protected, can't download" = "Dilindungi DRM, tidak dapat diunduh";
+"Open a page with a video" = "Buka halaman berisi video";
+"No video found yet. Start playing it." = "Belum ada video yang ditemukan. Mulai putar videonya.";
+"Download Video" = "Unduh video";
+"Download Video · %lld" = "Unduh video · %lld";
+"Video %lld · %@" = "Video %lld · %@";
+"Reading…" = "Membaca…";
+"Install yt-dlp in Downloads first." = "Instal yt-dlp di Unduhan terlebih dahulu.";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "Masukkan alamat atau cari di atas, putar video, lalu klik “Unduh video”. Login yang dilakukan di sini tetap aktif dan digunakan saat mengunduh.";
+"Close" = "Tutup";
+
+/* Pengaturan */
+"Appearance" = "Tampilan";
+"Theme" = "Tema";
+"System" = "Sistem";
+"Light" = "Terang";
+"Dark" = "Gelap";
+"At a time" = "Sekaligus";
+"Save to" = "Simpan ke";
+"Choose…" = "Pilih…";
+"Network" = "Jaringan";
+"Use browser sign-in" = "Gunakan login browser";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "Hanya diperlukan untuk video khusus anggota atau dengan batas usia. Safari memerlukan Akses Disk Penuh untuk Fetchly di Pengaturan Sistem → Privasi & Keamanan.";
+"Built-in Browser" = "Browser bawaan";
+"Sign-ins" = "Login";
+"Clear Sign-ins…" = "Hapus login…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "Login yang dilakukan di Jelajahi tetap aktif dan digunakan saat mengunduh.";
+"Clear the built-in browser's sign-ins?" = "Hapus login browser bawaan?";
+"Clear" = "Hapus";
+"You'll be signed out of every site, and its history and caches are cleared too." = "Anda akan keluar dari semua situs; riwayat dan cache juga akan dihapus.";
+"Components" = "Komponen";
+"Not installed" = "Belum terpasang";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "Dipasang di folder khusus Fetchly dan diperiksa dengan SHA-256 sebelum dijalankan. yt-dlp diperbarui secara otomatis sekali sehari.";
+"Check for Updates" = "Periksa pembaruan";
+"Pause downloads to update yt-dlp." = "Jeda unduhan untuk memperbarui yt-dlp.";
+"Wait for the current link to finish." = "Tunggu pemrosesan tautan saat ini selesai.";
+"Check yt-dlp for a new release." = "Periksa rilis baru yt-dlp.";
+"Updates" = "Pembaruan";
+"Check for updates automatically" = "Periksa pembaruan secara otomatis";
+"Check Now" = "Periksa sekarang";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "Pembaruan berasal dari rilis GitHub proyek ini dan diperiksa dengan kunci EdDSA Sparkle sebelum dipasang.";
+"About" = "Tentang";
+"Version" = "Versi";
+"Source code" = "Kode sumber";
+"None" = "Tidak ada";
+
+/* Status dan kesalahan */
+"Paste a link that starts with http:// or https://." = "Tempel tautan yang dimulai dengan http:// atau https://.";
+"Updated to %@." = "Diperbarui ke %@.";
+"the latest version" = "versi terbaru";
+"yt-dlp is up to date." = "yt-dlp sudah yang terbaru.";
+"Download of %@ failed (HTTP %lld)." = "Unduhan %@ gagal (HTTP %lld).";
+"%@ did not match its published checksum." = "%@ tidak cocok dengan checksum yang dipublikasikan.";
+"No published checksum for %@." = "Tidak ada checksum yang dipublikasikan untuk %@.";
+"Could not unpack %@." = "Tidak dapat mengekstrak %@.";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp mengembalikan metadata yang tidak dapat dibaca Fetchly.";
+"yt-dlp took too long to read this page." = "yt-dlp terlalu lama membaca halaman ini.";
+"yt-dlp stopped without saying why." = "yt-dlp berhenti tanpa memberi alasan.";
+"Could not start %@: %@" = "Tidak dapat memulai %@: %@";

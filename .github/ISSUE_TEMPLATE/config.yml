@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/youming-ai/fetchly/security/advisories/new
+    about: Report security issues privately, not as a public issue.
+  - name: A site yt-dlp cannot read
+    url: https://github.com/yt-dlp/yt-dlp/issues
+    about: If yt-dlp itself fails on the link from the command line too, the fix belongs upstream.

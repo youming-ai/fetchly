@@ -1,0 +1,124 @@
+/* 메뉴 및 사이드바 */
+"Check for Updates…" = "업데이트 확인…";
+"Settings…" = "설정…";
+"Fetchly Help" = "Fetchly 도움말";
+"Report an Issue" = "문제 보고";
+"Downloads" = "다운로드";
+"Paste Link and Get" = "링크 붙여넣고 가져오기";
+"Resume All" = "모두 재개";
+"Open Downloads Folder" = "다운로드 폴더 열기";
+"All Downloads" = "모든 다운로드";
+"In Progress" = "진행 중";
+"Finished" = "완료됨";
+"Browse" = "둘러보기";
+"Find Videos" = "동영상 찾기";
+"General" = "일반";
+"Settings" = "설정";
+"Free and open source" = "무료 오픈 소스";
+"1 download" = "다운로드 1개";
+"%lld downloads" = "다운로드 %lld개";
+
+/* 다운로드 */
+"Nothing downloading" = "다운로드 중인 항목이 없습니다";
+"No finished downloads" = "완료된 다운로드가 없습니다";
+"No downloads yet" = "아직 다운로드가 없습니다";
+"Fetchly quit while downloading. %lld paused." = "다운로드 중 Fetchly가 종료되었습니다. %lld개가 일시 정지되었습니다.";
+"Install ffmpeg to save videos" = "동영상을 저장하려면 ffmpeg 설치";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg는 동영상과 오디오를 하나의 MP4로 합치고 오디오를 MP3로 변환합니다. 약 56MB이며 실행 전에 SHA-256으로 확인합니다. 준비되면 대기 중인 다운로드가 시작됩니다.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp가 이 사이트를 읽을 수 없습니다. 내장 브라우저에서 페이지를 열고 동영상을 재생한 다음 ‘동영상 저장’을 클릭하세요.";
+"Open in Browser" = "브라우저에서 열기";
+"Clear Finished" = "완료된 항목 지우기";
+"Paste a video link above, or drop one on this window." = "위에 동영상 링크를 붙여넣거나 이 창에 끌어다 놓으세요.";
+"Paste a video link, or drop one here" = "동영상 링크를 붙여넣거나 여기에 놓기";
+"Get" = "가져오기";
+"Three steps to your first video" = "첫 동영상을 저장하는 세 단계";
+"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly는 도구를 포함하지 않으며 처음 사용할 때 다운로드합니다. yt-dlp와 QuickJS에 약 55MB, 실행 전에 SHA-256으로 확인합니다.";
+"Install yt-dlp." = "yt-dlp를 설치하세요.";
+"Install yt-dlp" = "yt-dlp 설치";
+"Pick a quality. ffmpeg asks to install the first time you save." = "화질을 선택하세요. 처음 저장할 때 ffmpeg 설치를 요청합니다.";
+"Install" = "설치";
+"Best" = "최고";
+"Untitled" = "제목 없음";
+
+/* 작업 */
+"Waiting" = "대기 중";
+"Paused" = "일시 정지됨";
+"Failed" = "실패";
+"Saved" = "저장됨";
+"Pause" = "일시 정지";
+"Resume" = "재개";
+"Try Again" = "다시 시도";
+"Show in Finder" = "Finder에서 보기";
+"Remove" = "제거";
+"Remove this download?" = "이 다운로드를 제거할까요?";
+"Its partial download is deleted. A finished video stays in your folder." = "미완성 다운로드는 삭제됩니다. 완료된 동영상은 폴더에 남습니다.";
+"Open" = "열기";
+"Copy Link" = "링크 복사";
+"Starting…" = "시작 중…";
+"Processing…" = "처리 중…";
+
+/* 브라우저 */
+"Back" = "뒤로";
+"Forward" = "앞으로";
+"Stop" = "중지";
+"Reload" = "새로고침";
+"Enter an address or search" = "주소 입력 또는 검색";
+"Copy-protected, can't download" = "DRM으로 보호되어 다운로드할 수 없습니다";
+"Open a page with a video" = "동영상이 있는 페이지 열기";
+"No video found yet. Start playing it." = "아직 동영상을 찾지 못했습니다. 재생을 시작하세요.";
+"Download Video" = "동영상 저장";
+"Download Video · %lld" = "동영상 저장 · %lld";
+"Video %lld · %@" = "동영상 %lld · %@";
+"Reading…" = "읽는 중…";
+"Install yt-dlp in Downloads first." = "먼저 ‘다운로드’에서 yt-dlp를 설치하세요.";
+"Enter an address or search above, play the video, then click Download Video. Sites you sign in to here stay signed in, and their downloads use that sign-in." = "위에 주소를 입력하거나 검색하고 동영상을 재생한 다음 ‘동영상 저장’을 클릭하세요. 여기서 로그인한 사이트는 로그인 상태가 유지되며 다운로드에 사용됩니다.";
+"Close" = "닫기";
+
+/* 설정 */
+"Appearance" = "모양";
+"Theme" = "테마";
+"System" = "시스템";
+"Light" = "라이트";
+"Dark" = "다크";
+"At a time" = "동시 다운로드";
+"Save to" = "저장 위치";
+"Choose…" = "선택…";
+"Network" = "네트워크";
+"Use browser sign-in" = "브라우저 로그인 사용";
+"Only needed for members-only or age-restricted videos. Safari needs Full Disk Access for Fetchly in System Settings → Privacy & Security." = "멤버 전용 또는 연령 제한 동영상에만 필요합니다. Safari는 시스템 설정 → 개인정보 보호 및 보안에서 Fetchly에 전체 디스크 접근 권한이 필요합니다.";
+"Built-in Browser" = "내장 브라우저";
+"Sign-ins" = "로그인";
+"Clear Sign-ins…" = "로그인 지우기…";
+"Sites you sign in to under Browse stay signed in, and their downloads use that sign-in." = "둘러보기에서 로그인한 사이트는 로그인 상태가 유지되며 다운로드에 사용됩니다.";
+"Clear the built-in browser's sign-ins?" = "내장 브라우저의 로그인을 지울까요?";
+"Clear" = "지우기";
+"You'll be signed out of every site, and its history and caches are cleared too." = "모든 사이트에서 로그아웃되며 기록과 캐시도 지워집니다.";
+"Components" = "구성 요소";
+"Not installed" = "설치되지 않음";
+"Installed in Fetchly's own folder and checked against a SHA-256 before they run. yt-dlp updates itself once a day." = "Fetchly 전용 폴더에 설치되며 실행 전에 SHA-256으로 확인합니다. yt-dlp는 하루에 한 번 자동 업데이트됩니다.";
+"Check for Updates" = "업데이트 확인";
+"Pause downloads to update yt-dlp." = "yt-dlp를 업데이트하려면 다운로드를 일시 정지하세요.";
+"Wait for the current link to finish." = "현재 링크 분석이 끝날 때까지 기다리세요.";
+"Check yt-dlp for a new release." = "yt-dlp의 새 릴리스를 확인합니다.";
+"Updates" = "업데이트";
+"Check for updates automatically" = "자동으로 업데이트 확인";
+"Check Now" = "지금 확인";
+"Updates come from this project's GitHub releases and are checked against Sparkle's EdDSA key before they install." = "업데이트는 이 프로젝트의 GitHub 릴리스에서 제공되며 설치 전에 Sparkle의 EdDSA 키로 확인합니다.";
+"About" = "정보";
+"Version" = "버전";
+"Source code" = "소스 코드";
+"None" = "없음";
+
+/* 상태 및 오류 */
+"Paste a link that starts with http:// or https://." = "http:// 또는 https://로 시작하는 링크를 붙여넣으세요.";
+"Updated to %@." = "업데이트 완료: %@";
+"the latest version" = "최신 버전";
+"yt-dlp is up to date." = "yt-dlp가 최신 상태입니다.";
+"Download of %@ failed (HTTP %lld)." = "%@ 다운로드에 실패했습니다(HTTP %lld).";
+"%@ did not match its published checksum." = "%@의 체크섬이 공개된 값과 일치하지 않습니다.";
+"No published checksum for %@." = "%@의 공개 체크섬이 없습니다.";
+"Could not unpack %@." = "%@의 압축을 풀 수 없습니다.";
+"yt-dlp returned metadata Fetchly could not read." = "yt-dlp가 Fetchly에서 읽을 수 없는 메타데이터를 반환했습니다.";
+"yt-dlp took too long to read this page." = "yt-dlp가 이 페이지를 읽는 데 너무 오래 걸렸습니다.";
+"yt-dlp stopped without saying why." = "yt-dlp가 이유를 밝히지 않고 중지되었습니다.";
+"Could not start %@: %@" = "%@ 시작 실패: %@";
