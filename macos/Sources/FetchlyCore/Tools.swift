@@ -12,7 +12,6 @@ public enum AppPaths {
 	/// moves the finished file into the download folder.
 	public static let partials = support.appendingPathComponent("partials", isDirectory: true)
 	public static let jobs = support.appendingPathComponent("downloads.json")
-	/// The built-in browser's cookies, exported for yt-dlp before each browser download.
 	/// Creates `url` and re-asserts 0700, which `createDirectory` skips for existing dirs.
 	public static func ensurePrivateDirectory(_ url: URL) {
 		try? FileManager.default.createDirectory(
@@ -25,8 +24,11 @@ public enum AppPaths {
 	public static func browserCookieJar(_ id: UUID = UUID()) -> URL {
 		support.appendingPathComponent("browser-cookies-\(id.uuidString).txt")
 	}
-	/// The single jar older builds wrote; removed on launch.
-	public static let legacyBrowserCookies = support.appendingPathComponent("browser-cookies.txt")
+	/// Every jar on disk.
+	public static func browserCookieJars() -> [URL] {
+		(try? FileManager.default.contentsOfDirectory(at: support, includingPropertiesForKeys: nil))?
+			.filter { $0.lastPathComponent.hasPrefix("browser-cookies") } ?? []
+	}
 
 	/// yt-dlp's unpacked macOS build: a launcher next to `_internal`, which starts
 	/// faster than the one-file build because nothing is extracted on each run.
@@ -71,8 +73,8 @@ public enum Component: Sendable, Hashable, CaseIterable {
 }
 
 /// One external program Fetchly runs. Nothing is bundled in the app: each tool is
-/// downloaded on first launch, checked against a SHA-256 before it is made
-/// executable, and kept in Application Support, where yt-dlp can update itself.
+/// downloaded once the user agrees, checked against a SHA-256 before it is made
+/// executable, and kept in Application Support.
 struct ToolSpec: Sendable {
 	enum Unpack: Sendable, Equatable {
 		/// The download is the binary itself.
@@ -102,12 +104,12 @@ private func gh(_ repo: String, _ asset: String) -> URL {
 	URL(string: "https://github.com/\(repo)/releases/latest/download/\(asset)")!
 }
 
-// ponytail: ffmpeg is pinned (the build server publishes no checksums); bump the
+// ffmpeg is pinned (the build server publishes no checksums); bump the
 // URL and hashes together when a newer ffmpeg is needed.
 private let ffmpegBase = "https://ffmpeg.martin-riedl.de/download/macos/arm64/1789931890_\(Tools.ffmpegVersion)"
 private let ffmpegSHA = "c8ed4c4e6978a03c485edbfe4e0a5dc2380f8a30bba5150531b31b094492d924"
 private let ffprobeSHA = "fcbe839537485eaee7a7a8bc5cbc0f90d53617e80943e8a5b2e31cb851197ea6"
-// ponytail: QuickJS-ng is pinned like ffmpeg (its checksums are only in the GitHub API,
+// QuickJS-ng is pinned like ffmpeg (its checksums are only in the GitHub API,
 // which rate-limits); yt-dlp needs 0.12.0 or later to stay fast.
 private let quickJSURL = "https://github.com/quickjs-ng/quickjs/releases/download/v\(Tools.quickJSVersion)/qjs-darwin-arm64"
 private let quickJSSHA = "91fe89916d3b0a6c01c4dc8382a99c3c1fd91ecfc214aa81ca051902bcce590d"
@@ -161,9 +163,12 @@ public enum Tools {
 
 	/// At most once a day, since site extractors break as sites change. Offline,
 	/// nothing changes.
+	public static var isYtDlpUpdateDue: Bool {
+		Date().timeIntervalSince1970 - UserDefaults.standard.double(forKey: lastUpdateKey) > 86_400
+	}
+
 	public static func updateYtDlpIfDue() async {
-		guard Date().timeIntervalSince1970 - UserDefaults.standard.double(forKey: lastUpdateKey) > 86_400
-		else { return }
+		guard isYtDlpUpdateDue else { return }
 		_ = try? await updateYtDlp()
 	}
 
@@ -211,8 +216,12 @@ public enum Tools {
 		let program = spec.unpack == .folder
 			? staged.appendingPathComponent(spec.executable.lastPathComponent) : staged
 		try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: program.path)
-		_ = try? FileManager.default.removeItem(at: spec.destination)
-		try FileManager.default.moveItem(at: staged, to: spec.destination)
+		// One swap, so a failure leaves the old tool in place rather than none.
+		if FileManager.default.fileExists(atPath: spec.destination.path) {
+			_ = try FileManager.default.replaceItemAt(spec.destination, withItemAt: staged)
+		} else {
+			try FileManager.default.moveItem(at: staged, to: spec.destination)
+		}
 		try expected.write(to: installedHash(spec), atomically: true, encoding: .utf8)
 	}
 

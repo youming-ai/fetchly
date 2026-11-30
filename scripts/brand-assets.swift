@@ -1,14 +1,11 @@
-// Renders the brand images that are not the logo itself:
-//   packages/web/public/og.png   (1200×630 social card)
-//   macos/AppIcon.png            (1024 app icon: the mark on a dark glass tile)
+// Renders the brand images from packages/web/public/logo.svg (the fox mark):
+//   packages/web/public/logo192.png, logo512.png   (web app icons)
+//   packages/web/public/og.png                      (1200×630 social card)
+//   macos/AppIcon.png                               (1024 app icon: the mark on a white tile)
 //
 //   swift scripts/brand-assets.swift      # from the repository root
 //
-// The mark is packages/web/public/logo.svg redrawn path for path below: macOS
-// rasterises the SVG's mask at 64 px, which leaves the play triangle jagged when
-// scaled up. Change both together.
-//
-// ponytail: the app icon is a flat PNG, not a layered Icon Composer `.icon` (that needs
+// shortcut: the app icon is a flat PNG, not a layered Icon Composer `.icon` (that needs
 // Xcode's actool), so macOS shows it without the system's dynamic glass lighting.
 import AppKit
 
@@ -39,72 +36,18 @@ func render(_ path: String, _ width: Int, _ height: Int, _ draw: (CGContext) -> 
 	print("Wrote \(path)")
 }
 
-/// logo.svg's mark in `rect` (its 64-unit box), with a soft shadow.
-func drawMark(_ ctx: CGContext, in rect: CGRect, shadow: CGColor? = color(0x0B0630, 0.7)) {
-	func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
-	func linear(_ path: CGPath, _ colors: [CGColor], _ locations: [CGFloat]?, _ from: CGPoint, _ to: CGPoint) {
-		ctx.saveGState()
-		ctx.addPath(path)
-		ctx.clip()
-		ctx.drawLinearGradient(
-			gradient(colors, locations), start: from, end: to,
-			options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
-		)
-		ctx.restoreGState()
-	}
-	/// A polygon filled and stroked `width` wide with round joins, as the SVG draws it.
-	func rounded(_ points: [CGPoint], _ width: CGFloat) -> CGPath {
-		let path = CGMutablePath()
-		path.addLines(between: points)
-		path.closeSubpath()
-		return path.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 10).union(path)
-	}
+/// logo.svg, which AppKit draws as vectors at any size.
+let mark = NSImage(contentsOf: URL(fileURLWithPath: "\(web)/logo.svg"))!
 
-	let scale = rect.width / 64
+/// The mark in `rect` (its 64-unit box), with an optional soft shadow.
+func drawMark(_ ctx: CGContext, in rect: CGRect, shadow: CGColor? = nil) {
 	ctx.saveGState()
-	ctx.translateBy(x: rect.minX, y: rect.maxY)
-	ctx.scaleBy(x: scale, y: -scale)
 	if let shadow {
+		let scale = rect.width / 64
 		ctx.setShadow(offset: CGSize(width: 0, height: -2.4 * scale), blur: 4.8 * scale, color: shadow)
 	}
 	ctx.beginTransparencyLayer(auxiliaryInfo: nil)
-
-	linear(
-		CGPath(ellipseIn: CGRect(x: 4, y: 39.5, width: 21, height: 21), transform: nil),
-		[color(0x6F8CFF), color(0x2F52FF)], nil, point(0, 38), point(0, 62)
-	)
-	linear(
-		rounded([point(15, 13), point(50, 31), point(15, 40)], 17),
-		[color(0x5A3DF7), color(0xA35CF7), color(0x8B4CF4)], [0, 0.65, 1], point(8, 8), point(58, 38)
-	)
-	linear(
-		rounded([point(17, 17), point(41, 29.5), point(17, 37)], 5),
-		[color(0x2A1A9E), color(0x4B2EE6)], nil, point(14, 16), point(38, 42)
-	)
-	// The play triangle: a hole in the SVG, white as in logo512.png.
-	ctx.addPath(rounded([point(25, 19.5), point(37.5, 26.5), point(25, 33.5)], 5))
-	ctx.setFillColor(color(0xFFFFFF))
-	ctx.fillPath()
-
-	var tilt = CGAffineTransform(translationX: 35, y: 50).rotated(by: -27 * .pi / 180)
-		.translatedBy(x: -35, y: -50)
-	linear(
-		CGPath(
-			roundedRect: CGRect(x: 15, y: 41, width: 40, height: 18), cornerWidth: 9, cornerHeight: 9,
-			transform: &tilt
-		),
-		[color(0x3A24D8), color(0x5A2EE8)], nil, point(18, 58), point(52, 38)
-	)
-	ctx.addPath(rounded(
-		[
-			point(30.5, 39), point(35.5, 39), point(35.5, 46), point(39.5, 46), point(33, 53),
-			point(26.5, 46), point(30.5, 46),
-		],
-		1.6
-	))
-	ctx.setFillColor(color(0xFFFFFF))
-	ctx.fillPath()
-
+	mark.draw(in: rect)
 	ctx.endTransparencyLayer()
 	ctx.restoreGState()
 }
@@ -118,7 +61,7 @@ let markInk: CGRect = {
 		hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
 	)!
 	NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
-	drawMark(NSGraphicsContext.current!.cgContext, in: CGRect(x: 0, y: 0, width: size, height: size), shadow: nil)
+	drawMark(NSGraphicsContext.current!.cgContext, in: CGRect(x: 0, y: 0, width: size, height: size))
 	NSGraphicsContext.current = nil
 	var (minX, minY, maxX, maxY) = (size, size, 0, 0)
 	for y in 0..<size {
@@ -144,6 +87,12 @@ func markBox(center: CGPoint, side: CGFloat) -> CGRect {
 	)
 }
 
+for size in [192, 512] {
+	render("\(web)/logo\(size).png", size, size) { ctx in
+		drawMark(ctx, in: CGRect(x: 0, y: 0, width: size, height: size))
+	}
+}
+
 func font(_ file: String, family: String, size: CGFloat, weight: NSFont.Weight) -> NSFont {
 	CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: "\(web)/fonts/\(file)") as CFURL, .process, nil)
 	let descriptor = NSFontDescriptor(fontAttributes: [.family: family])
@@ -152,7 +101,7 @@ func font(_ file: String, family: String, size: CGFloat, weight: NSFont.Weight) 
 }
 
 // The app icon: on Apple's 1024 grid (824 wide, 100 in), a white tile faintly lit by
-// the brand blue-violet, the mark, a glass sheen over the top and a rim light.
+// the brand violet, the fox, a glass sheen over the top and a rim light.
 render("macos/AppIcon.png", 1024, 1024) { ctx in
 	let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
 	let tilePath = CGPath(roundedRect: tile, cornerWidth: 186, cornerHeight: 186, transform: nil)
@@ -184,7 +133,7 @@ render("macos/AppIcon.png", 1024, 1024) { ctx in
 	ctx.restoreGState()
 
 	// Centred a touch high: the shadow below adds visual weight.
-	drawMark(ctx, in: markBox(center: CGPoint(x: 512, y: 520), side: 560), shadow: color(0x3A24D8, 0.28))
+	drawMark(ctx, in: markBox(center: CGPoint(x: 512, y: 520), side: 560), shadow: color(0x8A2A0C, 0.25))
 
 	ctx.saveGState()
 	ctx.addPath(tilePath)
@@ -219,7 +168,7 @@ render("\(web)/og.png", 1200, 630) { ctx in
 		endCenter: CGPoint(x: 1180, y: 620), endRadius: 660, options: []
 	)
 
-	drawMark(ctx, in: markBox(center: CGPoint(x: 600, y: 470), side: 92), shadow: nil)
+	drawMark(ctx, in: markBox(center: CGPoint(x: 600, y: 470), side: 92))
 
 	func centered(_ text: String, y: CGFloat, font: NSFont, hex: UInt32) {
 		let line = NSAttributedString(

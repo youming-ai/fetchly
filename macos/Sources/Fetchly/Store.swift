@@ -81,7 +81,14 @@ final class Store {
 	var deferredLink: String?
 	/// A pasted page yt-dlp could not read: the built-in browser may still find its video.
 	var unreadablePage: URL?
-	var pending: MediaInfo?
+	/// Dropping an unpicked browser stream deletes the cookie jar exported for it.
+	var pending: MediaInfo? {
+		didSet {
+			guard pending == nil else { return }
+			if let jar = pendingBrowser?.cookies { try? FileManager.default.removeItem(at: jar) }
+			pendingBrowser = nil
+		}
+	}
 
 	var folder: URL {
 		didSet { UserDefaults.standard.set(folder.path, forKey: "folder") }
@@ -116,9 +123,21 @@ final class Store {
 		cookies = UserDefaults.standard.string(forKey: "cookies").flatMap(CookieBrowser.init) ?? .none
 		appearance = UserDefaults.standard.string(forKey: "appearance").flatMap(Appearance.init) ?? .system
 		maxRunning = UserDefaults.standard.object(forKey: "maxRunning") as? Int ?? 2
-		jobs = (try? JSONDecoder().decode([Job].self, from: Data(contentsOf: AppPaths.jobs))) ?? []
-		// Older builds kept one jar for every stream.
-		try? FileManager.default.removeItem(at: AppPaths.legacyBrowserCookies)
+		do {
+			jobs = try JSONDecoder().decode([Job].self, from: Data(contentsOf: AppPaths.jobs))
+		} catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+		} catch {
+			// The next save would overwrite a list this build cannot read; keep it aside.
+			let aside = AppPaths.support.appendingPathComponent(
+				"downloads-unreadable-\(Int(Date().timeIntervalSince1970)).json"
+			)
+			try? FileManager.default.moveItem(at: AppPaths.jobs, to: aside)
+		}
+		// A jar no job holds is a sign-in left behind by a probe the app quit during.
+		let kept = Set(jobs.compactMap { $0.browser?.cookies?.lastPathComponent })
+		for jar in AppPaths.browserCookieJars() where !kept.contains(jar.lastPathComponent) {
+			try? FileManager.default.removeItem(at: jar)
+		}
 
 		// Nothing is running at launch: a job the app quit during waits for Resume.
 		for index in jobs.indices where jobs[index].state == .running || jobs[index].state == .queued {
@@ -152,9 +171,12 @@ final class Store {
 		}
 	}
 
+	/// The app exits right after this, before `terminate`'s delayed SIGKILL would fire,
+	/// so every run, including ones already stopping, is killed now.
 	private func stopEverything() {
-		for run in runs.values { run.stop() }
+		for run in Array(runs.values) + Array(stopping.values) { run.kill() }
 		runs.removeAll()
+		stopping.removeAll()
 		for index in jobs.indices where jobs[index].state == .running || jobs[index].state == .queued {
 			jobs[index].state = .paused
 		}
@@ -168,6 +190,16 @@ final class Store {
 		ytDlpVersion = await Tools.ytDlpVersion()
 		await probeDeferredLink()
 		pump()
+	}
+
+	/// The daily check for an app left open for days: run before a probe, only while
+	/// no yt-dlp is running, since the update replaces its folder.
+	private func updateIfDue() async {
+		guard !updating, !isDownloading, stopping.isEmpty, Tools.isYtDlpUpdateDue else { return }
+		updating = true
+		await Tools.updateYtDlpIfDue()
+		ytDlpVersion = await Tools.ytDlpVersion()
+		updating = false
 	}
 
 	/// A manual yt-dlp update; only between downloads, since it replaces yt-dlp's folder.
@@ -227,6 +259,9 @@ final class Store {
 	/// Reads `link` with yt-dlp. A stream from the built-in browser is fetched as that
 	/// browser (its cookies must be exported first) and titled after its page.
 	func probe(_ link: String, browser: BrowserContext? = nil, thumbnail: URL? = nil) async {
+		// The jar exported for this stream lives only as long as the stream is pending.
+		var keptJar = false
+		defer { if !keptJar, let jar = browser?.cookies { try? FileManager.default.removeItem(at: jar) } }
 		let url = link.trimmingCharacters(in: .whitespacesAndNewlines)
 		guard let parsed = URL(string: url), ["http", "https"].contains(parsed.scheme?.lowercased()) else {
 			probeError = String(localized: "Paste a link that starts with http:// or https://.")
@@ -239,10 +274,11 @@ final class Store {
 		}
 		guard !probing else { return }
 		probing = true
+		defer { probing = false }
+		await updateIfDue()
 		probeError = nil
 		unreadablePage = nil
 		pending = nil
-		defer { probing = false }
 		do {
 			var info = try await Engine.probe(
 				url, options: EngineOptions(cookies: cookies, browser: liveBrowserContext(browser))
@@ -251,8 +287,9 @@ final class Store {
 				info.title = browser.title
 				info.thumbnail = info.thumbnail ?? thumbnail
 			}
-			pendingBrowser = browser
 			pending = info
+			pendingBrowser = browser
+			keptJar = true
 		} catch {
 			probeError = error.localizedDescription
 			if browser == nil { unreadablePage = parsed }
@@ -267,6 +304,7 @@ final class Store {
 			),
 			at: 0
 		)
+		pendingBrowser = nil  // the job owns the jar now
 		pending = nil
 		save()
 		pump()
@@ -318,7 +356,8 @@ final class Store {
 	func remove(_ id: UUID) {
 		guard let index = jobs.firstIndex(where: { $0.id == id }) else { return }
 		let partials = jobs[index].partials
-		let run = stop(id)
+		// A job paused a moment ago is still exiting; its partials must outlive it too.
+		let run = stop(id) ?? stopping[id]
 		launchPaused.remove(id)
 		discardCookieJar(for: jobs[index])
 		jobs.remove(at: index)
@@ -388,7 +427,7 @@ final class Store {
 		do {
 			let run = try DownloadRun(
 				pageURL: job.pageURL, choice: job.choice, folder: job.folder, partials: job.partials,
-				// ponytail: a resumed browser job reuses the last exported cookies; export
+				// shortcut: a resumed browser job reuses the last exported cookies; export
 				// again here if sites start expiring them between pause and resume.
 				options: EngineOptions(cookies: cookies, browser: liveBrowserContext(job.browser))
 			)

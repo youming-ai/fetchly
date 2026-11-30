@@ -35,8 +35,6 @@ public struct BrowserContext: Codable, Sendable, Equatable, Hashable {
 public struct EngineOptions: Sendable {
 	public var cookies: CookieBrowser
 	public var browser: BrowserContext?
-	/// The exported jar, or nil when there is none to read. Passed in rather than probed
-	/// from disk so the arguments stay a pure function of the options.
 	public init(cookies: CookieBrowser, browser: BrowserContext? = nil) {
 		self.cookies = cookies
 		self.browser = browser
@@ -44,6 +42,9 @@ public struct EngineOptions: Sendable {
 
 	var common: [String] {
 		var args = [
+			// A user's own yt-dlp config (--download-archive, --exec, -o) would change
+			// what every job does and break the `[fetchly-file]` contract.
+			"--ignore-config",
 			"--no-playlist", "--playlist-items", "1",
 			"--ffmpeg-location", AppPaths.bin.path,
 			"--js-runtimes", "quickjs:\(AppPaths.quickJS.path)",
@@ -113,24 +114,32 @@ public enum Engine {
 	}
 }
 
-/// `title` as literal output-template text: `%` escaped, no path separators or control
-/// characters (a newline would forge a second `[fetchly-file]` line), at most 150 chars.
+/// `title` as literal output-template text: `%` and `$` escaped (yt-dlp expands `$VAR`
+/// in `-o`, so a title like `$TMPDIR` would leave the download folder), no path
+/// separators or control characters (a newline would forge a second `[fetchly-file]`
+/// line), and at most 150 UTF-8 bytes like `%(title).150B`, so a CJK title still fits
+/// a 255-byte file name.
 func literalTitle(_ title: String) -> String {
 	let stripped = String(
 		title.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }
 	)
 	let clean = stripped.trimmingCharacters(in: .whitespacesAndNewlines)
 		.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: "-")
-	return String((clean.isEmpty ? "video" : clean).prefix(150)).replacingOccurrences(of: "%", with: "%%")
+	var short = ""
+	for character in clean.isEmpty ? "video" : clean {
+		guard short.utf8.count + character.utf8.count <= 150 else { break }
+		short.append(character)
+	}
+	return short.replacingOccurrences(of: "%", with: "%%").replacingOccurrences(of: "$", with: "$$")
 }
 
-/// `cookies` as a Netscape cookie file, the format `yt-dlp --cookies` reads.
 /// A field with a tab or newline would forge a row for another domain.
 func jarField(_ value: String) -> String {
 	value.replacingOccurrences(of: "\t", with: " ").replacingOccurrences(of: "\n", with: " ")
 		.replacingOccurrences(of: "\r", with: " ")
 }
 
+/// `cookies` as a Netscape cookie file, the format `yt-dlp --cookies` reads.
 public func netscapeCookieFile(_ cookies: [HTTPCookie]) -> String {
 	var lines = ["# Netscape HTTP Cookie File"]
 	for cookie in cookies {
@@ -215,6 +224,9 @@ public final class DownloadRun: Sendable {
 
 	public func stop() { child.terminate() }
 
+	/// Stops at once; the partial files still resume.
+	public func kill() { child.killNow() }
+
 	/// Returns once yt-dlp and everything it started have exited.
-	public func exited() async { _ = await child.wait() }
+	public func exited() async { await child.groupExited() }
 }

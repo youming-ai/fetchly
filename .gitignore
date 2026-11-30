@@ -7,7 +7,6 @@ bun.lockb
 dist/
 build/
 .output/
-.astro/
 
 # IDE & Editor
 .vscode/
@@ -26,7 +25,6 @@ bun-debug.log*
 
 # Runtime data
 *.tsbuildinfo
-data/
 
 # Environment files
 .env
@@ -34,17 +32,9 @@ data/
 !.env.example
 .dev.vars
 
-# Void deploy state
-.void/
-.void-wrangler.jsonc
 .cloudflare/
 .wrangler/
 .tanstack/
-
-# Application specific
-uploads/
-downloads/
-secrets.json
 
 # Exported signing identity (the release p12 lives in GitHub secrets)
 *.p12

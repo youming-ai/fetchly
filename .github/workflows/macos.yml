@@ -53,6 +53,9 @@ jobs:
     needs: test
     runs-on: macos-15
     timeout-minutes: 30
+    # The signing and Sparkle keys live in this environment, which waits for a
+    # maintainer's approval, so pushing a tag alone cannot read them.
+    environment: release
     permissions:
       contents: write
     steps:
@@ -65,6 +68,16 @@ jobs:
           SIGNING_P12_BASE64: ${{ secrets.SIGNING_P12_BASE64 }}
           SIGNING_P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
       - run: VERSION="${GITHUB_REF_NAME#v}" macos/scripts/bundle.sh
+      - name: Check the release certificate
+        # Another certificate, even under the same name, changes the app's designated
+        # requirement, and every user silently loses the Full Disk Access grant.
+        env:
+          RELEASE_CERT_SHA1: 78F62DC89F64902FF4690D4798A1752AAE892D36
+        run: |
+          codesign -d --extract-certificates="$RUNNER_TEMP/cert" macos/dist/Fetchly.app
+          ACTUAL="$(shasum -a 1 "$RUNNER_TEMP/cert0" | cut -d' ' -f1 | tr a-f A-F)"
+          echo "Signed by $ACTUAL"
+          [ "$ACTUAL" = "$RELEASE_CERT_SHA1" ]
       - run: macos/scripts/appcast.sh "$GITHUB_REF_NAME"
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
