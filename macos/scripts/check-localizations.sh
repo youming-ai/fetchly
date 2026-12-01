@@ -9,7 +9,7 @@ TMP=$(mktemp)
 trap 'rm -f "$TMP"' EXIT
 
 keys() {
-	plutil -convert xml1 -o - "$1" | grep -o '<key>[^<]*</key>' | sed 's/<\/\?key>//g' | sort
+	plutil -convert xml1 -o - "$1" | grep -o '<key>[^<]*</key>' | sed -E 's#</?key>##g' | sort
 }
 
 [ -f "$EN" ] || { echo "missing $EN" >&2; exit 1; }

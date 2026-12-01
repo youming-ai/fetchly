@@ -62,7 +62,7 @@ final class Browser: NSObject {
 		webView.customUserAgent = BrowserIdentity.userAgent
 		webView.allowsBackForwardNavigationGestures = true
 		super.init()
-		// ponytail: the controller keeps this handler alive and it keeps the web view;
+		// The controller keeps this handler alive and it keeps the web view;
 		// fine for the one browser that lives as long as the app.
 		controller.add(self, name: "fetchly")
 		webView.navigationDelegate = self
@@ -129,9 +129,7 @@ final class Browser: NSObject {
 		await WKWebsiteDataStore.default().removeData(
 			ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast
 		)
-		for jar in (try? FileManager.default.contentsOfDirectory(
-			at: AppPaths.support, includingPropertiesForKeys: nil
-		))?.filter({ $0.lastPathComponent.hasPrefix("browser-cookies") }) ?? [] {
+		for jar in AppPaths.browserCookieJars() {
 			try? FileManager.default.removeItem(at: jar)
 		}
 		found = []
@@ -156,7 +154,8 @@ final class Browser: NSObject {
 		if let index = found.firstIndex(where: { $0.url == url }) {
 			// The same playlist, now known to be a master.
 			if kind == .hlsMaster { found[index].kind = kind }
-		} else {
+		} else if found.count < 50 {
+			// A page can post any number of URLs; a real one plays a handful.
 			found.append(SniffedMedia(kind: kind, url: url))
 		}
 	}

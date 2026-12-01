@@ -132,6 +132,7 @@ import Testing
 		partials: URL(fileURLWithPath: "/tmp/p"), options: options
 	)
 	#expect(args.contains("50%% off- a-b%(height& [{}p]|)s.%(ext)s"))
+	#expect(args.contains("--ignore-config"))
 	#expect(args.contains("--referer") && args.contains("--cookies"))
 	#expect(!args.contains("--cookies-from-browser"))
 	// A jar that is gone must not be passed: yt-dlp treats a missing path as fatal.
@@ -146,6 +147,15 @@ import Testing
 	#expect(noJarArgs.contains("--referer"))
 }
 
+/// A browser title is literal: `$VAR` must not expand, and a long CJK title must fit a
+/// 255-byte file name once ` [1080p].mp4` is added.
+@Test func browserTitlesAreLiteralAndFitAFileName() {
+	#expect(literalTitle("$TMPDIR ${X}") == "$$TMPDIR $${X}")
+	let long = literalTitle(String(repeating: "日本語", count: 40))
+	#expect(long.utf8.count <= 150)
+	#expect(long.count == 50)
+}
+
 /// A line reaches us while the child is still running, not only at exit: progress
 /// depends on it.
 @Test func linesArriveWhileTheChildRuns() async throws {
@@ -158,6 +168,16 @@ import Testing
 	}
 	child.terminate()
 	_ = await child.wait()
+}
+
+/// A process the child started (ffmpeg under yt-dlp) must be gone too before a
+/// resume or remove touches the partials.
+@Test func groupExitedWaitsForGrandchildren() async throws {
+	let child = try ChildProcess(URL(fileURLWithPath: "/bin/sh"), ["-c", "sleep 0.6 >/dev/null 2>&1 & exit 0"])
+	let start = ContinuousClock.now
+	await child.groupExited()
+	#expect(ContinuousClock.now - start >= .milliseconds(500))
+	#expect(kill(-child.pid, 0) != 0)
 }
 
 /// More output than a pipe holds must not stall the child.

@@ -1,7 +1,7 @@
 name: CI
 on:
   pull_request:
-    # 只改文档的 PR 不占 runner；main 不受影响（push 不过滤）。
+    # Docs-only PRs skip the runner; pushes to main are never filtered.
     paths-ignore:
       - "**.md"
       - "docs/**"
@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 
-# PR 被新 push 取代就取消；main 的每个提交都要完整跑完。
+# A newer push cancels a PR's run; every commit on main runs to the end.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

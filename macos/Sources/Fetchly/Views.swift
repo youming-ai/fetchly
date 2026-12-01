@@ -3,7 +3,7 @@ import FetchlyCore
 import Sparkle
 import SwiftUI
 
-/// The brand palette (the accent and the logo gradient).
+/// The brand palette: the violet accent and its gradient (the fox mark is orange).
 enum Brand {
 	/// Purple stays the accent in both appearances; the light one is darker so
 	/// text on it keeps contrast on white.

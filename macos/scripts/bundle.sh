@@ -46,7 +46,9 @@ for lproj in Resources/*.lproj; do
 done
 
 # AppIcon.png is rendered from the web logo by scripts/brand-assets.swift.
-ICONSET=$(mktemp -d)/AppIcon.iconset
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+ICONSET="$WORK/AppIcon.iconset"
 mkdir -p "$ICONSET"
 for size in 16 32 128 256 512; do
 	sips -z $size $size AppIcon.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
@@ -77,7 +79,8 @@ codesign --force --sign "$IDENTITY" --timestamp=none "$SPARKLE"
 codesign --force --sign "$IDENTITY" --timestamp=none "$APP"
 codesign --verify --deep --strict "$APP"
 
-STAGING=$(mktemp -d)
+STAGING="$WORK/staging"
+mkdir -p "$STAGING"
 ditto "$APP" "$STAGING/Fetchly.app"
 ln -s /Applications "$STAGING/Applications"
 hdiutil create -volname Fetchly -srcfolder "$STAGING" -ov -format UDZO dist/Fetchly.dmg >/dev/null

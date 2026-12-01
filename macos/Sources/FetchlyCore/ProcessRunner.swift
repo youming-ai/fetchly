@@ -101,6 +101,21 @@ public final class ChildProcess: @unchecked Sendable {
 	/// The exit status, or -1 when the process was killed by a signal.
 	public func wait() async -> Int32 { await exit.value }
 
+	/// Returns once the child and everything it started have exited: ffmpeg can outlive
+	/// yt-dlp by a moment, and its group is empty only when both are gone.
+	public func groupExited() async {
+		_ = await exit.value
+		var waited = 0
+		// At most 5 s: `terminate` sends its SIGKILL after 3.
+		while waited < 100, kill(-pid, 0) == 0 {
+			try? await Task.sleep(for: .milliseconds(50))
+			waited += 1
+		}
+	}
+
+	/// SIGKILL to the whole group at once, for when there is no time to wait (quitting).
+	public func killNow() { kill(-pid, SIGKILL) }
+
 	/// SIGTERM to the whole group, then SIGKILL if anything is still alive after 3s.
 	public func terminate() {
 		let group = pid
