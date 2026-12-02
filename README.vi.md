@@ -1,0 +1,38 @@
+# Fetchly
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · **Tiếng Việt** · [Bahasa Indonesia](README.id.md)
+
+Ứng dụng Mac miễn phí, mã nguồn mở, lưu video từ một liên kết thành MP4 hoặc MP3.
+
+**[Tải Fetchly.dmg](https://github.com/youming-ai/fetchly/releases/latest/download/Fetchly.dmg)** · macOS 14 trở lên, Apple silicon · [fetchly.um1ng.me](https://fetchly.um1ng.me)
+
+## Tính năng
+
+- **Dán liên kết**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) đọc liên kết (hơn 1.800 trang); chọn độ phân giải hoặc MP3.
+- **Mở trang**: với trang chỉ hiện video sau khi phát hoặc đăng nhập, trình duyệt tích hợp sẽ bắt luồng HLS/DASH.
+- **MP4 phát được ở mọi nơi**: H.264 + AAC, mở được trong QuickTime và trên iPhone.
+- **Hàng đợi**: tải nhiều video cùng lúc; tạm dừng, tiếp tục, kể cả sau khi thoát ứng dụng.
+- **Đăng nhập**: đăng nhập trong trình duyệt tích hợp, hoặc dùng cookie từ Safari, Chrome, Firefox và các trình duyệt khác.
+- **Chỉ chạy trên máy**: không máy chủ, không tài khoản, không theo dõi. 13 ngôn ngữ, giao diện sáng và tối.
+- **Tự cập nhật**: yt-dlp mỗi ngày, ứng dụng qua bản cập nhật Sparkle có chữ ký.
+
+Không thể lưu các luồng được bảo vệ bằng DRM (Netflix, Disney+…).
+
+## Lần mở đầu tiên
+
+Fetchly chưa được Apple công chứng nên macOS sẽ chặn một lần:
+
+1. Kéo Fetchly từ `Fetchly.dmg` vào Ứng dụng rồi mở.
+2. Cài đặt hệ thống → Quyền riêng tư & Bảo mật → **Vẫn mở**.
+
+Sau đó Fetchly hỏi ý bạn trước khi tải các công cụ (yt-dlp, QuickJS, ffmpeg; khoảng 110 MB) vào `~/Library/Application Support/Fetchly/bin`, và kiểm tra SHA-256 của từng tệp trước khi chạy.
+
+## Phát triển
+
+Xem [CONTRIBUTING.md](CONTRIBUTING.md). Kiến trúc: [AGENTS.md](AGENTS.md). Bảo mật: [SECURITY.md](SECURITY.md).
+
+## Giấy phép và miễn trừ trách nhiệm
+
+[MIT](LICENSE). yt-dlp, ffmpeg và QuickJS giữ giấy phép riêng và được tải trực tiếp từ nguồn, không được phân phối lại ở đây.
+
+Chỉ tải những video bạn có quyền lưu giữ. Bạn chịu trách nhiệm về cách sử dụng; tải nội dung có bản quyền khi chưa được phép có thể vi phạm pháp luật và điều khoản của trang web. Fetchly không vượt qua DRM, không lưu trữ hay phân phối video, và không liên kết với YouTube, Google hay bất kỳ trang nào khác. Phần mềm được cung cấp "nguyên trạng", không kèm bảo đảm.

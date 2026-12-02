@@ -41,6 +41,7 @@ bun run check && bun run typecheck && bun run build   # never bare `bun build`
 
 - **Swift**: tabs, strict concurrency, no warnings. Child processes go through `ChildProcess`, never `Process`. Colors use the adaptive `Brand.ink`/`surface`/`stroke`. UI strings go into every locale; interpolate with `String(format: String(localized: "…"), …)`.
 - **Tools are downloaded, not bundled, and only after the user agrees.** New tools need a checksum source, or a URL + SHA-256 pinned in `Tools.swift`.
+- **README**: `README.md` is the source; the 12 `README.<locale>.md` translations follow it, with the same language switcher on line 3.
 - **Web**: Biome (tabs, width 100, double quotes). Components render without `window`/`document`. No analytics or error-reporting scripts. New copy goes into `en.ts` first.
 - **Brand**: the violet fox in `packages/web/public/logo.svg`; `swift scripts/brand-assets.swift` regenerates the PNGs and `macos/AppIcon.png`.
 - **Clean cutover**: delete old paths; no shims or commented-out code.
