@@ -132,5 +132,19 @@ Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE). Fetchly is a front end for yt-dlp, ffmpeg and QuickJS, which keep
 their own licenses and are downloaded from the sources listed above, not
-redistributed here. Only download videos you have the right to keep, and respect
-each site's terms.
+redistributed here.
+
+## Disclaimer
+
+Fetchly is a tool for saving video you are allowed to keep: your own uploads,
+public-domain and Creative Commons works, or content whose owner permits
+downloading. You are responsible for how you use it. Downloading copyrighted
+material without permission may break copyright law where you live and the terms
+of the site that hosts it.
+
+Fetchly does not circumvent DRM or any other technical protection, and it does not
+host, index or distribute any video. It is not affiliated with, endorsed by or
+sponsored by YouTube, Google or any other site it can read. All trademarks belong
+to their owners.
+
+The software is provided "as is", without warranty of any kind; see [LICENSE](LICENSE).

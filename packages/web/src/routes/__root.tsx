@@ -25,7 +25,6 @@ export const Route = createRootRoute({
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ name: "robots", content: "index, follow, max-image-preview:large" },
-			{ name: "yandex-verification", content: "3665309d16ecf0b4" },
 			{ name: "theme-color", content: "#000000" },
 			{ property: "og:type", content: "website" },
 			{ property: "og:site_name", content: "Fetchly" },
