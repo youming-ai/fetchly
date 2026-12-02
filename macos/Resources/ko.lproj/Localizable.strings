@@ -123,3 +123,14 @@
 "yt-dlp stopped without saying why." = "yt-dlp가 이유를 밝히지 않고 중지되었습니다.";
 "Could not start %@: %@" = "%@ 시작 실패: %@";
 "%lld videos, saved into the folder “%@”." = "동영상 %lld개를 “%@” 폴더에 저장합니다.";
+"Pasted links" = "붙여넣은 링크";
+"%lld videos, saved into the download folder." = "동영상 %lld개를 다운로드 폴더에 저장합니다.";
+"Show in menu bar" = "메뉴 막대에 표시";
+"Embed subtitles" = "자막 포함";
+"In your Mac's languages and English, when the video has them." = "동영상에 자막이 있으면 Mac의 언어와 영어 자막을 포함합니다.";
+"None of these links could be read." = "이 링크를 하나도 읽을 수 없습니다.";
+"%lld of these links could not be read." = "링크 %lld개를 읽을 수 없습니다.";
+"Downloading: %lld" = "다운로드 중: %lld";
+"Waiting: %lld" = "대기 중: %lld";
+"Open Fetchly" = "Fetchly 열기";
+"Quit Fetchly" = "Fetchly 종료";

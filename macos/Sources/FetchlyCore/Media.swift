@@ -50,7 +50,8 @@ public struct MediaInfo: Sendable, Equatable {
 	public var choices: [Choice]
 }
 
-/// A playlist or channel, read flat: each entry's page and title, no formats yet.
+/// A playlist or channel, read flat: each entry's page and title, no formats yet. Also
+/// several links pasted together, which have no title.
 public struct Playlist: Sendable, Equatable {
 	public struct Entry: Sendable, Equatable {
 		public var pageURL: String
@@ -58,12 +59,14 @@ public struct Playlist: Sendable, Equatable {
 		public var thumbnail: URL?
 		public var duration: Double?
 	}
-	public var title: String
+	/// Nil for links pasted together: their videos go straight into the download folder.
+	public var title: String?
 	public var entries: [Entry]
 
 	/// The folder its videos go into, inside the download folder: the playlist's
 	/// title as one safe path component.
-	public var folderName: String {
+	public var folderName: String? {
+		guard let title else { return nil }
 		let cleaned = String(
 			title.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }
 		)
@@ -96,11 +99,51 @@ public struct Choice: Codable, Sendable, Equatable, Identifiable, Hashable {
 private let mp4Container = ["--merge-output-format", "mp4", "--remux-video", "mp4"]
 private let mp4Arguments = ["-S", "vcodec:h264,res,acodec:m4a"] + mp4Container
 
-private func mp3Choice(size: Double?) -> Choice {
-	Choice(
-		id: "mp3", kind: .audio, label: "MP3", sizeEstimate: size,
-		arguments: ["-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", "0"]
-	)
+/// MP3 converts; M4A keeps an AAC track as it is, so it is smaller and loses nothing.
+private func audioChoices(size: Double?) -> [Choice] {
+	[
+		Choice(
+			id: "mp3", kind: .audio, label: "MP3", sizeEstimate: size,
+			arguments: ["-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", "0"]
+		),
+		Choice(
+			id: "m4a", kind: .audio, label: "M4A", sizeEstimate: size,
+			arguments: ["-f", "ba[ext=m4a]/ba/b", "-x", "--audio-format", "m4a"]
+		),
+	]
+}
+
+/// `choice` with the video's subtitles in `languages` (language codes; regional
+/// variants match too) embedded in the file. Audio has nowhere to put them.
+public func embeddingSubtitles(_ choice: Choice, languages: [String]) -> Choice {
+	guard choice.kind == .video, !languages.isEmpty else { return choice }
+	var choice = choice
+	// `--embed-subs` alone fetches the subtitles and deletes the files once embedded.
+	choice.arguments += ["--embed-subs", "--sub-langs", languages.map { "\($0).*" }.joined(separator: ",")]
+	return choice
+}
+
+/// Every http(s) link in pasted text, in order, once each.
+public func links(in text: String) -> [String] {
+	var seen = Set<String>()
+	return text.split(whereSeparator: \.isWhitespace).map(String.init).filter { word in
+		guard let scheme = URL(string: word)?.scheme?.lowercased(), ["http", "https"].contains(scheme)
+		else { return false }
+		return seen.insert(word).inserted
+	}
+}
+
+/// Links pasted together as one list: each video, then every video of each playlist,
+/// in the order pasted. Nil when none of them could be read.
+public func batch(_ found: [Probe]) -> Playlist? {
+	let entries = found.flatMap { probe -> [Playlist.Entry] in
+		switch probe {
+		case let .media(info):
+			[Playlist.Entry(pageURL: info.pageURL, title: info.title, thumbnail: info.thumbnail, duration: info.duration)]
+		case let .playlist(list): list.entries
+		}
+	}
+	return entries.isEmpty ? nil : Playlist(title: nil, entries: entries)
 }
 
 public enum MediaError: LocalizedError {
@@ -154,7 +197,7 @@ public let playlistChoices: [Choice] = [nil, 2160, 1080, 720, 480].map { height 
 		arguments: ["-f", "bv*+ba/b", "-S", "vcodec:h264,res\(height.map { ":\($0)" } ?? ""),acodec:m4a"]
 			+ mp4Container
 	)
-} + [mp3Choice(size: nil)]
+} + audioChoices(size: nil)
 
 /// The name people know a resolution by: the short side of a 16:9 frame, so a
 /// 3840×1920 video reads as 2160p and a vertical 1080×1920 as 1080p.
@@ -190,7 +233,7 @@ func choices(for formats: [RawFormat]) -> [Choice] {
 			Choice(id: "vbest", kind: .video, label: String(localized: "Best"), sizeEstimate: nil,
 			       arguments: ["-f", "bv*+ba/b"] + mp4Arguments))
 	}
-	result.append(mp3Choice(size: bestAudio?.size))
+	result += audioChoices(size: bestAudio?.size)
 	return result
 }
 

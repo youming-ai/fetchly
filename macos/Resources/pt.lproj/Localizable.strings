@@ -123,3 +123,14 @@
 "yt-dlp stopped without saying why." = "O yt-dlp parou sem informar o motivo.";
 "Could not start %@: %@" = "Não foi possível iniciar %@: %@";
 "%lld videos, saved into the folder “%@”." = "%lld vídeos, salvos na pasta “%@”.";
+"Pasted links" = "Links colados";
+"%lld videos, saved into the download folder." = "%lld vídeos, salvos na pasta de downloads.";
+"Show in menu bar" = "Mostrar na barra de menus";
+"Embed subtitles" = "Incorporar legendas";
+"In your Mac's languages and English, when the video has them." = "Nos idiomas do seu Mac e em inglês, quando o vídeo tiver.";
+"None of these links could be read." = "Nenhum destes links pôde ser lido.";
+"%lld of these links could not be read." = "%lld destes links não puderam ser lidos.";
+"Downloading: %lld" = "Baixando: %lld";
+"Waiting: %lld" = "Aguardando: %lld";
+"Open Fetchly" = "Abrir Fetchly";
+"Quit Fetchly" = "Encerrar Fetchly";

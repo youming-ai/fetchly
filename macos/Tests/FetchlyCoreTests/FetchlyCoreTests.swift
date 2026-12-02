@@ -17,7 +17,7 @@ import Testing
 	else { Issue.record("not a video"); return }
 	#expect(info.title == "Clip")
 	// A 1920-tall vertical video reads as 1080p, like the 1080-tall landscape one.
-	#expect(info.choices.map(\.label) == ["1080p", "1080p", "720p", "MP3"])
+	#expect(info.choices.map(\.label) == ["1080p", "1080p", "720p", "MP3", "M4A"])
 	#expect(info.choices.first?.id == "v1920")
 	// The 720p row adds the best audio's size to the video-only stream's.
 	#expect(info.choices.first { $0.id == "v720" }?.sizeEstimate == 6200)
@@ -68,12 +68,12 @@ import Testing
 	let name = { (title: String) in Playlist(title: title, entries: []).folderName }
 	#expect(name("..hidden\n") == "hidden")
 	#expect(name("  ") == "Playlist")
-	#expect(name(String(repeating: "x", count: 300)).count == 100)
+	#expect(name(String(repeating: "x", count: 300))?.count == 100)
 }
 
 /// Playlist choices cap the resolution by yt-dlp's `res` (the short side), still H.264 first.
 @Test func playlistChoicesCapTheResolution() {
-	#expect(playlistChoices.map(\.label).dropFirst() == ["2160p", "1080p", "720p", "480p", "MP3"])
+	#expect(playlistChoices.map(\.label).dropFirst() == ["2160p", "1080p", "720p", "480p", "MP3", "M4A"])
 	let p720 = playlistChoices.first { $0.id == "v720" }
 	#expect(p720?.arguments.contains("vcodec:h264,res:720,acodec:m4a") == true)
 	#expect(playlistChoices.first?.arguments.contains("vcodec:h264,res,acodec:m4a") == true)
@@ -237,4 +237,26 @@ import Testing
 	)
 	#expect(result.status == 0)
 	#expect(result.stdout.split(separator: "\n").count == 40000)
+}
+
+@Test func subtitlesAreEmbeddedInVideoOnly() {
+	let video = playlistChoices[0]
+	let embedded = embeddingSubtitles(video, languages: ["ja", "en"])
+	#expect(embedded.arguments.suffix(3) == ["--embed-subs", "--sub-langs", "ja.*,en.*"])
+	let mp3 = playlistChoices.first { $0.id == "mp3" }!
+	#expect(embeddingSubtitles(mp3, languages: ["ja"]) == mp3)
+}
+
+@Test func pastedTextYieldsEachLinkOnce() {
+	let text = "see https://a.com/1\nhttps://b.com/2  ftp://c.com https://a.com/1 word"
+	#expect(links(in: text) == ["https://a.com/1", "https://b.com/2"])
+}
+
+@Test func pastedLinksBatchWithoutAFolder() {
+	let video = MediaInfo(title: "One", thumbnail: nil, duration: nil, pageURL: "https://a.com/1", choices: [])
+	let list = Playlist(title: "L", entries: [Playlist.Entry(pageURL: "https://b.com/2", title: "Two", thumbnail: nil, duration: nil)])
+	let found = batch([.media(video), .playlist(list)])
+	#expect(found?.entries.map(\.pageURL) == ["https://a.com/1", "https://b.com/2"])
+	#expect(found?.folderName == nil)
+	#expect(batch([]) == nil)
 }

@@ -123,3 +123,14 @@
 "yt-dlp stopped without saying why." = "yt-dlp đã dừng mà không nêu lý do.";
 "Could not start %@: %@" = "Không thể khởi chạy %@: %@";
 "%lld videos, saved into the folder “%@”." = "%lld video, lưu vào thư mục “%@”.";
+"Pasted links" = "Liên kết đã dán";
+"%lld videos, saved into the download folder." = "%lld video, lưu vào thư mục tải về.";
+"Show in menu bar" = "Hiển thị trên thanh menu";
+"Embed subtitles" = "Nhúng phụ đề";
+"In your Mac's languages and English, when the video has them." = "Theo ngôn ngữ của máy Mac và tiếng Anh, nếu video có phụ đề.";
+"None of these links could be read." = "Không đọc được liên kết nào trong số này.";
+"%lld of these links could not be read." = "Không đọc được %lld liên kết trong số này.";
+"Downloading: %lld" = "Đang tải: %lld";
+"Waiting: %lld" = "Đang chờ: %lld";
+"Open Fetchly" = "Mở Fetchly";
+"Quit Fetchly" = "Thoát Fetchly";

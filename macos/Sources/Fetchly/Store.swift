@@ -104,6 +104,30 @@ final class Store {
 		didSet { UserDefaults.standard.set(appearance.rawValue, forKey: "appearance") }
 	}
 
+	/// Videos get their subtitles embedded, in the Mac's languages and English.
+	var subtitles: Bool {
+		didSet { UserDefaults.standard.set(subtitles, forKey: "subtitles") }
+	}
+
+	var showsMenuBarItem: Bool {
+		didSet { UserDefaults.standard.set(showsMenuBarItem, forKey: "showsMenuBarItem") }
+	}
+
+	/// The Mac's first two languages and English, as language codes.
+	private var subtitleLanguages: [String] {
+		var codes: [String] = []
+		for identifier in Locale.preferredLanguages.prefix(2) + ["en"] {
+			if let code = Locale(identifier: identifier).language.languageCode?.identifier, !codes.contains(code) {
+				codes.append(code)
+			}
+		}
+		return codes
+	}
+
+	private func withSubtitles(_ choice: Choice) -> Choice {
+		subtitles ? embeddingSubtitles(choice, languages: subtitleLanguages) : choice
+	}
+
 	@ObservationIgnored private var quitObserver: NSObjectProtocol?
 	@ObservationIgnored private var runs: [UUID: DownloadRun] = [:]
 	/// Runs told to stop that have not exited yet. Their job cannot restart until
@@ -124,6 +148,8 @@ final class Store {
 		folder = UserDefaults.standard.string(forKey: "folder").map { URL(fileURLWithPath: $0) } ?? downloads
 		cookies = UserDefaults.standard.string(forKey: "cookies").flatMap(CookieBrowser.init) ?? .none
 		appearance = UserDefaults.standard.string(forKey: "appearance").flatMap(Appearance.init) ?? .system
+		subtitles = UserDefaults.standard.bool(forKey: "subtitles")
+		showsMenuBarItem = UserDefaults.standard.object(forKey: "showsMenuBarItem") as? Bool ?? true
 		maxRunning = UserDefaults.standard.object(forKey: "maxRunning") as? Int ?? 2
 		do {
 			jobs = try JSONDecoder().decode([Job].self, from: Data(contentsOf: AppPaths.jobs))
@@ -150,6 +176,9 @@ final class Store {
 
 
 	var isDownloading: Bool { jobs.contains { $0.state == .running } }
+
+	var runningCount: Int { jobs.filter { $0.state == .running }.count }
+	var queuedCount: Int { jobs.filter { $0.state == .queued }.count }
 
 	func count(_ section: SidebarItem) -> Int { jobs.filter(section.includes).count }
 
@@ -264,6 +293,11 @@ final class Store {
 		// The jar exported for this stream lives only as long as the stream is pending.
 		var keptJar = false
 		defer { if !keptJar, let jar = browser?.cookies { try? FileManager.default.removeItem(at: jar) } }
+		let pasted = links(in: link)
+		if browser == nil, pasted.count > 1 {
+			await probe(several: pasted)
+			return
+		}
 		let url = link.trimmingCharacters(in: .whitespacesAndNewlines)
 		guard let parsed = URL(string: url), ["http", "https"].contains(parsed.scheme?.lowercased()) else {
 			probeError = String(localized: "Paste a link that starts with http:// or https://.")
@@ -305,11 +339,44 @@ final class Store {
 		}
 	}
 
+	/// Links pasted together: read four at a time, offered as one list. A link that
+	/// cannot be read is counted, not fatal.
+	private func probe(several links: [String]) async {
+		guard !updating else {
+			deferredLink = links.joined(separator: "\n")
+			return
+		}
+		guard !probing else { return }
+		probing = true
+		defer { probing = false }
+		await updateIfDue()
+		probeError = nil
+		unreadablePage = nil
+		pending = nil
+		pendingPlaylist = nil
+		let options = EngineOptions(cookies: cookies)
+		var found = [Probe?](repeating: nil, count: links.count)
+		await withTaskGroup(of: (Int, Probe?).self) { group in
+			for (index, link) in links.enumerated() {
+				if index >= 4, let (done, probe) = await group.next() { found[done] = probe }
+				group.addTask { (index, try? await Engine.probe(link, options: options)) }
+			}
+			for await (done, probe) in group { found[done] = probe }
+		}
+		let failed = found.filter { $0 == nil }.count
+		pendingPlaylist = batch(found.compactMap { $0 })
+		if pendingPlaylist == nil {
+			probeError = String(localized: "None of these links could be read.")
+		} else if failed > 0 {
+			probeError = String(format: String(localized: "%lld of these links could not be read."), failed)
+		}
+	}
+
 	func add(_ info: MediaInfo, _ choice: Choice) {
 		jobs.insert(
 			Job(
 				pageURL: info.pageURL, title: info.title, thumbnail: info.thumbnail, duration: info.duration,
-				choice: choice, folder: folder, browser: pendingBrowser
+				choice: withSubtitles(choice), folder: folder, browser: pendingBrowser
 			),
 			at: 0
 		)
@@ -321,7 +388,8 @@ final class Store {
 
 	/// Queues every video of `list` into a folder named after it, first video first.
 	func add(_ list: Playlist, _ choice: Choice) {
-		let into = folder.appendingPathComponent(list.folderName, isDirectory: true)
+		let into = list.folderName.map { folder.appendingPathComponent($0, isDirectory: true) } ?? folder
+		let choice = withSubtitles(choice)
 		let added = list.entries.map {
 			Job(
 				pageURL: $0.pageURL, title: $0.title, thumbnail: $0.thumbnail, duration: $0.duration,
