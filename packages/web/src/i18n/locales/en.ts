@@ -25,10 +25,9 @@ export const en = {
 			"Fetchly is a free, open-source Mac app that saves the video behind any non-DRM link as MP4 or MP3 — pasted links, video pages, and streams a page plays.",
 	},
 	home: {
-		whatsNew: "Any video link. MP4 or MP3.",
 		tagline: "Paste a link. Keep the video.",
 		subtitle:
-			"Fetchly saves the video behind any link to your Mac as MP4 or MP3 — paste a link, or open the page and play it. Copy-protected DRM streams are the exception.",
+			"Fetchly saves the video behind a link to your Mac as MP4 or MP3 — paste a link from 1,800+ sites, or open the page and play it. Copy-protected DRM streams are the exception.",
 		download: "Download for Mac",
 		requirements: "Free, for macOS 14 or later on Apple silicon.",
 		unsignedNote: "Unsigned build: macOS asks you to confirm it once.",
@@ -38,6 +37,11 @@ export const en = {
 			get: "Get",
 			downloadVideo: "Download Video",
 			stream: "Video 1",
+			allDownloads: "All Downloads",
+			inProgress: "In Progress",
+			finished: "Finished",
+			browse: "Browse",
+			general: "General",
 		},
 		waysTitle: "Two ways to save any video",
 		ways: [

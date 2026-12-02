@@ -27,10 +27,9 @@ export const ko: Messages = {
 			"Fetchly는 DRM으로 보호되지 않은 모든 링크의 동영상을 붙여넣은 링크, 동영상 페이지, 페이지에서 재생되는 스트림에서 MP4 또는 MP3로 저장하는 무료 오픈 소스 Mac 앱입니다.",
 	},
 	home: {
-		whatsNew: "모든 동영상 링크를 MP4 또는 MP3로.",
 		tagline: "링크를 붙여넣고,\n영상을 간직하세요.",
 		subtitle:
-			"Fetchly는 모든 링크의 동영상을 MP4 또는 MP3로 Mac에 저장합니다. 링크를 붙여넣거나 페이지를 열어 재생하기만 하면 됩니다. DRM으로 보호된 스트림은 예외입니다.",
+			"Fetchly는 링크 속 동영상을 MP4 또는 MP3로 Mac에 저장합니다. 1,800개 이상 사이트의 링크를 붙여넣거나 페이지를 열어 재생하기만 하면 됩니다. DRM으로 보호된 스트림은 예외입니다.",
 		download: "Mac용 다운로드",
 		requirements: "무료, Apple Silicon 탑재 macOS 14 이상 지원.",
 		unsignedNote: "미서명 빌드: 최초 실행 시 macOS에서 한 번 확인을 요청합니다.",
@@ -40,6 +39,11 @@ export const ko: Messages = {
 			get: "가져오기",
 			downloadVideo: "동영상 저장",
 			stream: "동영상 1",
+			allDownloads: "모든 다운로드",
+			inProgress: "진행 중",
+			finished: "완료됨",
+			browse: "둘러보기",
+			general: "일반",
 		},
 		waysTitle: "모든 동영상을 저장하는 두 가지 방법",
 		ways: [

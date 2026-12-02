@@ -27,10 +27,9 @@ export const ja: Messages = {
 			"Fetchlyは、DRMで保護されていないあらゆるリンクの動画を、貼り付けたリンク・動画ページ・ページ上で再生されるストリームからMP4またはMP3で保存できる、無料・オープンソースのMacアプリです。",
 	},
 	home: {
-		whatsNew: "あらゆる動画リンクを、MP4またはMP3で。",
 		tagline: "リンクを貼るだけで、\n動画を手元に。",
 		subtitle:
-			"Fetchlyは、あらゆるリンクの動画をMP4またはMP3でMacに保存します。リンクを貼るか、ページを開いて再生するだけです。DRMで保護された配信は対象外です。",
+			"Fetchlyは、リンク先の動画をMP4またはMP3でMacに保存します。1,800以上のサイトのリンクを貼るか、ページを開いて再生するだけです。DRMで保護された配信は対象外です。",
 		download: "Mac版をダウンロード",
 		requirements: "無料。Apple Silicon 搭載、macOS 14 以降に対応。",
 		unsignedNote: "未署名ビルド：初回起動時に macOS から確認が求められます。",
@@ -40,6 +39,11 @@ export const ja: Messages = {
 			get: "取得",
 			downloadVideo: "動画を保存",
 			stream: "動画 1",
+			allDownloads: "すべてのダウンロード",
+			inProgress: "進行中",
+			finished: "完了",
+			browse: "ブラウズ",
+			general: "一般",
 		},
 		waysTitle: "あらゆる動画を保存する2つの方法",
 		ways: [

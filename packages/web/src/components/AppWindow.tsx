@@ -51,13 +51,13 @@ export function AppWindow() {
 						<span className="text-[12px] font-medium">Fetchly</span>
 					</div>
 					<div className="space-y-0.5">
-						<SidebarRow label="All Downloads" count={3} active />
-						<SidebarRow label="In Progress" count={1} />
-						<SidebarRow label="Finished" count={2} />
+						<SidebarRow label={t.home.demo.allDownloads} count={3} active />
+						<SidebarRow label={t.home.demo.inProgress} count={1} />
+						<SidebarRow label={t.home.demo.finished} count={2} />
 					</div>
 					<div className="space-y-0.5">
-						<SidebarRow label="Browse" />
-						<SidebarRow label="General" />
+						<SidebarRow label={t.home.demo.browse} />
+						<SidebarRow label={t.home.demo.general} />
 					</div>
 				</aside>
 

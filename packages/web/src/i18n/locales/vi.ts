@@ -27,10 +27,9 @@ export const vi: Messages = {
 			"Fetchly là ứng dụng Mac miễn phí, mã nguồn mở, lưu video đằng sau mọi liên kết không có DRM dưới dạng MP4 hoặc MP3 — liên kết dán, trang video và luồng phát trên trang.",
 	},
 	home: {
-		whatsNew: "Mọi liên kết video. MP4 hoặc MP3.",
 		tagline: "Dán liên kết. Giữ lại video.",
 		subtitle:
-			"Fetchly lưu video đằng sau mọi liên kết về máy Mac dưới dạng MP4 hoặc MP3 — dán liên kết, hoặc mở trang và phát video. Các luồng được bảo vệ bằng DRM là ngoại lệ.",
+			"Fetchly lưu video từ một liên kết về máy Mac dưới dạng MP4 hoặc MP3 — dán liên kết từ hơn 1.800 trang, hoặc mở trang và phát video. Các luồng được bảo vệ bằng DRM là ngoại lệ.",
 		download: "Tải về cho Mac",
 		requirements: "Miễn phí, dành cho macOS 14 trở lên trên Apple Silicon.",
 		unsignedNote: "Bản dựng chưa ký số: macOS sẽ yêu cầu bạn xác nhận ở lần mở đầu tiên.",
@@ -40,6 +39,11 @@ export const vi: Messages = {
 			get: "Lấy",
 			downloadVideo: "Tải video",
 			stream: "Video 1",
+			allDownloads: "Tất cả tải xuống",
+			inProgress: "Đang thực hiện",
+			finished: "Đã xong",
+			browse: "Duyệt",
+			general: "Chung",
 		},
 		waysTitle: "Hai cách lưu mọi video",
 		ways: [
