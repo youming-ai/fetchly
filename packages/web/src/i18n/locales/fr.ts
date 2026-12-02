@@ -27,10 +27,9 @@ export const fr: Messages = {
 			"Fetchly est une app Mac gratuite et open source qui enregistre la vidéo derrière n’importe quel lien non protégé par DRM en MP4 ou MP3 : liens collés, pages vidéo et flux lus par une page.",
 	},
 	home: {
-		whatsNew: "Tout lien vidéo. MP4 ou MP3.",
 		tagline: "Collez un lien. Gardez la vidéo.",
 		subtitle:
-			"Fetchly enregistre sur votre Mac la vidéo derrière n’importe quel lien, en MP4 ou MP3 : collez un lien, ou ouvrez la page et lancez la vidéo. Les flux protégés par DRM font exception.",
+			"Fetchly enregistre sur votre Mac la vidéo derrière un lien, en MP4 ou MP3 : collez un lien parmi plus de 1 800 sites, ou ouvrez la page et lancez la vidéo. Les flux protégés par DRM font exception.",
 		download: "Télécharger pour Mac",
 		requirements: "Gratuit, pour macOS 14 ou ultérieur sur Apple Silicon.",
 		unsignedNote:
@@ -41,6 +40,11 @@ export const fr: Messages = {
 			get: "Obtenir",
 			downloadVideo: "Télécharger la vidéo",
 			stream: "Vidéo 1",
+			allDownloads: "Tous les téléchargements",
+			inProgress: "En cours",
+			finished: "Terminés",
+			browse: "Parcourir",
+			general: "Général",
 		},
 		waysTitle: "Deux façons d’enregistrer n’importe quelle vidéo",
 		ways: [

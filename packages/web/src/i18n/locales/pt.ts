@@ -27,10 +27,9 @@ export const pt: Messages = {
 			"Fetchly é um app gratuito e de código aberto para Mac que salva o vídeo por trás de qualquer link sem DRM em MP4 ou MP3: links colados, páginas de vídeo e transmissões reproduzidas por uma página.",
 	},
 	home: {
-		whatsNew: "Qualquer link de vídeo. MP4 ou MP3.",
 		tagline: "Cole um link. Fique com o vídeo.",
 		subtitle:
-			"O Fetchly salva no seu Mac o vídeo por trás de qualquer link, em MP4 ou MP3: cole um link ou abra a página e reproduza o vídeo. As transmissões protegidas por DRM são a exceção.",
+			"O Fetchly salva no seu Mac o vídeo por trás de um link, em MP4 ou MP3: cole um link de mais de 1.800 sites ou abra a página e reproduza o vídeo. As transmissões protegidas por DRM são a exceção.",
 		download: "Baixar para Mac",
 		requirements: "Grátis, para macOS 14 ou posterior com Apple Silicon.",
 		unsignedNote: "Versão não assinada: o macOS solicitará uma confirmação na primeira abertura.",
@@ -40,6 +39,11 @@ export const pt: Messages = {
 			get: "Obter",
 			downloadVideo: "Baixar vídeo",
 			stream: "Vídeo 1",
+			allDownloads: "Todos os downloads",
+			inProgress: "Em andamento",
+			finished: "Concluídos",
+			browse: "Navegar",
+			general: "Geral",
 		},
 		waysTitle: "Duas formas de salvar qualquer vídeo",
 		ways: [

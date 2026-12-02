@@ -55,16 +55,7 @@ function Home() {
 				</div>
 
 				<div className="mx-auto max-w-6xl px-5 pt-24 pb-14 text-center sm:px-8 sm:pt-28 sm:pb-16">
-					<a
-						href="#features"
-						className="label inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-muted transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-					>
-						<span className="h-1.5 w-1.5 rounded-full bg-brand" />
-						{t.home.whatsNew}
-						<CaretRight weight="bold" className="h-3 w-3" aria-hidden="true" />
-					</a>
-
-					<h1 className="mx-auto mt-8 max-w-4xl text-[clamp(2.75rem,6.2vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance whitespace-pre-line">
+					<h1 className="mx-auto max-w-4xl text-[clamp(2.75rem,6.2vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance whitespace-pre-line">
 						{t.home.tagline}
 					</h1>
 					<p className="mx-auto mt-6 max-w-xl text-[15px] leading-7 text-balance text-muted sm:text-base">

@@ -27,10 +27,9 @@ export const id: Messages = {
 			"Fetchly adalah aplikasi Mac gratis dan open source yang menyimpan video di balik tautan apa pun yang tidak dilindungi DRM sebagai MP4 atau MP3 — tautan yang ditempel, halaman video, dan stream yang diputar halaman.",
 	},
 	home: {
-		whatsNew: "Tautan video apa pun. MP4 atau MP3.",
 		tagline: "Tempel tautan. Simpan videonya.",
 		subtitle:
-			"Fetchly menyimpan video di balik tautan apa pun ke Mac Anda sebagai MP4 atau MP3 — tempel tautan, atau buka halamannya dan putar videonya. Stream yang dilindungi DRM adalah pengecualian.",
+			"Fetchly menyimpan video di balik sebuah tautan ke Mac Anda sebagai MP4 atau MP3 — tempel tautan dari 1.800+ situs, atau buka halamannya dan putar videonya. Stream yang dilindungi DRM adalah pengecualian.",
 		download: "Unduh untuk Mac",
 		requirements: "Gratis, untuk macOS 14 atau lebih baru di Apple Silicon.",
 		unsignedNote:
@@ -41,6 +40,11 @@ export const id: Messages = {
 			get: "Ambil",
 			downloadVideo: "Unduh video",
 			stream: "Video 1",
+			allDownloads: "Semua unduhan",
+			inProgress: "Sedang berjalan",
+			finished: "Selesai",
+			browse: "Jelajahi",
+			general: "Umum",
 		},
 		waysTitle: "Dua cara menyimpan video apa pun",
 		ways: [

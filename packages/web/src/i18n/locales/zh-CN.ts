@@ -27,10 +27,9 @@ export const zhCN: Messages = {
 			"Fetchly 是一款免费开源的 Mac 应用，可将任意非 DRM 保护的视频链接保存为 MP4 或 MP3——粘贴的链接、视频页面，以及网页中播放的流媒体。",
 	},
 	home: {
-		whatsNew: "任意视频链接，MP4 或 MP3。",
 		tagline: "粘贴链接，\n即可保存视频。",
 		subtitle:
-			"Fetchly 能把任意链接中的视频保存到你的 Mac，格式为 MP4 或 MP3——粘贴链接，或打开网页播放视频即可。受 DRM 保护的流媒体除外。",
+			"Fetchly 能把链接中的视频保存到你的 Mac，格式为 MP4 或 MP3——粘贴 1,800 多个网站的链接，或打开网页播放视频即可。受 DRM 保护的流媒体除外。",
 		download: "下载 Mac 版",
 		requirements: "免费，适用于搭载 Apple 芯片且运行 macOS 14 或更高版本的 Mac。",
 		unsignedNote: "未签名构建版本：macOS 会在首次打开时提示确认一次。",
@@ -40,6 +39,11 @@ export const zhCN: Messages = {
 			get: "解析",
 			downloadVideo: "下载视频",
 			stream: "视频 1",
+			allDownloads: "全部下载",
+			inProgress: "进行中",
+			finished: "已完成",
+			browse: "浏览",
+			general: "通用",
 		},
 		waysTitle: "两种保存任意视频的方式",
 		ways: [

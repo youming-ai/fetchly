@@ -20,10 +20,7 @@ const panel = "border border-line bg-white/[0.015]";
 export function BrowseDemo() {
 	const { t } = useI18n();
 	return (
-		<div
-			aria-hidden="true"
-			className={`overflow-hidden rounded-[2px] ${panel} self-start text-left`}
-		>
+		<div aria-hidden="true" className={`overflow-hidden rounded-xl ${panel} self-start text-left`}>
 			<div className="flex items-center gap-2 border-b border-line px-3 py-2.5 text-dim">
 				<ArrowLeft weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
 				<ArrowRight weight="bold" className="h-3.5 w-3.5 opacity-40" aria-hidden="true" />
