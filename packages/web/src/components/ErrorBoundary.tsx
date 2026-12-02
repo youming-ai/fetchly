@@ -1,6 +1,5 @@
 import { ArrowClockwise, WarningCircle } from "@phosphor-icons/react";
 import { Component, type ReactNode } from "react";
-import { Sentry } from "../lib/sentry";
 
 interface Props {
 	children: ReactNode;
@@ -31,8 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
 		return { hasError: true, error };
 	}
 
-	componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
-		Sentry.captureException(error, { extra: { componentStack: errorInfo.componentStack } });
+	componentDidCatch(_error: Error, errorInfo: React.ErrorInfo): void {
 		this.setState({ errorInfo });
 	}
 

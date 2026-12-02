@@ -7,17 +7,8 @@ import { I18nProvider, useI18n } from "../i18n/context";
 import { SITE_URL } from "../seo";
 import appCss from "../styles.css?url";
 
-const CLARITY_ID = import.meta.env.VITE_CLARITY_ID ?? "";
 const ogImage = SITE_URL ? `${SITE_URL}/og.png` : undefined;
 const OG_ALT = "Fetchly — download any video on your Mac";
-
-const clarity = CLARITY_ID
-	? `(function (c, l, a, r, i, t, y) {
-c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-})(window, document, "clarity", "script", ${JSON.stringify(CLARITY_ID)});`
-	: null;
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -52,7 +43,6 @@ export const Route = createRootRoute({
 			{ rel: "manifest", href: "/manifest.json" },
 			{ rel: "stylesheet", href: appCss },
 		],
-		scripts: clarity ? [{ children: clarity }] : [],
 	}),
 	shellComponent: RootDocument,
 	component: () => (
