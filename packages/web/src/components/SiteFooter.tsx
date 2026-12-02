@@ -26,20 +26,20 @@ export function SiteFooter() {
 				<div className="label flex flex-wrap items-center gap-x-6 gap-y-3 text-muted">
 					<a
 						href={REPO_URL}
-						className="inline-flex items-center gap-2 transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="inline-flex items-center gap-2 transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						<GithubLogo weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
 						GitHub
 					</a>
 					<a
 						href={`${REPO_URL}/issues`}
-						className="transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						{t.nav.issues}
 					</a>
 					<a
 						href={`${REPO_URL}/blob/main/LICENSE`}
-						className="transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						MIT
 					</a>

@@ -16,7 +16,7 @@ export const Route = createRootRoute({
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ name: "robots", content: "index, follow, max-image-preview:large" },
-			{ name: "theme-color", content: "#000000" },
+			{ name: "theme-color", content: "#ffffff" },
 			{ property: "og:type", content: "website" },
 			{ property: "og:site_name", content: "Fetchly" },
 			{ property: "og:locale", content: "en_US" },
@@ -63,7 +63,7 @@ function SkipLink() {
 	return (
 		<a
 			href="#main"
-			className="label sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-brand focus:px-3 focus:py-2.5 focus:text-black focus:outline-none"
+			className="label sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-brand focus:px-3 focus:py-2.5 focus:text-white focus:outline-none"
 		>
 			{t.nav.skip}
 		</a>

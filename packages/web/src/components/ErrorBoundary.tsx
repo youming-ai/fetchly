@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<Props, State> {
 	render(): ReactNode {
 		if (this.state.hasError) {
 			return (
-				<div className="min-h-screen bg-black text-white flex items-center justify-center p-4">
+				<div className="min-h-screen bg-white text-fg flex items-center justify-center p-4">
 					<div className="max-w-md w-full space-y-6 text-center">
 						<div className="flex justify-center">
 							<div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center">
@@ -54,7 +54,7 @@ export class ErrorBoundary extends Component<Props, State> {
 						</div>
 
 						<div className="space-y-2">
-							<h1 className="text-2xl font-bold text-white">
+							<h1 className="text-2xl font-bold text-fg">
 								{this.props.labels?.title ?? "Something went wrong"}
 							</h1>
 							<p className="text-muted">
@@ -65,8 +65,8 @@ export class ErrorBoundary extends Component<Props, State> {
 						</div>
 
 						{import.meta.env.DEV && this.state.error && (
-							<details className="text-left bg-white/5 rounded-lg p-4 border border-white/10">
-								<summary className="cursor-pointer text-sm text-muted hover:text-paper transition-colors">
+							<details className="text-left bg-black/5 rounded-lg p-4 border border-black/10">
+								<summary className="cursor-pointer text-sm text-muted hover:text-fg transition-colors">
 									{this.props.labels?.details ?? "Error details"}
 								</summary>
 								<pre className="mt-3 text-xs text-red-400 overflow-auto max-h-40 whitespace-pre-wrap">
@@ -80,7 +80,7 @@ export class ErrorBoundary extends Component<Props, State> {
 							<button
 								type="button"
 								onClick={this.handleReset}
-								className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-white font-medium transition-all duration-200 flex items-center justify-center gap-2"
+								className="px-6 py-3 bg-black/10 hover:bg-black/20 border border-black/10 rounded-xl text-fg font-medium transition-all duration-200 flex items-center justify-center gap-2"
 							>
 								<ArrowClockwise className="w-4 h-4" />
 								{this.props.labels?.retry ?? "Try again"}
@@ -88,7 +88,7 @@ export class ErrorBoundary extends Component<Props, State> {
 							<button
 								type="button"
 								onClick={this.handleReload}
-								className="label rounded-full bg-brand px-6 py-3 text-black transition-colors hover:bg-brand-light"
+								className="label rounded-full bg-brand px-6 py-3 text-white transition-colors hover:bg-brand-hover"
 							>
 								{this.props.labels?.reload ?? "Reload page"}
 							</button>

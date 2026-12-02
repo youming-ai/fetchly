@@ -43,7 +43,7 @@ export function MobileMenu() {
 				aria-controls={open ? "mobile-menu" : undefined}
 				aria-label={t.nav.menu}
 				onClick={() => setOpen((current) => !current)}
-				className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/[0.06] hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:h-9 md:w-9"
+				className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/[0.06] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:h-9 md:w-9"
 			>
 				{open ? (
 					<X weight="bold" className="h-4 w-4" aria-hidden="true" />
@@ -56,23 +56,23 @@ export function MobileMenu() {
 				<nav
 					id="mobile-menu"
 					aria-label={t.nav.menu}
-					className="absolute top-full right-0 z-50 mt-2 w-56 border border-line bg-black p-1"
+					className="absolute top-full right-0 z-50 mt-2 w-56 border border-line bg-white p-1"
 				>
 					<a
 						href="#features"
-						className="label flex h-11 items-center px-3 text-muted transition-colors hover:bg-white/[0.04] hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="label flex h-11 items-center px-3 text-muted transition-colors hover:bg-black/[0.04] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						{t.nav.features}
 					</a>
 					<a
 						href="#setup"
-						className="label flex h-11 items-center px-3 text-muted transition-colors hover:bg-white/[0.04] hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="label flex h-11 items-center px-3 text-muted transition-colors hover:bg-black/[0.04] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						{t.nav.setup}
 					</a>
 					<a
 						href={REPO_URL}
-						className="label flex h-11 items-center gap-2 px-3 text-muted transition-colors hover:bg-white/[0.04] hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="label flex h-11 items-center gap-2 px-3 text-muted transition-colors hover:bg-black/[0.04] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						<GithubLogo weight="bold" className="h-4 w-4" aria-hidden="true" />
 						GitHub
