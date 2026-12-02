@@ -1,19 +1,5 @@
 ## What and why
 
-<!-- The problem this solves, and what it changes. Link an issue if there is one. -->
+## How it was tested
 
-## How it was verified
-
-<!--
-App changes: `swift test` in macos/, plus the links you downloaded with `swift run Fetchly`.
-Website changes: `bun dev`, which browser.
--->
-
-## Checklist
-
-- [ ] `swift test` passes (app changes)
-- [ ] `bunx biome ci .`, `bun run typecheck` and `bun run build` pass (website changes)
-- [ ] The old code path was deleted rather than shimmed
-- [ ] AI-assisted commits carry the `Co-Authored-By` trailer
-
-<!-- Architecture and conventions live in AGENTS.md. -->
+<!-- App: `swift test` and the links you tried. Website: `bun run check`, `typecheck`, `build`, and the browser. -->

@@ -7,8 +7,8 @@
 # and exported from Keychain Access (My Certificates → "Fetchly Self-Signed" →
 # File ▸ Export Items…, with a password). Keep the .p12 out of the repository:
 #
-#   gh secret set SIGNING_P12_BASE64 --body "$(base64 -i Fetchly.p12)"
-#   gh secret set SIGNING_P12_PASSWORD
+#   gh secret set --env release SIGNING_P12_BASE64 --body "$(base64 -i Fetchly.p12)"
+#   gh secret set --env release SIGNING_P12_PASSWORD
 set -euo pipefail
 : "${SIGNING_P12_BASE64:?}" "${SIGNING_P12_PASSWORD:?}" "${RUNNER_TEMP:?}"
 

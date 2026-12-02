@@ -1,23 +1,12 @@
 # Security Policy
 
-## Supported Versions
+Only the latest release and `main` are supported.
 
-Only the latest release of the Mac app and the `main` branch receive security updates.
+Report vulnerabilities privately via **Security → [Report a vulnerability](https://github.com/youming-ai/fetchly/security/advisories/new)**, not as a public issue. You will get a reply within 48 hours.
 
-## Reporting a Vulnerability
+## Notes
 
-Please **do not** open a public issue.
-
-Report it privately through GitHub: on this repository, open **Security → Report a vulnerability**
-([direct link](https://github.com/youming-ai/fetchly/security/advisories/new)). Include a description,
-reproduction steps, and impact. You will receive an acknowledgement within 48 hours.
-
-We will coordinate a fix and disclosure timeline with you.
-
-## Scope & Notes
-
-- Fetchly runs third-party executables it downloads once the user agrees (yt-dlp, ffmpeg, ffprobe, QuickJS). Each is checked against a SHA-256 before it is made executable: yt-dlp against the checksum file published in the same GitHub release, ffmpeg, ffprobe and QuickJS against hashes pinned in `macos/Sources/FetchlyCore/Tools.swift`. A compromised upstream release would still be trusted; that is the same trust a user of those tools places in them directly.
-- At most once a day Fetchly downloads yt-dlp again when the release's `SHA2-256SUMS` lists a new hash, with the same check.
-- The app is self-signed (not with an Apple Developer ID) and not notarized, so macOS cannot vouch for a download. Get `Fetchly.dmg` only from this repository's releases.
-- "Use cookies from" gives yt-dlp read access to that browser's cookies for every site, which is a live account session. It is off by default.
-- The app has no server and opens no port; everything runs as the current user.
+- Fetchly downloads yt-dlp, ffmpeg, ffprobe and QuickJS only after the user agrees, and checks each against a SHA-256 (yt-dlp: its release's `SHA2-256SUMS`; the rest: hashes pinned in `macos/Sources/FetchlyCore/Tools.swift`). A compromised upstream release would still be trusted.
+- The app is self-signed and not notarized. Get `Fetchly.dmg` only from this repository's releases.
+- "Use browser sign-in" gives yt-dlp read access to that browser's cookies for every site. It is off by default.
+- No server, no open port; everything runs as the current user.
