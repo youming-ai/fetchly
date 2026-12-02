@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * The page's backdrop: a planet limb filling the upper-right corner — a violet dust
- * surface, a cyan rim, sparse stars in the void.
+ * surface, a violet rim, sparse dark motes on the white page.
  *
  * Decorative only (the parent marks it hidden). The dust is painted once into an
  * offscreen canvas and drawn rotated under a fixed rim, so the loop only clears the
@@ -44,9 +44,9 @@ export function Backdrop({ className = "" }: { className?: string }) {
 			cy = -width * 0.3;
 			radius = width * 0.5;
 			rim = context.createLinearGradient(width * 0.3, 0, width, height * 0.85);
-			rim.addColorStop(0, "rgba(150, 240, 255, 0.9)");
-			rim.addColorStop(0.5, "rgba(214, 250, 255, 1)");
-			rim.addColorStop(1, "rgba(120, 226, 245, 0.75)");
+			rim.addColorStop(0, "rgba(167, 139, 250, 0.9)");
+			rim.addColorStop(0.5, "rgba(124, 58, 237, 1)");
+			rim.addColorStop(1, "rgba(139, 92, 246, 0.75)");
 		};
 
 		const seedStars = () => {
@@ -147,8 +147,8 @@ export function Backdrop({ className = "" }: { className?: string }) {
 					}
 				}
 			};
-			const limb = [203, 242, 255];
-			const lilac = [196, 181, 253];
+			const limb = [109, 40, 217];
+			const lilac = [167, 139, 250];
 			const violet = [168, 85, 247];
 			const magenta = [217, 70, 239];
 
@@ -180,10 +180,10 @@ export function Backdrop({ className = "" }: { className?: string }) {
 			context.clearRect(0, 0, width, height);
 
 			for (const star of stars) {
-				context.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+				context.fillStyle = `rgba(30, 16, 51, ${star.alpha * 0.35})`;
 				if (star.glow) {
 					context.save();
-					context.shadowColor = "rgba(200, 225, 255, 0.8)";
+					context.shadowColor = "rgba(124, 58, 237, 0.6)";
 					context.shadowBlur = 6;
 					context.beginPath();
 					context.arc(star.x, star.y, star.r, 0, Math.PI * 2);
@@ -195,7 +195,7 @@ export function Backdrop({ className = "" }: { className?: string }) {
 			}
 
 			// Short streaks running inward from the limb, the way a lit atmosphere bleeds.
-			context.strokeStyle = "rgba(214, 240, 255, 1)";
+			context.strokeStyle = "rgba(124, 58, 237, 1)";
 			context.lineWidth = 0.6;
 			for (const streak of streaks) {
 				if (streak.x1 < -60 || streak.y1 < -60) continue;
@@ -219,7 +219,7 @@ export function Backdrop({ className = "" }: { className?: string }) {
 			if (rim) {
 				context.save();
 				context.strokeStyle = rim;
-				context.shadowColor = "rgba(122, 231, 245, 0.75)";
+				context.shadowColor = "rgba(167, 139, 250, 0.6)";
 				context.shadowBlur = 18;
 				context.lineWidth = 1.6;
 				context.beginPath();

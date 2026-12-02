@@ -5,9 +5,9 @@
 /* Self-hosted fonts: no third-party request on every page load. */
 @import "./fonts.css";
 
-/* Dark-only page: draw native controls, scrollbars and the canvas for it. */
+/* Light-only page: draw native controls and scrollbars for it. */
 :root {
-	color-scheme: dark;
+	color-scheme: light;
 }
 
 html {
@@ -16,7 +16,7 @@ html {
 
 /* Brand-coloured selection in every region, header and footer included. */
 ::selection {
-	background-color: rgb(167 139 250 / 0.3);
+	background-color: rgb(124 58 237 / 0.18);
 }
 
 /* The micro-label: every section marker, nav item, table head and button in the
@@ -38,8 +38,8 @@ html {
 
 body {
 	@apply m-0;
-	background-color: #000;
-	color: var(--color-paper);
+	background-color: var(--color-page);
+	color: var(--color-fg);
 	font-family:
 		"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
 		"Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
@@ -50,13 +50,14 @@ body {
 
 @theme {
 	--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-	--color-ink: #000000;
-	--color-paper: #ededed;
-	--color-muted: #a1a1a1;
-	--color-dim: #8a8a8a;
-	--color-line: rgb(255 255 255 / 0.09);
-	--color-brand: #a78bfa;
-	--color-brand-light: #c4b5fd;
+	--color-page: #ffffff;
+	--color-fg: #0a0a0a;
+	--color-muted: #525252;
+	--color-dim: #6b6b6b;
+	--color-line: rgb(0 0 0 / 0.09);
+	/* Violet 600: white text on it and it as text on white both pass AA. */
+	--color-brand: #7c3aed;
+	--color-brand-hover: #6d28d9;
 }
 
 /* Japanese and Chinese have no spaces between words: `text-balance` splits them

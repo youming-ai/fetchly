@@ -61,7 +61,7 @@ export function LanguageMenu() {
 				aria-controls={open ? "language-menu" : undefined}
 				aria-label={`${t.language.label}: ${LOCALE_LABELS[locale]}`}
 				onClick={() => setOpen((current) => !current)}
-				className="label flex h-11 w-11 items-center justify-center gap-2 rounded-full text-muted transition-colors hover:bg-white/[0.06] hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:h-9 lg:w-auto lg:px-3"
+				className="label flex h-11 w-11 items-center justify-center gap-2 rounded-full text-muted transition-colors hover:bg-black/[0.06] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:h-9 lg:w-auto lg:px-3"
 			>
 				<Translate weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
 				<span className="hidden lg:inline">{LOCALE_LABELS[locale]}</span>
@@ -74,7 +74,7 @@ export function LanguageMenu() {
 					role="menu"
 					aria-label={t.language.label}
 					onKeyDown={handleMenuKeys}
-					className="fixed inset-x-2 top-[4rem] z-50 grid max-h-[calc(100dvh-5rem)] grid-cols-2 gap-0.5 overflow-y-auto border border-line bg-black p-1 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:max-h-[70vh] sm:w-[min(92vw,24rem)]"
+					className="fixed inset-x-2 top-[4rem] z-50 grid max-h-[calc(100dvh-5rem)] grid-cols-2 gap-0.5 overflow-y-auto border border-line bg-white p-1 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:max-h-[70vh] sm:w-[min(92vw,24rem)]"
 				>
 					{LOCALE_CODES.map((code) => (
 						<button
@@ -89,7 +89,7 @@ export function LanguageMenu() {
 								triggerRef.current?.focus();
 							}}
 							className={`flex h-11 w-full items-center justify-between gap-3 px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
-								code === locale ? "text-paper" : "text-muted hover:bg-white/[0.04] hover:text-paper"
+								code === locale ? "text-fg" : "text-muted hover:bg-black/[0.04] hover:text-fg"
 							}`}
 						>
 							<span>{LOCALE_LABELS[code]}</span>

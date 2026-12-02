@@ -14,7 +14,7 @@ import { Still } from "./Still";
  * the same thing. Stills: Blender Foundation, CC BY 3.0 (credited in the footer).
  */
 
-const panel = "border border-line bg-white/[0.015]";
+const panel = "border border-line bg-black/[0.015]";
 
 /** The built-in browser: a page playing a video, and Fetchly offering to save it. */
 export function BrowseDemo() {
@@ -29,7 +29,7 @@ export function BrowseDemo() {
 					<LockSimple weight="bold" className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
 					<span className="truncate font-mono text-[11px]">films.example/watch/sintel</span>
 				</span>
-				<span className="label flex shrink-0 items-center gap-1 rounded-[2px] bg-brand px-2 py-1 text-black">
+				<span className="label flex shrink-0 items-center gap-1 rounded-[2px] bg-brand px-2 py-1 text-white">
 					{t.home.demo.downloadVideo} · 1
 					<CaretDown weight="bold" className="h-3 w-3" aria-hidden="true" />
 				</span>
@@ -42,7 +42,7 @@ export function BrowseDemo() {
 				<Still src="/stills/sintel.jpg" className="aspect-video w-full" />
 				<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pt-10 pb-3">
 					<div className="h-0.5 bg-white/25">
-						<div className="h-full w-1/3 bg-paper" />
+						<div className="h-full w-1/3 bg-white" />
 					</div>
 				</div>
 			</div>

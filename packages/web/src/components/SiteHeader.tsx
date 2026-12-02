@@ -9,7 +9,7 @@ export function SiteHeader() {
 	const { t } = useI18n();
 
 	return (
-		<header className="sticky top-0 z-40 border-b border-line bg-black/85 backdrop-blur-md">
+		<header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
 			<div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-5 sm:gap-8 sm:px-8">
 				<a
 					href="/"
@@ -22,13 +22,13 @@ export function SiteHeader() {
 				<nav aria-label={t.nav.menu} className="label hidden items-center gap-7 text-muted md:flex">
 					<a
 						href="#features"
-						className="transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						{t.nav.features}
 					</a>
 					<a
 						href="#setup"
-						className="transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+						className="transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
 						{t.nav.setup}
 					</a>

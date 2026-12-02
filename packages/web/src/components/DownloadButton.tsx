@@ -16,7 +16,7 @@ export function DownloadButton({
 		<a
 			href={DOWNLOAD_URL}
 			aria-label={label}
-			className={`label inline-flex items-center justify-center gap-2 rounded-full bg-brand text-black transition-colors hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${className}`}
+			className={`label inline-flex items-center justify-center gap-2 rounded-full bg-brand text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page ${className}`}
 		>
 			{/* Outline weights read at 16px; the filled mark turns into a blob. */}
 			<AppleLogo weight="bold" className="h-4 w-4 shrink-0" aria-hidden="true" />

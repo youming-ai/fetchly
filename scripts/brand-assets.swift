@@ -157,13 +157,13 @@ render("macos/AppIcon.png", 1024, 1024) { ctx in
 	ctx.restoreGState()
 }
 
-// The social card: the site's black canvas, the mark, the tagline and one mono line.
+// The social card: the site's white canvas, the mark, the tagline and one mono line.
 render("\(web)/og.png", 1200, 630) { ctx in
-	ctx.setFillColor(color(0x000000))
+	ctx.setFillColor(color(0xFFFFFF))
 	ctx.fill(CGRect(x: 0, y: 0, width: 1200, height: 630))
 	// The hero's limb, out of frame: a violet glow in the bottom-right corner.
 	ctx.drawRadialGradient(
-		gradient([color(0xA78BFA, 0.28), color(0xA78BFA, 0)]),
+		gradient([color(0xA78BFA, 0.22), color(0xA78BFA, 0)]),
 		startCenter: CGPoint(x: 1180, y: 620), startRadius: 0,
 		endCenter: CGPoint(x: 1180, y: 620), endRadius: 660, options: []
 	)
@@ -182,7 +182,7 @@ render("\(web)/og.png", 1200, 630) { ctx in
 	}
 	let display = font("geist-1.woff2", family: "Geist", size: 76, weight: .semibold)
 	let mono = font("geist-mono-6.woff2", family: "Geist Mono", size: 22, weight: .medium)
-	centered("Paste a link.", y: 300, font: display, hex: 0xEDEDED)
-	centered("Keep the video.", y: 212, font: display, hex: 0xA78BFA)
-	centered("FREE · OPEN SOURCE · 1,800+ SITES", y: 132, font: mono, hex: 0x8A8A8A)
+	centered("Paste a link.", y: 300, font: display, hex: 0x0A0A0A)
+	centered("Keep the video.", y: 212, font: display, hex: 0x7C3AED)
+	centered("FREE · OPEN SOURCE · 1,800+ SITES", y: 132, font: mono, hex: 0x6B6B6B)
 }
