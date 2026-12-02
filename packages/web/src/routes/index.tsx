@@ -33,17 +33,10 @@ export const Route = createFileRoute("/")({
 	component: Home,
 });
 
-/** A hairline rule with a mono label, the page's only section marker. */
+/** A mono label, the page's only section marker. */
 function SectionMark({ label, heading = false }: { label: string; heading?: boolean }) {
-	return (
-		<div className="flex items-center gap-4">
-			{heading ? (
-				<h2 className="label text-brand">{label}</h2>
-			) : (
-				<span className="label text-brand">{label}</span>
-			)}
-		</div>
-	);
+	const Tag = heading ? "h2" : "p";
+	return <Tag className="label text-brand">{label}</Tag>;
 }
 
 function Home() {

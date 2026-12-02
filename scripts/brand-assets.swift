@@ -133,7 +133,7 @@ render("macos/AppIcon.png", 1024, 1024) { ctx in
 	ctx.restoreGState()
 
 	// Centred a touch high: the shadow below adds visual weight.
-	drawMark(ctx, in: markBox(center: CGPoint(x: 512, y: 520), side: 560), shadow: color(0x8A2A0C, 0.25))
+	drawMark(ctx, in: markBox(center: CGPoint(x: 512, y: 520), side: 560), shadow: color(0x4C1D95, 0.25))
 
 	ctx.saveGState()
 	ctx.addPath(tilePath)
