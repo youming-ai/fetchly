@@ -14,7 +14,7 @@ Fetchly is a free, open-source **macOS app** that downloads video from any site 
 | `macos/scripts/bundle.sh` | `Fetchly.app` for Apple silicon only (arm64; Intel is not supported), icon from `macos/AppIcon.png`, signs `Sparkle.framework` and the app with the stable self-signed `Fetchly Self-Signed` identity, `Fetchly.dmg`. |
 | `macos/scripts/self-sign.sh` / `import-signing-identity.sh` | Creates that identity in the login keychain (once per Mac), or imports it from the CI secrets into a throwaway keychain. Every build and release uses the same certificate so the app's designated requirement — and the user's Full Disk Access grant — survives updates. |
 | `macos/scripts/appcast.sh` | Generates and EdDSA-signs `dist/appcast.xml` for a release tag, with release notes from git and the DMG URL under that tag. |
-| `packages/web/` | TanStack Start, prerendered at build time to one page (`routes/index.tsx`), 13 locales in `src/i18n/locales` (`Messages = typeof en`), deployed as static assets on a Cloudflare Worker with `wrangler deploy` (`wrangler.jsonc`: Worker `fetchly`, no custom domain, no SPA fallback; `scripts/deploy-web.sh` deploys only a commit on `main`). |
+| `packages/web/` | TanStack Start, prerendered at build time to one page (`routes/index.tsx`), 13 locales in `src/i18n/locales` (`Messages = typeof en`), deployed as static assets on a Cloudflare Worker with `wrangler deploy` (`wrangler.jsonc`: Worker `fetchly` on the custom domain `fetchly.um1ng.me`, whose URL `packages/web/.env.production` sets as `VITE_SITE_URL`, no SPA fallback; `scripts/deploy-web.sh` deploys only a commit on `main`). |
 
 ## How a download works
 
