@@ -81,6 +81,8 @@ final class Store {
 	var deferredLink: String?
 	/// A pasted page yt-dlp could not read: the built-in browser may still find its video.
 	var unreadablePage: URL?
+	/// A pasted playlist waiting for its quality.
+	var pendingPlaylist: Playlist?
 	/// Dropping an unpicked browser stream deletes the cookie jar exported for it.
 	var pending: MediaInfo? {
 		didSet {
@@ -279,10 +281,17 @@ final class Store {
 		probeError = nil
 		unreadablePage = nil
 		pending = nil
+		pendingPlaylist = nil
 		do {
-			var info = try await Engine.probe(
+			let found = try await Engine.probe(
 				url, options: EngineOptions(cookies: cookies, browser: liveBrowserContext(browser))
 			)
+			guard case var .media(info) = found else {
+				// A browser stream is one video; only a pasted link can be a playlist.
+				guard browser == nil, case let .playlist(list) = found else { throw MediaError.unreadable }
+				pendingPlaylist = list
+				return
+			}
 			if let browser {
 				info.title = browser.title
 				info.thumbnail = info.thumbnail ?? thumbnail
@@ -306,6 +315,22 @@ final class Store {
 		)
 		pendingBrowser = nil  // the job owns the jar now
 		pending = nil
+		save()
+		pump()
+	}
+
+	/// Queues every video of `list` into a folder named after it, first video first.
+	func add(_ list: Playlist, _ choice: Choice) {
+		let into = folder.appendingPathComponent(list.folderName, isDirectory: true)
+		let added = list.entries.map {
+			Job(
+				pageURL: $0.pageURL, title: $0.title, thumbnail: $0.thumbnail, duration: $0.duration,
+				choice: choice, folder: into
+			)
+		}
+		// Newest on top, and `pump` starts the oldest: the list's first video goes first.
+		jobs.insert(contentsOf: added.reversed(), at: 0)
+		pendingPlaylist = nil
 		save()
 		pump()
 	}

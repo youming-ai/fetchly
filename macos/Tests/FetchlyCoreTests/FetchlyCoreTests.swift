@@ -13,7 +13,8 @@ import Testing
 		 {"format_id":"v3","vcodec":"avc1","acodec":"none","height":1920,"width":1080,"ext":"mp4","tbr":4000}
 		]}
 		"""
-	let info = try mediaInfo(fromJSON: Data(json.utf8), pageURL: "https://example.com/v")
+	guard case let .media(info) = try probeResult(fromJSON: Data(json.utf8), pageURL: "https://example.com/v")
+	else { Issue.record("not a video"); return }
 	#expect(info.title == "Clip")
 	// A 1920-tall vertical video reads as 1080p, like the 1080-tall landscape one.
 	#expect(info.choices.map(\.label) == ["1080p", "1080p", "720p", "MP3"])
@@ -23,16 +24,63 @@ import Testing
 	#expect(info.choices.last?.kind == .audio)
 }
 
-@Test func playlistTakesItsFirstEntry() throws {
-	let json = #"{"title":"List","entries":[{"title":"First","webpage_url":"https://example.com/1"}]}"#
-	let info = try mediaInfo(fromJSON: Data(json.utf8), pageURL: "https://example.com/list")
-	#expect(info.title == "First")
-	#expect(info.pageURL == "https://example.com/1")
-	#expect(info.choices.map(\.id) == ["vbest", "mp3"])
+/// A flat playlist: each entry's own page, title and largest thumbnail; entries
+/// without a page are skipped.
+@Test func playlistListsItsEntries() throws {
+	let json = #"""
+		{"_type":"playlist","title":"Open Movies: 2024/25","entries":[
+		 {"_type":"url","url":"https://example.com/1","title":"First","duration":61,
+		  "thumbnails":[{"url":"https://img/s.jpg"},{"url":"https://img/l.jpg"}]},
+		 {"_type":"url","url":"abc123","title":"No page"},
+		 {"_type":"url","url":"https://example.com/2"}
+		]}
+		"""#
+	guard case let .playlist(list) = try probeResult(fromJSON: Data(json.utf8), pageURL: "https://example.com/list")
+	else { Issue.record("not a playlist"); return }
+	#expect(list.title == "Open Movies: 2024/25")
+	#expect(list.entries.map(\.pageURL) == ["https://example.com/1", "https://example.com/2"])
+	#expect(list.entries.first?.thumbnail?.absoluteString == "https://img/l.jpg")
+	#expect(list.entries.first?.duration == 61)
+	#expect(list.folderName == "Open Movies- 2024-25")
+}
+
+/// A channel's home page lists its tabs; the first tab's videos are the playlist.
+@Test func channelTakesItsFirstTab() throws {
+	let json = #"""
+		{"_type":"playlist","title":"Studio","entries":[
+		 {"_type":"playlist","title":"Studio - Videos","entries":[{"_type":"url","url":"https://example.com/v"}]},
+		 {"_type":"playlist","title":"Studio - Shorts","entries":[{"_type":"url","url":"https://example.com/s"}]}
+		]}
+		"""#
+	guard case let .playlist(list) = try probeResult(fromJSON: Data(json.utf8), pageURL: "https://example.com/c")
+	else { Issue.record("not a playlist"); return }
+	#expect(list.title == "Studio")
+	#expect(list.entries.map(\.pageURL) == ["https://example.com/v"])
+}
+
+@Test func playlistWithoutReadableEntriesThrows() {
+	#expect(throws: MediaError.self) {
+		try probeResult(fromJSON: Data(#"{"entries":[{"url":"abc"}]}"#.utf8), pageURL: "x")
+	}
+}
+
+@Test func playlistFolderNameIsOneSafeComponent() {
+	let name = { (title: String) in Playlist(title: title, entries: []).folderName }
+	#expect(name("..hidden\n") == "hidden")
+	#expect(name("  ") == "Playlist")
+	#expect(name(String(repeating: "x", count: 300)).count == 100)
+}
+
+/// Playlist choices cap the resolution by yt-dlp's `res` (the short side), still H.264 first.
+@Test func playlistChoicesCapTheResolution() {
+	#expect(playlistChoices.map(\.label).dropFirst() == ["2160p", "1080p", "720p", "480p", "MP3"])
+	let p720 = playlistChoices.first { $0.id == "v720" }
+	#expect(p720?.arguments.contains("vcodec:h264,res:720,acodec:m4a") == true)
+	#expect(playlistChoices.first?.arguments.contains("vcodec:h264,res,acodec:m4a") == true)
 }
 
 @Test func unreadableMetadataThrows() {
-	#expect(throws: MediaError.self) { try mediaInfo(fromJSON: Data("[]".utf8), pageURL: "x") }
+	#expect(throws: MediaError.self) { try probeResult(fromJSON: Data("[]".utf8), pageURL: "x") }
 }
 
 @Test func progressLinesParseAndNAIsUnknown() {
@@ -133,6 +181,8 @@ import Testing
 	)
 	#expect(args.contains("50%% off- a-b%(height& [{}p]|)s.%(ext)s"))
 	#expect(args.contains("--ignore-config"))
+	// Each job is one video, even when its link names a playlist.
+	#expect(args.contains("--no-playlist") && args.contains("--playlist-items"))
 	#expect(args.contains("--referer") && args.contains("--cookies"))
 	#expect(!args.contains("--cookies-from-browser"))
 	// A jar that is gone must not be passed: yt-dlp treats a missing path as fatal.

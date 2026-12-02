@@ -122,3 +122,4 @@
 "yt-dlp took too long to read this page." = "yt-dlp가 이 페이지를 읽는 데 너무 오래 걸렸습니다.";
 "yt-dlp stopped without saying why." = "yt-dlp가 이유를 밝히지 않고 중지되었습니다.";
 "Could not start %@: %@" = "%@ 시작 실패: %@";
+"%lld videos, saved into the folder “%@”." = "동영상 %lld개를 “%@” 폴더에 저장합니다.";

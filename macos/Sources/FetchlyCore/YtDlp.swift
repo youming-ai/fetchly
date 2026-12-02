@@ -45,7 +45,8 @@ public struct EngineOptions: Sendable {
 			// A user's own yt-dlp config (--download-archive, --exec, -o) would change
 			// what every job does and break the `[fetchly-file]` contract.
 			"--ignore-config",
-			"--no-playlist", "--playlist-items", "1",
+			// A link to a video in a playlist means the video.
+			"--no-playlist",
 			"--ffmpeg-location", AppPaths.bin.path,
 			"--js-runtimes", "quickjs:\(AppPaths.quickJS.path)",
 			"--no-warnings",
@@ -80,18 +81,28 @@ func engineError(from stderr: [String]) -> EngineError {
 }
 
 public enum Engine {
-	public static func probe(_ url: String, options: EngineOptions) async throws -> MediaInfo {
+	public static func probe(_ url: String, options: EngineOptions) async throws -> Probe {
+		let found = try await read(url, options: options)
+		// A one-video playlist is that video; its flat entry has no formats yet.
+		if case let .playlist(list) = found, list.entries.count == 1 {
+			return try await read(list.entries[0].pageURL, options: options)
+		}
+		return found
+	}
+
+	private static func read(_ url: String, options: EngineOptions) async throws -> Probe {
+		// shortcut: a playlist lists at most its first 500 videos; page through it if
+		// people paste whole channels.
+		let args = options.common + ["--flat-playlist", "--playlist-items", "1:500", "-J", "--", url]
 		// A page yt-dlp cannot parse must not leave the link bar spinning for ever.
-		let result = try await ProcessRunner.run(
-			AppPaths.ytDlp, options.common + ["-J", "--", url], limit: .seconds(90)
-		)
+		let result = try await ProcessRunner.run(AppPaths.ytDlp, args, limit: .seconds(90))
 		if result.timedOut {
 			throw EngineError(message: String(localized: "yt-dlp took too long to read this page."))
 		}
 		guard result.status == 0 else {
 			throw engineError(from: result.stderr.components(separatedBy: "\n"))
 		}
-		return try mediaInfo(fromJSON: Data(result.stdout.utf8), pageURL: url)
+		return try probeResult(fromJSON: Data(result.stdout.utf8), pageURL: url)
 	}
 
 	/// Arguments for one job. Partial files go to `partials`, so a paused or removed
@@ -103,7 +114,7 @@ public enum Engine {
 		// ` [720p]` only when the height is known, never ` [NAp]`.
 		let title = options.browser.map { literalTitle($0.title) } ?? "%(title).150B"
 		let name = choice.kind == .video ? "\(title)%(height& [{}p]|)s.%(ext)s" : "\(title).%(ext)s"
-		return options.common + choice.arguments + [
+		return options.common + ["--playlist-items", "1"] + choice.arguments + [
 			"-P", "home:\(folder.path)", "-P", "temp:\(partials.path)",
 			"-o", name,
 			"--newline", "--progress",

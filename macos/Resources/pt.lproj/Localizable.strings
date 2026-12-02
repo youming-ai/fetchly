@@ -122,3 +122,4 @@
 "yt-dlp took too long to read this page." = "O yt-dlp demorou demais para ler esta página.";
 "yt-dlp stopped without saying why." = "O yt-dlp parou sem informar o motivo.";
 "Could not start %@: %@" = "Não foi possível iniciar %@: %@";
+"%lld videos, saved into the folder “%@”." = "%lld vídeos, salvos na pasta “%@”.";

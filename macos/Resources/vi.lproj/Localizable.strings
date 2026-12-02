@@ -122,3 +122,4 @@
 "yt-dlp took too long to read this page." = "yt-dlp mất quá nhiều thời gian để đọc trang này.";
 "yt-dlp stopped without saying why." = "yt-dlp đã dừng mà không nêu lý do.";
 "Could not start %@: %@" = "Không thể khởi chạy %@: %@";
+"%lld videos, saved into the folder “%@”." = "%lld video, lưu vào thư mục “%@”.";

@@ -122,3 +122,4 @@
 "yt-dlp took too long to read this page." = "yt-dlp 读取此页面超时。";
 "yt-dlp stopped without saying why." = "yt-dlp 已停止，但没有说明原因。";
 "Could not start %@: %@" = "无法启动 %@：%@";
+"%lld videos, saved into the folder “%@”." = "共 %lld 个视频，保存到“%@”文件夹。";
