@@ -86,41 +86,94 @@ export function Backdrop({ className = "" }: { className?: string }) {
 		};
 
 		const paintSurface = () => {
-			surface.width = Math.round(width * dpr);
-			surface.height = Math.round(height * dpr);
-			surfaceContext.setTransform(dpr, 0, 0, dpr, 0, 0);
-			surfaceContext.clearRect(0, 0, width, height);
+			// The whole disc, not just the part in view: the surface turns, and every part of
+			// it reaches the canvas sooner or later.
+			const side = radius * 2;
+			// Capped so a wide screen's disc stays a modest bitmap.
+			const scale = Math.min(dpr, 2560 / side);
+			const size = Math.max(1, Math.round(side * scale));
+			surface.width = size;
+			surface.height = size;
 
-			// Uniform over the visible disc, so the density is set by the canvas area and
-			// not by how much of a much larger circle happens to fall inside it.
-			const motes = Math.round(width * height * 0.012);
+			// Density is set by the canvas area over the part of the disc in view, so the
+			// dust looks the same at any width; that part's area is estimated by sampling.
 			const left = Math.max(0, cx - radius);
 			const right = Math.min(width, cx + radius);
 			const top = Math.max(0, cy - radius);
 			const bottom = Math.min(height, cy + radius);
-			let placed = 0;
-			for (let tries = 0; placed < motes && tries < motes * 4; tries += 1) {
+			const samples = 2000;
+			let inside = 0;
+			for (let i = 0; i < samples; i += 1) {
 				const x = left + Math.random() * (right - left);
 				const y = top + Math.random() * (bottom - top);
-				const depth = radius - Math.hypot(x - cx, y - cy);
-				if (depth < 0) continue;
+				if (Math.hypot(x - cx, y - cy) < radius) inside += 1;
+			}
+			const visibleArea = (Math.max(inside, 1) / samples) * (right - left) * (bottom - top);
+			const density = (width * height * 0.012) / visibleArea;
+			// The core never comes nearer the canvas than its closest corner; leave it empty.
+			const nearest = Math.hypot(
+				cx - Math.min(Math.max(cx, 0), width),
+				cy - Math.min(Math.max(cy, 0), height),
+			);
+			// Capped: a sliver of disc in view would otherwise ask for millions.
+			const motes = Math.min(
+				800_000,
+				Math.round(density * Math.PI * (radius * radius - nearest * nearest)),
+			);
+
+			// Hundreds of thousands of motes: written as pixels, since a fillRect each takes
+			// a quarter of a second.
+			const image = surfaceContext.createImageData(size, size);
+			const pixels = image.data;
+			/** A mote as fillRect would paint it: area coverage per pixel, blended source-over. */
+			const dot = (x: number, y: number, extent: number, rgb: number[], alpha: number) => {
+				const x0 = x * scale;
+				const y0 = y * scale;
+				const x1 = x0 + extent * scale;
+				const y1 = y0 + extent * scale;
+				for (let py = Math.floor(y0); py < Math.min(size, Math.ceil(y1)); py += 1) {
+					for (let px = Math.floor(x0); px < Math.min(size, Math.ceil(x1)); px += 1) {
+						const cover =
+							(Math.min(x1, px + 1) - Math.max(x0, px)) * (Math.min(y1, py + 1) - Math.max(y0, py));
+						const source = Math.min(1, alpha) * cover;
+						const i = (py * size + px) * 4;
+						const below = (pixels[i + 3] / 255) * (1 - source);
+						const out = source + below;
+						if (out <= 0) continue;
+						pixels[i] = (rgb[0] * source + pixels[i] * below) / out;
+						pixels[i + 1] = (rgb[1] * source + pixels[i + 1] * below) / out;
+						pixels[i + 2] = (rgb[2] * source + pixels[i + 2] * below) / out;
+						pixels[i + 3] = out * 255;
+					}
+				}
+			};
+			const limb = [203, 242, 255];
+			const lilac = [196, 181, 253];
+			const violet = [168, 85, 247];
+			const magenta = [217, 70, 239];
+
+			for (let placed = 0; placed < motes; ) {
+				const x = Math.random() * side;
+				const y = Math.random() * side;
+				const distance = Math.hypot(x - radius, y - radius);
+				if (distance > radius || distance < nearest) continue;
 				placed += 1;
 
-				const closeness = 1 - Math.min(1, depth / (radius * 0.9));
+				const closeness = 1 - Math.min(1, (radius - distance) / (radius * 0.9));
+				const extent = closeness > 0.8 ? 1.4 : 1;
 				const roll = Math.random();
 				if (closeness > 0.94 && roll > 0.35) {
 					// The bright band hugging the limb.
-					surfaceContext.fillStyle = `rgba(203, 242, 255, ${0.35 + Math.random() * 0.5})`;
+					dot(x, y, extent, limb, 0.35 + Math.random() * 0.5);
 				} else if (roll > 0.55) {
-					surfaceContext.fillStyle = `rgba(196, 181, 253, ${0.1 + closeness * 0.55})`;
+					dot(x, y, extent, lilac, 0.1 + closeness * 0.55);
 				} else if (roll > 0.22) {
-					surfaceContext.fillStyle = `rgba(168, 85, 247, ${0.08 + closeness * 0.5})`;
+					dot(x, y, extent, violet, 0.08 + closeness * 0.5);
 				} else {
-					surfaceContext.fillStyle = `rgba(217, 70, 239, ${0.05 + closeness * 0.4})`;
+					dot(x, y, extent, magenta, 0.05 + closeness * 0.4);
 				}
-				const size = closeness > 0.8 ? 1.4 : 1;
-				surfaceContext.fillRect(x, y, size, size);
 			}
+			surfaceContext.putImageData(image, 0, 0);
 		};
 
 		const paintFrame = () => {
@@ -160,7 +213,7 @@ export function Backdrop({ className = "" }: { className?: string }) {
 			context.translate(cx, cy);
 			context.rotate(angle);
 			context.translate(-cx, -cy);
-			context.drawImage(surface, 0, 0, width, height);
+			context.drawImage(surface, cx - radius, cy - radius, radius * 2, radius * 2);
 			context.restore();
 
 			if (rim) {
