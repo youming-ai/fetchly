@@ -1,52 +1,36 @@
 # Contributing
 
-Thanks for considering a contribution!
+Bug reports and PRs are welcome. For a broken link, include the URL (if shareable), the Fetchly and yt-dlp versions from Settings, and the error. If yt-dlp fails on it from the command line too, report it [upstream](https://github.com/yt-dlp/yt-dlp/issues).
 
 ## Mac app (`macos/`)
 
-Prerequisites: Swift 6 (Xcode 16+ or the Command Line Tools), macOS 14+.
+Swift 6 (Xcode 16+ or the Command Line Tools), macOS 14+ on Apple silicon.
 
 ```bash
 cd macos
-swift test          # FetchlyCore: formats, progress parsing, checksums, process groups
-swift run Fetchly    # run the app from source
+swift test                         # FetchlyCore tests
+swift run Fetchly                  # run from source
+scripts/self-sign.sh               # once: the identity bundle.sh signs with
+VERSION=1.0.0 scripts/bundle.sh    # dist/Fetchly.app + Fetchly.dmg
 ```
 
-`FetchlyCore` must not import SwiftUI; anything testable goes there. Sparkle (for
-self-updates) is the only third-party Swift package; please discuss before adding another.
-
-With only the Command Line Tools on the macOS 27 SDK, build against the 26.x SDK:
-`SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk swift build` (see
-`AGENTS.md` for the matching `swift test` flags).
-
-New UI strings go into `macos/Resources/en.lproj/Localizable.strings` and every other
-locale; `macos/scripts/check-localizations.sh` checks that all locales share the same keys.
+With only the Command Line Tools on the macOS 27 SDK, prefix builds with `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` (see `AGENTS.md` for `swift test`). New UI strings go into every `macos/Resources/*.lproj/Localizable.strings`.
 
 ## Website (`packages/web/`)
 
-Prerequisites: [Bun](https://bun.sh/) (version in `.bun-version`).
+[Bun](https://bun.sh/), version in `.bun-version`.
 
 ```bash
-bun install          # installs git hooks via lefthook
+bun install          # also installs the lefthook git hooks
 bun dev              # http://localhost:5173
-bunx biome ci .      # lint (Biome: tabs, 100 cols, double quotes)
-bun run typecheck
-bun run build        # never bare `bun build` (Bun's bundler)
+bun run check && bun run typecheck && bun run build
 ```
 
-TanStack Start prerenders to static HTML at build time; do not add an SSR runtime,
-and keep components renderable without `window`/`document`.
+## Pull requests
 
-## Reporting a bug
+Keep them small, delete old code paths instead of shimming, and say how you tested (which links, for app changes). AI-assisted commits carry a `Co-Authored-By: Claude` trailer.
 
-Open an issue with the link that failed (if you can share it), the Fetchly and yt-dlp
-versions from Settings, and the error shown. Many site breakages are fixed upstream
-in yt-dlp first; Fetchly picks up a new yt-dlp within a day.
+## Releasing (maintainers)
 
-## Pull Requests
-
-- Keep PRs focused and small; delete old code paths instead of shimming.
-- Describe the change and how you tested it (which video links for app changes).
-- AI-assisted commits must include a `Co-Authored-By: Claude` trailer.
-
-See `AGENTS.md` for the architecture reference.
+- **App**: push a `v1.2.3` tag, then approve the `release` environment in Actions. `macos.yml` builds and signs `Fetchly.dmg` and `appcast.xml` and publishes the release. Its secrets (`SPARKLE_PRIVATE_KEY`, `SIGNING_P12_BASE64`, `SIGNING_P12_PASSWORD`) live in that environment.
+- **Website**: deployed by hand from `main`: `bun run build:web && bash scripts/deploy-web.sh`.

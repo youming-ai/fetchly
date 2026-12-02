@@ -1,0 +1,38 @@
+# Fetchly
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Português](README.pt.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md)
+
+Un'app per Mac gratuita e open source che salva il video dietro un link in MP4 o MP3.
+
+**[Scarica Fetchly.dmg](https://github.com/youming-ai/fetchly/releases/latest/download/Fetchly.dmg)** · macOS 14+, Apple silicon · [fetchly.um1ng.me](https://fetchly.um1ng.me)
+
+## Funzioni
+
+- **Incolla un link**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) lo legge (oltre 1.800 siti); scegli una risoluzione o MP3.
+- **Apri la pagina**: se il video compare solo dopo la riproduzione o l'accesso, il browser integrato cattura lo stream HLS/DASH.
+- **MP4 che si apre ovunque**: H.264 + AAC, si apre in QuickTime e su iPhone.
+- **Coda**: più download insieme; pausa, ripresa, anche dopo aver chiuso l'app.
+- **Accessi**: accedi nel browser integrato o usa i cookie di Safari, Chrome, Firefox e altri.
+- **Solo in locale**: nessun server, nessun account, nessun tracciamento. 13 lingue, chiaro e scuro.
+- **Si aggiorna da sé**: yt-dlp ogni giorno, l'app con aggiornamenti Sparkle firmati.
+
+Gli stream protetti da DRM (Netflix, Disney+…) non si possono salvare.
+
+## Primo avvio
+
+Fetchly non è autenticato da Apple, quindi macOS lo blocca una volta:
+
+1. Trascina Fetchly da `Fetchly.dmg` in Applicazioni e aprilo.
+2. Impostazioni di Sistema → Privacy e sicurezza → **Apri comunque**.
+
+Poi Fetchly chiede il consenso prima di scaricare i suoi strumenti (yt-dlp, QuickJS, ffmpeg; circa 110 MB) in `~/Library/Application Support/Fetchly/bin` e verifica lo SHA-256 di ciascuno prima di eseguirlo.
+
+## Sviluppo
+
+Vedi [CONTRIBUTING.md](CONTRIBUTING.md). Architettura: [AGENTS.md](AGENTS.md). Sicurezza: [SECURITY.md](SECURITY.md).
+
+## Licenza e avvertenze
+
+[MIT](LICENSE). yt-dlp, ffmpeg e QuickJS mantengono le proprie licenze e vengono scaricati dalla fonte, non ridistribuiti qui.
+
+Scarica solo video che hai il diritto di conservare. L'uso è sotto la tua responsabilità; scaricare materiale protetto da copyright senza permesso può violare la legge e i termini del sito. Fetchly non aggira i DRM, non ospita né distribuisce video e non è affiliato a YouTube, Google o altri siti. Fornito "così com'è", senza garanzia.
