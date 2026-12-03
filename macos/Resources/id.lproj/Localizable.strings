@@ -123,3 +123,14 @@
 "yt-dlp stopped without saying why." = "yt-dlp berhenti tanpa memberi alasan.";
 "Could not start %@: %@" = "Tidak dapat memulai %@: %@";
 "%lld videos, saved into the folder “%@”." = "%lld video, disimpan ke folder “%@”.";
+"Pasted links" = "Tautan yang ditempel";
+"%lld videos, saved into the download folder." = "%lld video, disimpan ke folder unduhan.";
+"Show in menu bar" = "Tampilkan di bar menu";
+"Embed subtitles" = "Sematkan subtitle";
+"In your Mac's languages and English, when the video has them." = "Dalam bahasa Mac Anda dan bahasa Inggris, jika videonya punya.";
+"None of these links could be read." = "Tidak ada tautan yang dapat dibaca.";
+"%lld of these links could not be read." = "%lld tautan tidak dapat dibaca.";
+"Downloading: %lld" = "Mengunduh: %lld";
+"Waiting: %lld" = "Menunggu: %lld";
+"Open Fetchly" = "Buka Fetchly";
+"Quit Fetchly" = "Keluar dari Fetchly";

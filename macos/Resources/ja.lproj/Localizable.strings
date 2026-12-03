@@ -123,3 +123,14 @@
 "yt-dlp stopped without saying why." = "yt-dlpが理由不明のまま停止しました。";
 "Could not start %@: %@" = "%@ を起動できませんでした: %@";
 "%lld videos, saved into the folder “%@”." = "%lld 本の動画を「%@」フォルダに保存します。";
+"Pasted links" = "貼り付けたリンク";
+"%lld videos, saved into the download folder." = "%lld 本の動画をダウンロードフォルダに保存します。";
+"Show in menu bar" = "メニューバーに表示";
+"Embed subtitles" = "字幕を埋め込む";
+"In your Mac's languages and English, when the video has them." = "動画に字幕があれば、Macの言語と英語で埋め込みます。";
+"None of these links could be read." = "どのリンクも読み取れませんでした。";
+"%lld of these links could not be read." = "%lld 件のリンクを読み取れませんでした。";
+"Downloading: %lld" = "ダウンロード中：%lld";
+"Waiting: %lld" = "待機中：%lld";
+"Open Fetchly" = "Fetchlyを開く";
+"Quit Fetchly" = "Fetchlyを終了";

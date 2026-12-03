@@ -77,8 +77,9 @@ final class Store {
 	var probeError: String?
 	/// What the link bar holds.
 	var linkDraft = ""
-	/// A link that arrived before yt-dlp was installed: probed as soon as it is.
-	var deferredLink: String?
+	/// The latest link submitted while the engine is unavailable or busy.
+	private var deferredLink: String?
+	private var browserSignInGeneration = 0
 	/// A pasted page yt-dlp could not read: the built-in browser may still find its video.
 	var unreadablePage: URL?
 	/// A pasted playlist waiting for its quality.
@@ -104,6 +105,30 @@ final class Store {
 		didSet { UserDefaults.standard.set(appearance.rawValue, forKey: "appearance") }
 	}
 
+	/// Videos get their subtitles embedded, in the Mac's languages and English.
+	var subtitles: Bool {
+		didSet { UserDefaults.standard.set(subtitles, forKey: "subtitles") }
+	}
+
+	var showsMenuBarItem: Bool {
+		didSet { UserDefaults.standard.set(showsMenuBarItem, forKey: "showsMenuBarItem") }
+	}
+
+	/// The Mac's first two languages and English, as language codes.
+	private var subtitleLanguages: [String] {
+		var codes: [String] = []
+		for identifier in Locale.preferredLanguages.prefix(2) + ["en"] {
+			if let code = Locale(identifier: identifier).language.languageCode?.identifier, !codes.contains(code) {
+				codes.append(code)
+			}
+		}
+		return codes
+	}
+
+	private func withSubtitles(_ choice: Choice) -> Choice {
+		subtitles ? embeddingSubtitles(choice, languages: subtitleLanguages) : choice
+	}
+
 	@ObservationIgnored private var quitObserver: NSObjectProtocol?
 	@ObservationIgnored private var runs: [UUID: DownloadRun] = [:]
 	/// Runs told to stop that have not exited yet. Their job cannot restart until
@@ -124,6 +149,8 @@ final class Store {
 		folder = UserDefaults.standard.string(forKey: "folder").map { URL(fileURLWithPath: $0) } ?? downloads
 		cookies = UserDefaults.standard.string(forKey: "cookies").flatMap(CookieBrowser.init) ?? .none
 		appearance = UserDefaults.standard.string(forKey: "appearance").flatMap(Appearance.init) ?? .system
+		subtitles = UserDefaults.standard.bool(forKey: "subtitles")
+		showsMenuBarItem = UserDefaults.standard.object(forKey: "showsMenuBarItem") as? Bool ?? true
 		maxRunning = UserDefaults.standard.object(forKey: "maxRunning") as? Int ?? 2
 		do {
 			jobs = try JSONDecoder().decode([Job].self, from: Data(contentsOf: AppPaths.jobs))
@@ -150,6 +177,9 @@ final class Store {
 
 
 	var isDownloading: Bool { jobs.contains { $0.state == .running } }
+
+	var runningCount: Int { jobs.filter { $0.state == .running }.count }
+	var queuedCount: Int { jobs.filter { $0.state == .queued }.count }
 
 	func count(_ section: SidebarItem) -> Int { jobs.filter(section.includes).count }
 
@@ -248,7 +278,7 @@ final class Store {
 
 	/// A link that arrived while yt-dlp was being installed or updated.
 	private func probeDeferredLink() async {
-		guard let link = deferredLink, !updating, installed.contains(.engine) else { return }
+		guard let link = deferredLink, canProbe else { return }
 		deferredLink = nil
 		await probe(link)
 	}
@@ -261,27 +291,44 @@ final class Store {
 	/// Reads `link` with yt-dlp. A stream from the built-in browser is fetched as that
 	/// browser (its cookies must be exported first) and titled after its page.
 	func probe(_ link: String, browser: BrowserContext? = nil, thumbnail: URL? = nil) async {
+		guard canProbe else {
+			if browser == nil { deferredLink = link }
+			if let jar = browser?.cookies { try? FileManager.default.removeItem(at: jar) }
+			return
+		}
+		// A newly submitted link takes precedence over any previously deferred link.
+		deferredLink = nil
+		probing = true
+		let signInGeneration = browserSignInGeneration
+		await updateIfDue()
+		await resolve(link, browser: browser, thumbnail: thumbnail, signInGeneration: signInGeneration)
+		while let next = deferredLink {
+			deferredLink = nil
+			await resolve(next, browser: nil, thumbnail: nil, signInGeneration: browserSignInGeneration)
+		}
+		probing = false
+	}
+
+	private func resolve(
+		_ link: String, browser: BrowserContext?, thumbnail: URL?, signInGeneration: Int
+	) async {
 		// The jar exported for this stream lives only as long as the stream is pending.
 		var keptJar = false
 		defer { if !keptJar, let jar = browser?.cookies { try? FileManager.default.removeItem(at: jar) } }
+		probeError = nil
+		unreadablePage = nil
+		pending = nil
+		pendingPlaylist = nil
+		let pasted = links(in: link)
+		if browser == nil, pasted.count > 1 {
+			await probe(several: pasted)
+			return
+		}
 		let url = link.trimmingCharacters(in: .whitespacesAndNewlines)
 		guard let parsed = URL(string: url), ["http", "https"].contains(parsed.scheme?.lowercased()) else {
 			probeError = String(localized: "Paste a link that starts with http:// or https://.")
 			return
 		}
-		// The daily yt-dlp check replaces the binary; probing through it reads a half-written tree.
-		guard !updating else {
-			deferredLink = url
-			return
-		}
-		guard !probing else { return }
-		probing = true
-		defer { probing = false }
-		await updateIfDue()
-		probeError = nil
-		unreadablePage = nil
-		pending = nil
-		pendingPlaylist = nil
 		do {
 			let found = try await Engine.probe(
 				url, options: EngineOptions(cookies: cookies, browser: liveBrowserContext(browser))
@@ -297,11 +344,35 @@ final class Store {
 				info.thumbnail = info.thumbnail ?? thumbnail
 			}
 			pending = info
-			pendingBrowser = browser
-			keptJar = true
+			if var browser {
+				keptJar = signInGeneration == browserSignInGeneration
+				if !keptJar { browser.cookies = nil }
+				pendingBrowser = browser
+			}
 		} catch {
 			probeError = error.localizedDescription
 			if browser == nil { unreadablePage = parsed }
+		}
+	}
+
+	/// Links pasted together: read four at a time, offered as one list. A link that
+	/// cannot be read is counted, not fatal.
+	private func probe(several links: [String]) async {
+		let options = EngineOptions(cookies: cookies)
+		var found = [Probe?](repeating: nil, count: links.count)
+		await withTaskGroup(of: (Int, Probe?).self) { group in
+			for (index, link) in links.enumerated() {
+				if index >= 4, let (done, probe) = await group.next() { found[done] = probe }
+				group.addTask { (index, try? await Engine.probe(link, options: options)) }
+			}
+			for await (done, probe) in group { found[done] = probe }
+		}
+		let failed = found.filter { $0 == nil }.count
+		pendingPlaylist = batch(found.compactMap { $0 })
+		if pendingPlaylist == nil {
+			probeError = String(localized: "None of these links could be read.")
+		} else if failed > 0 {
+			probeError = String(format: String(localized: "%lld of these links could not be read."), failed)
 		}
 	}
 
@@ -309,7 +380,7 @@ final class Store {
 		jobs.insert(
 			Job(
 				pageURL: info.pageURL, title: info.title, thumbnail: info.thumbnail, duration: info.duration,
-				choice: choice, folder: folder, browser: pendingBrowser
+				choice: withSubtitles(choice), folder: folder, browser: pendingBrowser
 			),
 			at: 0
 		)
@@ -321,7 +392,8 @@ final class Store {
 
 	/// Queues every video of `list` into a folder named after it, first video first.
 	func add(_ list: Playlist, _ choice: Choice) {
-		let into = folder.appendingPathComponent(list.folderName, isDirectory: true)
+		let into = list.folderName.map { folder.appendingPathComponent($0, isDirectory: true) } ?? folder
+		let choice = withSubtitles(choice)
 		let added = list.entries.map {
 			Job(
 				pageURL: $0.pageURL, title: $0.title, thumbnail: $0.thumbnail, duration: $0.duration,
@@ -371,10 +443,6 @@ final class Store {
 	func pasteAndGet() async {
 		guard let text = NSPasteboard.general.string(forType: .string) else { return }
 		linkDraft = text
-		guard canProbe else {
-			deferredLink = text
-			return
-		}
 		await probe(text)
 	}
 
@@ -416,6 +484,19 @@ final class Store {
 		if let jar = job.browser?.cookies { try? FileManager.default.removeItem(at: jar) }
 	}
 
+	/// Revoke saved jars immediately. Active probes and runs also remove them when they exit.
+	func clearBrowserSignIns() {
+		browserSignInGeneration += 1
+		pendingBrowser?.cookies = nil
+		for index in jobs.indices where jobs[index].browser?.cookies != nil {
+			jobs[index].browser?.cookies = nil
+		}
+		for jar in AppPaths.browserCookieJars() {
+			try? FileManager.default.removeItem(at: jar)
+		}
+		save()
+	}
+
 	func reveal(_ file: URL) {
 		NSWorkspace.shared.activateFileViewerSelecting([file])
 	}
@@ -449,24 +530,24 @@ final class Store {
 
 	private func start(_ index: Int) {
 		let job = jobs[index]
+		let browser = liveBrowserContext(job.browser)
+		let signInGeneration = browserSignInGeneration
 		do {
 			let run = try DownloadRun(
-				pageURL: job.pageURL, choice: job.choice, folder: job.folder, partials: job.partials,
-				// shortcut: a resumed browser job reuses the last exported cookies; export
-				// again here if sites start expiring them between pause and resume.
-				options: EngineOptions(cookies: cookies, browser: liveBrowserContext(job.browser))
+				pageURL: job.pageURL, choice: job.choice, partials: job.partials,
+				options: EngineOptions(cookies: cookies, browser: browser)
 			)
 			runs[job.id] = run
 			jobs[index].state = .running
 			save()
-			Task { await follow(job.id, run) }
+			Task { await follow(job.id, run, jar: browser?.cookies, signInGeneration: signInGeneration) }
 		} catch {
 			jobs[index].state = .failed(error.localizedDescription)
 			save()
 		}
 	}
 
-	private func follow(_ id: UUID, _ run: DownloadRun) async {
+	private func follow(_ id: UUID, _ run: DownloadRun, jar: URL?, signInGeneration: Int) async {
 		for await event in run.events {
 			// A paused or removed job's run ends with `.failed`; that is not news.
 			guard runs[id] === run, let index = jobs.firstIndex(where: { $0.id == id }) else { continue }
@@ -474,14 +555,22 @@ final class Store {
 			case let .progress(progress):
 				jobs[index].progress = progress
 			case let .finished(file):
-				jobs[index].state = .done(file)
-				let size = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.size] as? NSNumber
-				jobs[index].savedBytes = size?.int64Value
-				try? FileManager.default.removeItem(at: jobs[index].partials)
-				Notifier.downloadFinished(jobs[index].title)
+				do {
+					let saved = try DownloadRun.deliver(file, to: jobs[index].folder)
+					jobs[index].state = .done(saved)
+					let size = (try? FileManager.default.attributesOfItem(atPath: saved.path))?[.size] as? NSNumber
+					jobs[index].savedBytes = size?.int64Value
+					try? FileManager.default.removeItem(at: jobs[index].partials)
+					Notifier.downloadFinished(jobs[index].title)
+				} catch {
+					jobs[index].state = .failed(error.localizedDescription)
+				}
 			case let .failed(error):
 				jobs[index].state = .failed(error.message)
 			}
+		}
+		if signInGeneration != browserSignInGeneration, let jar {
+			try? FileManager.default.removeItem(at: jar)
 		}
 		if runs[id] === run {
 			runs[id] = nil

@@ -14,8 +14,8 @@ Fetchly is a free, open-source **macOS app** that downloads video with [yt-dlp](
 
 ## How a download works
 
-1. `Engine.probe` runs `yt-dlp -J --no-playlist --flat-playlist` (90 s limit). A video gets one choice per height (max 8), a `Best` fallback, then MP3. A playlist or channel (first 500 entries; a channel home takes its first tab) gets `playlistChoices` (Best, a `res:` cap, MP3) and is queued into a folder named after it; a one-video playlist is read again as that video.
-2. Video choices sort for H.264/AAC and remux to MP4: the default AV1/VP9 + Opus merge does not play in QuickTime.
+1. `Engine.probe` runs `yt-dlp -J --no-playlist --flat-playlist` (90 s limit). A video gets one choice per height (max 8), a `Best` fallback, then MP3. A playlist or channel (first 500 entries; a channel home takes its first tab) gets `playlistChoices` (Best, a `res:` cap, MP3) and is queued into a folder named after it; a one-video playlist is read again as that video. Several links pasted together are read four at a time into one list that goes straight into the download folder.
+2. Video choices sort for H.264/AAC and remux to MP4: the default AV1/VP9 + Opus merge does not play in QuickTime. With Embed subtitles on, video choices get `--embed-subs --sub-langs` (the Mac's languages and English) when queued.
 3. `DownloadRun` writes partials to `Application Support/partials/<job id>`, reports progress through a `[fetchly] ` template and the file through `--print after_move:`. Success is that file existing, never the exit status.
 4. Pause stops the process group; resume reruns the same command and continues the `.part` files. At launch, running jobs come back paused.
 5. Browse: a persistent `WKWebView` with a fixed Safari UA; an injected script reports HLS/DASH manifests, `<video>` sources and DRM. Downloading a stream exports the page's cookies to its own jar (mode 600, deleted with the job) and passes `--cookies`, `--referer` and the same UA.

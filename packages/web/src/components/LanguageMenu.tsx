@@ -26,12 +26,17 @@ export function LanguageMenu() {
 		else if (event.key === "ArrowUp") moveTo(index - 1);
 		else if (event.key === "Home") moveTo(0);
 		else if (event.key === "End") moveTo(items.length - 1);
+		else if (event.key === "Tab" && event.shiftKey) {
+			event.preventDefault();
+			triggerRef.current?.focus();
+			setOpen(false);
+		}
 	};
 
 	useEffect(() => {
 		if (!open) return;
-		const closeOnOutside = (event: PointerEvent) => {
-			if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+		const closeOnOutside = (event: Event) => {
+			if (event.target instanceof Node && !rootRef.current?.contains(event.target)) setOpen(false);
 		};
 		const closeOnEscape = (event: KeyboardEvent) => {
 			if (event.key !== "Escape") return;
@@ -39,9 +44,11 @@ export function LanguageMenu() {
 			triggerRef.current?.focus();
 		};
 		document.addEventListener("pointerdown", closeOnOutside);
+		document.addEventListener("focusin", closeOnOutside);
 		document.addEventListener("keydown", closeOnEscape);
 		return () => {
 			document.removeEventListener("pointerdown", closeOnOutside);
+			document.removeEventListener("focusin", closeOnOutside);
 			document.removeEventListener("keydown", closeOnEscape);
 		};
 	}, [open]);
@@ -81,6 +88,7 @@ export function LanguageMenu() {
 							key={code}
 							type="button"
 							role="menuitemradio"
+							tabIndex={-1}
 							aria-checked={code === locale}
 							lang={code}
 							onClick={() => {

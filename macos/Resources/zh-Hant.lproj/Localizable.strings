@@ -123,3 +123,14 @@
 "yt-dlp stopped without saying why." = "yt-dlp 已停止，但未說明原因。";
 "Could not start %@: %@" = "無法啟動 %@：%@";
 "%lld videos, saved into the folder “%@”." = "共 %lld 部影片，儲存到「%@」資料夾。";
+"Pasted links" = "貼上的連結";
+"%lld videos, saved into the download folder." = "%lld 部影片，儲存到下載檔案夾。";
+"Show in menu bar" = "在選單列中顯示";
+"Embed subtitles" = "嵌入字幕";
+"In your Mac's languages and English, when the video has them." = "使用 Mac 的語言和英文，影片有字幕時嵌入。";
+"None of these links could be read." = "這些連結都無法讀取。";
+"%lld of these links could not be read." = "其中 %lld 個連結無法讀取。";
+"Downloading: %lld" = "正在下載：%lld";
+"Waiting: %lld" = "等待中：%lld";
+"Open Fetchly" = "打開 Fetchly";
+"Quit Fetchly" = "結束 Fetchly";

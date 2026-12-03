@@ -13,6 +13,7 @@ struct SniffedMedia: Identifiable, Equatable {
 
 	var kind: Kind
 	var url: URL
+	var variants: Set<URL> = []
 	var id: URL { url }
 
 	var label: String {
@@ -42,11 +43,13 @@ final class Browser: NSObject {
 	private(set) var found: [SniffedMedia] = []
 	/// The page asked for DRM: what it plays is encrypted.
 	private(set) var isProtected = false
+	private var signInGeneration = 0
+	private var clearingSignIns = false
 
 	/// What to offer: a master playlist already covers its per-quality playlists.
 	var media: [SniffedMedia] {
-		let hasMaster = found.contains { $0.kind == .hlsMaster }
-		return found.filter { !(hasMaster && $0.kind == .hls) }
+		let variants = Set(found.flatMap(\.variants))
+		return found.filter { $0.kind != .hls || !variants.contains($0.url) }
 	}
 
 	override init() {
@@ -88,15 +91,23 @@ final class Browser: NSObject {
 
 	/// Exports this stream's cookies to its own jar, then reads it like a pasted link.
 	func download(_ media: SniffedMedia, with store: Store) async {
+		guard !clearingSignIns else { return }
 		let jar = AppPaths.browserCookieJar()
-		let hosts = [media.url.host(), page?.host()].compactMap { $0 }
+		let generation = signInGeneration
+		let sourcePage = page
+		let sourceTitle = title
+		let hosts = [media.url.host(), sourcePage?.host()].compactMap { $0 }
 		let wrote = await exportCookies(for: hosts, to: jar)
 		let image = try? await webView.evaluateJavaScript(
 			"document.querySelector('meta[property=\"og:image\"]')?.content ?? null"
 		) as? String
+		guard generation == signInGeneration else {
+			try? FileManager.default.removeItem(at: jar)
+			return
+		}
 		let context = BrowserContext(
-			referer: page?.absoluteString ?? media.url.absoluteString,
-			title: title.isEmpty ? (page?.host() ?? "video") : title,
+			referer: sourcePage?.absoluteString ?? media.url.absoluteString,
+			title: sourceTitle.isEmpty ? (sourcePage?.host() ?? "video") : sourceTitle,
 			cookies: wrote ? jar : nil
 		)
 		await store.probe(media.url.absoluteString, browser: context, thumbnail: image.flatMap(URL.init))
@@ -107,7 +118,9 @@ final class Browser: NSObject {
 	/// every site the user has ever signed into.
 	@discardableResult
 	func exportCookies(for hosts: [String], to file: URL) async -> Bool {
+		let generation = signInGeneration
 		let all = await webView.configuration.websiteDataStore.httpCookieStore.allCookies()
+		guard generation == signInGeneration, !clearingSignIns else { return false }
 		let cookies = all.filter { cookie in
 			hosts.contains { host in
 				let name = host.lowercased()
@@ -125,13 +138,15 @@ final class Browser: NSObject {
 	}
 
 	/// Signs out of every site: cookies, storage, history and caches.
-	func clearData() async {
+	func clearData(with store: Store) async {
+		guard !clearingSignIns else { return }
+		clearingSignIns = true
+		defer { clearingSignIns = false }
+		signInGeneration += 1
+		store.clearBrowserSignIns()
 		await WKWebsiteDataStore.default().removeData(
 			ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast
 		)
-		for jar in AppPaths.browserCookieJars() {
-			try? FileManager.default.removeItem(at: jar)
-		}
 		found = []
 		isProtected = false
 		webView.reload()
@@ -145,18 +160,22 @@ final class Browser: NSObject {
 		canGoForward = webView.canGoForward
 	}
 
-	private func report(_ kind: String, _ url: String) {
+	private func report(_ kind: String, _ url: String, variants: [String]) {
 		if kind == "drm" {
 			isProtected = true
 			return
 		}
 		guard let kind = SniffedMedia.Kind(rawValue: kind), let url = URL(string: url) else { return }
+		let variantURLs = kind == .hlsMaster ? Set(variants.prefix(100).compactMap(URL.init(string:))) : []
 		if let index = found.firstIndex(where: { $0.url == url }) {
 			// The same playlist, now known to be a master.
-			if kind == .hlsMaster { found[index].kind = kind }
+			if kind == .hlsMaster {
+				found[index].kind = kind
+				found[index].variants.formUnion(variantURLs)
+			}
 		} else if found.count < 50 {
 			// A page can post any number of URLs; a real one plays a handful.
-			found.append(SniffedMedia(kind: kind, url: url))
+			found.append(SniffedMedia(kind: kind, url: url, variants: variantURLs))
 		}
 	}
 }
@@ -164,7 +183,7 @@ final class Browser: NSObject {
 extension Browser: WKScriptMessageHandler {
 	func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
 		guard let body = message.body as? [String: Any], let kind = body["kind"] as? String else { return }
-		report(kind, body["url"] as? String ?? "")
+		report(kind, body["url"] as? String ?? "", variants: body["variants"] as? [String] ?? [])
 	}
 }
 
@@ -225,13 +244,13 @@ private let snifferScript = """
 	  const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.fetchly;
 	  if (!handler) return;
 	  const seen = new Set();
-	  const post = (kind, url) => {
+	  const post = (kind, url, variants = []) => {
 	    if (kind !== "drm") {
 	      try { url = new URL(url, location.href).href; } catch (e) { return; }
 	      if (!/^https?:/.test(url) || seen.has(kind + " " + url)) return;
 	      seen.add(kind + " " + url);
 	    }
-	    try { handler.postMessage({ kind, url }); } catch (e) {}
+	    try { handler.postMessage({ kind, url, variants }); } catch (e) {}
 	  };
 	  const manifest = (url, type) => {
 	    let path = "";
@@ -242,8 +261,23 @@ private let snifferScript = """
 	    return null;
 	  };
 	  // A master playlist lists one playlist per quality; it is the one to offer.
-	  const playlist = (url, text) =>
-	    post(typeof text === "string" && text.includes("#EXT-X-STREAM-INF") ? "hlsMaster" : "hls", url);
+	  const playlist = (url, text, base = url) => {
+	    if (typeof text !== "string") return post("hls", url);
+	    const variants = [];
+	    let master = false;
+	    let pendingVariant = false;
+	    for (const raw of text.split(/\\r?\\n/)) {
+	      const line = raw.trim();
+	      if (line.startsWith("#EXT-X-STREAM-INF:")) {
+	        master = true;
+	        pendingVariant = true;
+	      } else if (pendingVariant && line && !line.startsWith("#")) {
+	        pendingVariant = false;
+	        try { variants.push(new URL(line, base).href); } catch (e) {}
+	      }
+	    }
+	    post(master ? "hlsMaster" : "hls", url, variants);
+	  };
 	  const response = (url, type, readText) => {
 	    const kind = manifest(url, type);
 	    if (kind === "hls") Promise.resolve().then(readText).then((t) => playlist(url, t), () => post("hls", url));
@@ -278,7 +312,8 @@ private let snifferScript = """
 	    if (!url || url.startsWith("blob:")) return;
 	    const kind = manifest(url, "");
 	    if (kind === "hls" && realFetch) {
-	      realFetch.call(window, url).then((r) => r.text()).then((t) => playlist(url, t), () => post("hls", url));
+	      realFetch.call(window, url).then(async (r) => playlist(url, await r.text(), r.url || url))
+	        .catch(() => post("hls", url));
 	    } else {
 	      post(kind || "file", url);
 	    }

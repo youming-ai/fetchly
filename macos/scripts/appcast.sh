@@ -21,6 +21,7 @@ if [ -z "$GENERATE" ]; then
 fi
 
 STAGE=$(mktemp -d)
+trap 'rm -rf "$STAGE"' EXIT
 cp dist/Fetchly.dmg "$STAGE/"
 
 # Fetchly.md next to Fetchly.dmg becomes the update's release notes.
@@ -46,6 +47,31 @@ elif [ "${GITHUB_ACTIONS:-}" = "true" ]; then
 else
 	"$GENERATE" --account "${SPARKLE_ACCOUNT:-fetchly}" "${ARGS[@]}"
 fi
+
+# Sparkle warns but can exit successfully when the provided key does not match
+# the app. Verify the generated enclosure with the public key shipped in the app.
+PUBLIC_KEY=$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' dist/Fetchly.app/Contents/Info.plist)
+swift - "$STAGE/appcast.xml" "$STAGE/Fetchly.dmg" "$PUBLIC_KEY" <<'SWIFT'
+import CryptoKit
+import Foundation
+
+let args = CommandLine.arguments
+let feed = try XMLDocument(contentsOf: URL(fileURLWithPath: args[1]))
+let enclosures = try feed.nodes(forXPath: "/rss/channel/item/enclosure")
+guard enclosures.count == 1,
+	let enclosure = enclosures.first as? XMLElement,
+	let encodedSignature = enclosure.attribute(
+		forLocalName: "edSignature", uri: "http://www.andymatuschak.org/xml-namespaces/sparkle"
+	)?.stringValue,
+	let signature = Data(base64Encoded: encodedSignature),
+	let publicKey = Data(base64Encoded: args[3]),
+	let key = try? Curve25519.Signing.PublicKey(rawRepresentation: publicKey),
+	key.isValidSignature(signature, for: try Data(contentsOf: URL(fileURLWithPath: args[2]), options: .mappedIfSafe))
+else {
+	FileHandle.standardError.write(Data("Appcast enclosure does not have a valid Fetchly signature.\n".utf8))
+	exit(1)
+}
+SWIFT
 
 cp "$STAGE/appcast.xml" dist/appcast.xml
 echo "Signed dist/appcast.xml for $TAG"

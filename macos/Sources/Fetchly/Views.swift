@@ -148,6 +148,41 @@ struct FetchlyApp: App {
 					.keyboardShortcut("4", modifiers: .command)
 			}
 		}
+
+		MenuBarExtra(isInserted: Bindable(store).showsMenuBarItem) {
+			MenuBarMenu().environment(store)
+		} label: {
+			// The count of downloads not yet finished; just the icon when there are none.
+			let active = store.runningCount + store.queuedCount
+			Image(systemName: store.isDownloading ? "arrow.down.circle.fill" : "arrow.down.circle")
+			if active > 0 { Text("\(active)") }
+		}
+	}
+}
+
+/// The menu bar item's menu: what is downloading, and a way back to the window.
+struct MenuBarMenu: View {
+	@Environment(Store.self) private var store
+	@Environment(\.openWindow) private var openWindow
+
+	var body: some View {
+		Text(String(format: String(localized: "Downloading: %lld"), store.runningCount))
+		Text(String(format: String(localized: "Waiting: %lld"), store.queuedCount))
+		Divider()
+		Button("Open Fetchly") { show(.all) }
+		Button("Paste Link and Get") {
+			show(.all)
+			Task { await store.pasteAndGet() }
+		}
+		Button("Resume All") { store.resumeAll() }
+		Divider()
+		Button("Quit Fetchly") { NSApp.terminate(nil) }
+	}
+
+	private func show(_ section: SidebarItem) {
+		store.section = section
+		openWindow(id: "main")
+		NSApp.activate()
 	}
 }
 
@@ -172,19 +207,14 @@ struct RootView: View {
 		.frame(minWidth: 760, minHeight: 480)
 		// "Drop one on this window" has to mean the window, not just the grid.
 		.dropDestination(for: URL.self) { urls, _ in
-			guard let url = urls.first else { return false }
+			guard !urls.isEmpty else { return false }
 			switch store.section {
 			case .browse, .settings: return false
 			default: break
 			}
-			let text = url.absoluteString
+			let text = urls.map(\.absoluteString).joined(separator: "\n")
 			store.linkDraft = text
-			// Before yt-dlp exists a drop cannot resolve: keep it for the install to pick up.
-			if store.canProbe {
-				Task { await store.probe(text) }
-			} else {
-				store.deferredLink = text
-			}
+			Task { await store.probe(text) }
 			return true
 		}
 	}
@@ -559,7 +589,7 @@ struct PlaylistPicker: View {
 				.frame(width: 192, height: 108)
 			VStack(alignment: .leading, spacing: 10) {
 				HStack(alignment: .firstTextBaseline) {
-					Text(list.title).font(.headline).lineLimit(2)
+					Text(list.title ?? String(localized: "Pasted links")).font(.headline).lineLimit(2)
 					Spacer()
 					Button {
 						store.pendingPlaylist = nil
@@ -570,7 +600,11 @@ struct PlaylistPicker: View {
 					.help("Close")
 					.accessibilityLabel(Text("Close"))
 				}
-				Text(String(format: String(localized: "%lld videos, saved into the folder “%@”."), list.entries.count, list.folderName))
+				Text(
+					list.folderName.map {
+						String(format: String(localized: "%lld videos, saved into the folder “%@”."), list.entries.count, $0)
+					} ?? String(format: String(localized: "%lld videos, saved into the download folder."), list.entries.count)
+				)
 					.font(.caption)
 					.foregroundStyle(.secondary)
 				VStack(alignment: .leading, spacing: 2) {
@@ -910,6 +944,7 @@ struct SettingsPage: View {
 					ForEach(Appearance.allCases) { Text($0.label).tag($0) }
 				}
 				.pickerStyle(.segmented)
+				Toggle("Show in menu bar", isOn: $store.showsMenuBarItem)
 			}
 			Section("Downloads") {
 				LabeledContent("At a time") {
@@ -925,6 +960,10 @@ struct SettingsPage: View {
 							.foregroundStyle(.secondary)
 						Button("Choose…", action: chooseFolder)
 					}
+				}
+				Toggle(isOn: $store.subtitles) {
+					Text("Embed subtitles")
+					Text("In your Mac's languages and English, when the video has them.")
 				}
 			}
 			Section {
@@ -948,7 +987,7 @@ struct SettingsPage: View {
 					.foregroundStyle(.secondary)
 			}
 			.confirmationDialog("Clear the built-in browser's sign-ins?", isPresented: $confirmingClear) {
-				Button("Clear", role: .destructive) { Task { await browser.clearData() } }
+				Button("Clear", role: .destructive) { Task { await browser.clearData(with: store) } }
 			} message: {
 				Text("You'll be signed out of every site, and its history and caches are cleared too.")
 			}
