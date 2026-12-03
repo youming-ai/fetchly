@@ -22,7 +22,7 @@ Fetchly is a free, open-source **macOS app** that downloads video with [yt-dlp](
 
 ## Updates and releases
 
-`SUFeedURL` points at `releases/latest/download/appcast.xml`. A `v*` tag runs `.github/workflows/macos.yml`, which waits for approval of the `release` environment (it holds `SPARKLE_PRIVATE_KEY`, `SIGNING_P12_BASE64`, `SIGNING_P12_PASSWORD`), then publishes `Fetchly.dmg` and `appcast.xml`. Every build uses the same self-signed certificate so Full Disk Access survives updates. The `SUPublicEDKey` in `Info.plist` and the secret must stay paired.
+`SUFeedURL` points at `releases/latest/download/appcast.xml`. Every merge to `main` that touches `macos/**` or the workflow makes `.github/workflows/macos.yml` release the next patch version (a pushed `v*` tag releases that exact version, for a minor or major bump): it builds with the `release` environment (`SPARKLE_PRIVATE_KEY`, `SIGNING_P12_BASE64`, `SIGNING_P12_PASSWORD`; only `main` and `v*` tags may use it), then publishes `Fetchly.dmg` and `appcast.xml`. Every build uses the same self-signed certificate so Full Disk Access survives updates. The `SUPublicEDKey` in `Info.plist` and the secret must stay paired.
 
 The website is deployed by hand from `main`: `bun run build:web && bash scripts/deploy-web.sh`.
 

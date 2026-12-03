@@ -25,7 +25,7 @@ jobs:
   # bundle.sh works without the release secrets or a maintainer's keychain.
   bundle:
     needs: test
-    if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+    if: github.event_name == 'pull_request'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -51,16 +51,20 @@ jobs:
           path: macos/dist/Fetchly.dmg
           retention-days: 7
 
-  # A `v1.2.3` tag builds Fetchly.dmg and publishes it as that release. The asset
-  # name carries no version so the website can always link to
-  # releases/latest/download/Fetchly.dmg.
+  # Every push to main that touches the app releases the next patch version; a
+  # `v1.2.3` tag releases that version instead. The asset name carries no version
+  # so the website can always link to releases/latest/download/Fetchly.dmg.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     needs: test
     runs-on: macos-26
     timeout-minutes: 30
-    # The signing and Sparkle keys live in this environment, which waits for a
-    # maintainer's approval, so pushing a tag alone cannot read them.
+    # One release at a time, so two quick merges do not pick the same version.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    # The signing and Sparkle keys live in this environment, which only main and
+    # v* tags may use; main itself only changes through reviewed pull requests.
     environment: release
     permissions:
       contents: write
@@ -69,11 +73,24 @@ jobs:
         with:
           # appcast.sh writes release notes from the commits since the last tag.
           fetch-depth: 0
+      - name: Pick the version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            LAST="$(git tag -l 'v*' --sort=-v:refname | head -1)"
+            IFS=. read -r MAJOR MINOR PATCH <<< "${LAST#v}"
+            TAG="v$MAJOR.$MINOR.$((PATCH + 1))"
+            # appcast.sh reads the notes from the commits since the previous tag.
+            git tag "$TAG"
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "Releasing $TAG"
       - run: macos/scripts/import-signing-identity.sh
         env:
           SIGNING_P12_BASE64: ${{ secrets.SIGNING_P12_BASE64 }}
           SIGNING_P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
-      - run: VERSION="${GITHUB_REF_NAME#v}" macos/scripts/bundle.sh
+      - run: VERSION="${TAG#v}" macos/scripts/bundle.sh
       - name: Check the release certificate
         # Another certificate, even under the same name, changes the app's designated
         # requirement, and every user silently loses the Full Disk Access grant.
@@ -84,9 +101,9 @@ jobs:
           ACTUAL="$(shasum -a 1 "$RUNNER_TEMP/cert0" | cut -d' ' -f1 | tr a-f A-F)"
           echo "Signed by $ACTUAL"
           [ "$ACTUAL" = "$RELEASE_CERT_SHA1" ]
-      - run: macos/scripts/appcast.sh "$GITHUB_REF_NAME"
+      - run: macos/scripts/appcast.sh "$TAG"
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
-      - run: gh release create "$GITHUB_REF_NAME" macos/dist/Fetchly.dmg macos/dist/appcast.xml --generate-notes
+      - run: gh release create "$TAG" macos/dist/Fetchly.dmg macos/dist/appcast.xml --target "$GITHUB_SHA" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
