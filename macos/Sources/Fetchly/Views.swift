@@ -21,12 +21,14 @@ enum Brand {
 	/// The fox from logo.svg as a one-colour template for the menu bar: head,
 	/// with the inner ears, eyes and nose cut out.
 	static let menuBarFox: NSImage = {
-		let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+		let image = NSImage(size: NSSize(width: 16, height: 16), flipped: true) { _ in
 			guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
-			// logo.svg's 64-unit box; the head spans about x 7–57, y 4.5–61.
-			let scale = 18.0 / 56.5
+			// logo.svg's 64-unit box; the stroked head spans x 7.5–56.5, y 5–60.
+			// Drawn 14 pt tall, the height of the system's own menu bar symbols.
+			let scale = 14.0 / 55
+			ctx.translateBy(x: 8, y: 8)
 			ctx.scaleBy(x: scale, y: scale)
-			ctx.translateBy(x: -3, y: -4.5)
+			ctx.translateBy(x: -32, y: -32.5)
 			func shape(_ points: [CGPoint]) -> CGPath {
 				let path = CGMutablePath()
 				path.addLines(between: points)
@@ -40,7 +42,7 @@ enum Brand {
 			])
 			ctx.setFillColor(.black)
 			ctx.setStrokeColor(.black)
-			ctx.setLineWidth(3)
+			ctx.setLineWidth(2)
 			ctx.setLineJoin(.round)
 			ctx.addPath(head)
 			ctx.drawPath(using: .fillStroke)
@@ -52,9 +54,20 @@ enum Brand {
 			] {
 				ctx.addPath(shape(points))
 			}
-			// The eyes, a little bolder than in the logo so they read at 18 pt.
-			ctx.addEllipse(in: CGRect(x: 19, y: 25.5, width: 7.5, height: 4))
-			ctx.addEllipse(in: CGRect(x: 37.5, y: 25.5, width: 7.5, height: 4))
+			// The logo's almond eyes, a little larger so they still read at 14 pt.
+			for flip in [1.0, -1.0] {
+				let eye = CGMutablePath()
+				eye.move(to: CGPoint(x: 32 - 13 * flip, y: 27.8))
+				eye.addCurve(
+					to: CGPoint(x: 32 - 5.5 * flip, y: 28.2),
+					control1: CGPoint(x: 32 - 11 * flip, y: 25.3), control2: CGPoint(x: 32 - 7.5 * flip, y: 25.3)
+				)
+				eye.addCurve(
+					to: CGPoint(x: 32 - 13 * flip, y: 27.8),
+					control1: CGPoint(x: 32 - 7.7 * flip, y: 30.4), control2: CGPoint(x: 32 - 10.9 * flip, y: 30.3)
+				)
+				ctx.addPath(eye)
+			}
 			ctx.fillPath()
 			return true
 		}
