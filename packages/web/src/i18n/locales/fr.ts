@@ -33,9 +33,8 @@ export const fr: Messages = {
 		download: "Télécharger pour Mac",
 		requirements: "Gratuit, pour macOS 14 ou ultérieur sur Apple Silicon.",
 		unsignedNote:
-			"Version non signée : macOS vous demande une confirmation lors de la première ouverture.",
+			"Open source, hors App Store : macOS demande une seule confirmation avant la première ouverture.",
 		closingTitle: "Collez votre premier lien.",
-		stepsToggle: "Voir les étapes",
 		demo: {
 			get: "Obtenir",
 			downloadVideo: "Télécharger la vidéo",

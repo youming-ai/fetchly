@@ -1,4 +1,4 @@
-import { ArrowUpRight, CaretRight } from "@phosphor-icons/react";
+import { ArrowDown, CaretRight } from "@phosphor-icons/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AppWindow } from "../components/AppWindow";
@@ -39,6 +39,23 @@ function SectionMark({ label, heading = false }: { label: string; heading?: bool
 	return <Tag className="label text-brand">{label}</Tag>;
 }
 
+/** What the Mac needs, then why macOS asks once: said beside every download button. */
+function InstallNote() {
+	const { t } = useI18n();
+	return (
+		<div className="mt-5 flex flex-col items-center gap-1.5">
+			<p className="text-sm leading-6 font-medium text-fg">{t.home.requirements}</p>
+			<a
+				href="#setup"
+				className="max-w-lg text-[13px] leading-5 text-balance text-muted underline decoration-black/20 underline-offset-4 transition-colors hover:text-fg hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+			>
+				{t.home.unsignedNote}
+				<ArrowDown weight="bold" className="ml-1 inline h-3 w-3 align-[-1px]" aria-hidden="true" />
+			</a>
+		</div>
+	);
+}
+
 function Home() {
 	const { t } = useI18n();
 	useEffect(() => {
@@ -75,16 +92,7 @@ function Home() {
 						</a>
 					</div>
 
-					<div className="mt-5 flex flex-col items-center gap-1.5">
-						<p className="text-[13px] leading-5 text-dim">{t.home.requirements}</p>
-						<a
-							href="#setup"
-							className="inline-flex items-center gap-1 text-[13px] leading-5 text-brand transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-						>
-							{t.home.unsignedNote}
-							<ArrowUpRight weight="bold" className="h-3 w-3" aria-hidden="true" />
-						</a>
-					</div>
+					<InstallNote />
 
 					<div className="mt-14 sm:mt-16">
 						<AppWindow />
@@ -136,23 +144,17 @@ function Home() {
 					<SectionMark label={t.nav.setup} heading />
 					<div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
 						<p className="max-w-sm text-[15px] leading-7 text-muted">{t.home.firstOpenIntro}</p>
-						<details className="group w-fit rounded-lg bg-black/[0.025]">
-							<summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3.5 marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-								<CaretRight
-									weight="bold"
-									className="h-3.5 w-3.5 shrink-0 text-brand transition-transform group-open:rotate-90"
-									aria-hidden="true"
-								/>
-								<span className="label text-fg">{t.home.stepsToggle}</span>
-							</summary>
-							<ol className="px-5 pb-2">
-								{t.home.firstOpenSteps.map((step) => (
-									<li key={step} className="py-3 text-sm leading-6 text-muted">
-										{step}
-									</li>
-								))}
-							</ol>
-						</details>
+						<ol className="space-y-1">
+							{t.home.firstOpenSteps.map((step, index) => (
+								<li key={step} className="flex gap-4 rounded-lg bg-black/[0.025] px-5 py-3.5">
+									{/* The order matters here: each step needs the one before it. */}
+									<span className="label pt-[5px] text-brand" aria-hidden="true">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<span className="text-sm leading-6 text-fg">{step}</span>
+								</li>
+							))}
+						</ol>
 					</div>
 				</div>
 			</section>
@@ -167,7 +169,7 @@ function Home() {
 							{t.home.download}
 						</DownloadButton>
 					</div>
-					<p className="mt-6 text-[13px] leading-5 text-dim">{t.home.requirements}</p>
+					<InstallNote />
 				</div>
 			</section>
 		</main>

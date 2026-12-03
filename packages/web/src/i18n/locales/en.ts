@@ -30,9 +30,8 @@ export const en = {
 			"Fetchly saves the video behind a link to your Mac as MP4 or MP3 — paste a link from 1,800+ sites, or open the page and play it. Copy-protected DRM streams are the exception.",
 		download: "Download for Mac",
 		requirements: "Free, for macOS 14 or later on Apple silicon.",
-		unsignedNote: "Unsigned build: macOS asks you to confirm it once.",
+		unsignedNote: "Open source, outside the App Store: macOS asks once before the first open.",
 		closingTitle: "Paste your first link.",
-		stepsToggle: "Show the steps",
 		demo: {
 			get: "Get",
 			downloadVideo: "Download Video",

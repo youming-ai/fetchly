@@ -32,9 +32,9 @@ export const vi: Messages = {
 			"Fetchly lưu video từ một liên kết về máy Mac dưới dạng MP4 hoặc MP3 — dán liên kết từ hơn 1.800 trang, hoặc mở trang và phát video. Các luồng được bảo vệ bằng DRM là ngoại lệ.",
 		download: "Tải về cho Mac",
 		requirements: "Miễn phí, dành cho macOS 14 trở lên trên Apple Silicon.",
-		unsignedNote: "Bản dựng chưa ký số: macOS sẽ yêu cầu bạn xác nhận ở lần mở đầu tiên.",
+		unsignedNote:
+			"Mã nguồn mở, không qua App Store: macOS hỏi xác nhận một lần trước khi mở lần đầu.",
 		closingTitle: "Dán liên kết đầu tiên của bạn.",
-		stepsToggle: "Xem các bước",
 		demo: {
 			get: "Lấy",
 			downloadVideo: "Tải video",

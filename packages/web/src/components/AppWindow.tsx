@@ -5,6 +5,8 @@ import { Still } from "./Still";
 /*
  * A window of the actual app, drawn with HTML so it never goes stale: sidebar, the
  * link bar, and one card per state (downloading, saved, waiting). Decorative only.
+ * The `demo-*` classes play the paste → Get → saved loop in styles.css; with
+ * reduced motion they do nothing and this still frame is what shows.
  */
 
 const panel = "bg-black/[0.035]";
@@ -65,23 +67,29 @@ export function AppWindow() {
 					<div className="flex h-10 items-center gap-2 rounded-full bg-black/[0.05] pr-1 pl-3">
 						<LinkIcon weight="bold" className="h-3.5 w-3.5 shrink-0 text-dim" />
 						<span className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted">
-							youtube.com/watch?v=aqz-KE-bpKQ
+							<span className="demo-url">youtube.com/watch?v=aqz-KE-bpKQ</span>
 						</span>
-						<span className="label flex h-8 items-center rounded-full bg-brand px-3 text-white">
+						<span className="demo-get label flex h-8 items-center rounded-full bg-brand px-3 text-white">
 							{t.home.demo.get}
 						</span>
 					</div>
 
 					<div className="mt-4 grid gap-3 sm:grid-cols-3">
-						<div className={`${panel} flex flex-col overflow-hidden rounded-lg`}>
+						<div className={`${panel} demo-card flex flex-col overflow-hidden rounded-lg`}>
 							<Still src="/stills/big-buck-bunny.jpg" className="aspect-video w-full" />
 							<div className="flex items-center justify-between gap-2 px-2.5 pt-2">
 								<span className="label rounded-[2px] bg-brand px-1.5 py-0.5 text-white">1080p</span>
-								<span className="label text-[10px] text-dim">62%</span>
+								<span className="relative label text-[10px] text-dim">
+									<span className="demo-pct">62%</span>
+									<CheckCircle
+										weight="fill"
+										className="demo-done absolute inset-y-0 right-0 m-auto h-3 w-3 text-brand opacity-0"
+									/>
+								</span>
 							</div>
 							<div className="px-2.5 pt-2">
 								<span className="block h-0.5 overflow-hidden rounded-full bg-black/10">
-									<span className="block h-full w-[62%] bg-brand" />
+									<span className="demo-bar block h-full w-[62%] bg-brand" />
 								</span>
 							</div>
 							<p className="truncate px-2.5 py-2 text-[11px] text-muted">Big Buck Bunny</p>

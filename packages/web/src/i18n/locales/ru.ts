@@ -33,9 +33,8 @@ export const ru: Messages = {
 		download: "Скачать для Mac",
 		requirements: "Бесплатно, для macOS 14 и новее на процессорах Apple Silicon.",
 		unsignedNote:
-			"Сборка без цифровой подписи: macOS попросит подтвердить запуск при первом открытии.",
+			"Открытый код, не из App Store: macOS один раз попросит подтверждение перед первым запуском.",
 		closingTitle: "Вставьте первую ссылку.",
-		stepsToggle: "Показать шаги",
 		demo: {
 			get: "Загрузить",
 			downloadVideo: "Скачать видео",

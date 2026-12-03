@@ -32,9 +32,9 @@ export const ko: Messages = {
 			"Fetchly는 링크 속 동영상을 MP4 또는 MP3로 Mac에 저장합니다. 1,800개 이상 사이트의 링크를 붙여넣거나 페이지를 열어 재생하기만 하면 됩니다. DRM으로 보호된 스트림은 예외입니다.",
 		download: "Mac용 다운로드",
 		requirements: "무료, Apple Silicon 탑재 macOS 14 이상 지원.",
-		unsignedNote: "미서명 빌드: 최초 실행 시 macOS에서 한 번 확인을 요청합니다.",
+		unsignedNote:
+			"오픈 소스이며 App Store 밖에서 배포되므로, 처음 열기 전에 macOS가 한 번 확인합니다.",
 		closingTitle: "첫 링크를 붙여넣어 보세요.",
-		stepsToggle: "설치 단계 보기",
 		demo: {
 			get: "가져오기",
 			downloadVideo: "동영상 저장",

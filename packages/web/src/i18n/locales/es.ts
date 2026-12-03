@@ -33,9 +33,8 @@ export const es: Messages = {
 		download: "Descargar para Mac",
 		requirements: "Gratis, para macOS 14 o posterior con Apple Silicon.",
 		unsignedNote:
-			"Compilación sin firmar: macOS te pedirá confirmación la primera vez que la abras.",
+			"Código abierto, fuera de la App Store: macOS pide confirmarlo una vez antes de abrirlo por primera vez.",
 		closingTitle: "Pega tu primer enlace.",
-		stepsToggle: "Ver los pasos",
 		demo: {
 			get: "Obtener",
 			downloadVideo: "Descargar vídeo",
