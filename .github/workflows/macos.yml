@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -26,7 +26,7 @@ jobs:
   bundle:
     needs: test
     if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -44,6 +44,12 @@ jobs:
           printf '%s\n' "$REQ"
           grep -Fxq "Authority=Fetchly Self-Signed" <<< "$INFO"
           grep -Fq 'certificate leaf' <<< "$REQ"
+      # The build a pull request would ship, to try before tagging.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Fetchly-dmg
+          path: macos/dist/Fetchly.dmg
+          retention-days: 7
 
   # A `v1.2.3` tag builds Fetchly.dmg and publishes it as that release. The asset
   # name carries no version so the website can always link to
@@ -51,7 +57,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     # The signing and Sparkle keys live in this environment, which waits for a
     # maintainer's approval, so pushing a tag alone cannot read them.
