@@ -269,11 +269,18 @@ struct RootView: View {
 struct Sidebar: View {
 	@Environment(Store.self) private var store
 
+	/// The bundled icon file, scaled down from its 1024 px image.
+	/// `NSApp.applicationIconImage` is the system's small rendition and looks
+	/// rough at this size; `swift run` has no bundle, so it falls back to that.
+	private static let logo = Bundle.main.url(forResource: "AppIcon", withExtension: "icns")
+		.flatMap(NSImage.init(contentsOf:)) ?? NSApp.applicationIconImage!
+
 	var body: some View {
 		VStack(alignment: .leading, spacing: 4) {
 			HStack(spacing: 10) {
-				Image(nsImage: NSApp.applicationIconImage)
+				Image(nsImage: Self.logo)
 					.resizable()
+					.interpolation(.high)
 					.frame(width: 34, height: 34)
 				VStack(alignment: .leading, spacing: 1) {
 					Text("Fetchly").font(.headline)
