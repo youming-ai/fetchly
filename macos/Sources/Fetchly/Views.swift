@@ -18,6 +18,50 @@ enum Brand {
 		colors: [accent, light], startPoint: .leading, endPoint: .trailing
 	)
 
+	/// The fox from logo.svg as a one-colour template for the menu bar: head,
+	/// with the inner ears, eyes and nose cut out.
+	static let menuBarFox: NSImage = {
+		let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+			guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
+			// logo.svg's 64-unit box; the head spans about x 7–57, y 4.5–61.
+			let scale = 18.0 / 56.5
+			ctx.scaleBy(x: scale, y: scale)
+			ctx.translateBy(x: -3, y: -4.5)
+			func shape(_ points: [CGPoint]) -> CGPath {
+				let path = CGMutablePath()
+				path.addLines(between: points)
+				path.closeSubpath()
+				return path
+			}
+			let head = shape([
+				CGPoint(x: 11, y: 6), CGPoint(x: 24, y: 19.5), CGPoint(x: 40, y: 19.5),
+				CGPoint(x: 53, y: 6), CGPoint(x: 55.5, y: 30.5), CGPoint(x: 32, y: 59),
+				CGPoint(x: 8.5, y: 30.5),
+			])
+			ctx.setFillColor(.black)
+			ctx.setStrokeColor(.black)
+			ctx.setLineWidth(3)
+			ctx.setLineJoin(.round)
+			ctx.addPath(head)
+			ctx.drawPath(using: .fillStroke)
+			ctx.setBlendMode(.destinationOut)
+			for points in [
+				[CGPoint(x: 14.5, y: 12.5), CGPoint(x: 21.5, y: 20), CGPoint(x: 15.5, y: 23.5)],
+				[CGPoint(x: 49.5, y: 12.5), CGPoint(x: 42.5, y: 20), CGPoint(x: 48.5, y: 23.5)],
+				[CGPoint(x: 28, y: 48), CGPoint(x: 36, y: 48), CGPoint(x: 32, y: 53.5)],
+			] {
+				ctx.addPath(shape(points))
+			}
+			// The eyes, a little bolder than in the logo so they read at 18 pt.
+			ctx.addEllipse(in: CGRect(x: 19, y: 25.5, width: 7.5, height: 4))
+			ctx.addEllipse(in: CGRect(x: 37.5, y: 25.5, width: 7.5, height: 4))
+			ctx.fillPath()
+			return true
+		}
+		image.isTemplate = true
+		return image
+	}()
+
 	/// A color that resolves against the appearance the window is drawn in, so
 	/// one static value serves both light and dark without touching views.
 	private static func adaptive(light: UInt32, dark: UInt32) -> Color {
@@ -154,7 +198,7 @@ struct FetchlyApp: App {
 		} label: {
 			// The count of downloads not yet finished; just the icon when there are none.
 			let active = store.runningCount + store.queuedCount
-			Image(systemName: store.isDownloading ? "arrow.down.circle.fill" : "arrow.down.circle")
+			Image(nsImage: Brand.menuBarFox)
 			if active > 0 { Text("\(active)") }
 		}
 	}
