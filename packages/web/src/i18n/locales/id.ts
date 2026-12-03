@@ -50,7 +50,7 @@ export const id: Messages = {
 		ways: [
 			{
 				title: "Tempel tautan",
-				body: "Tempel halaman video, postingan, atau URL video langsung. Fetchly membaca tautan, menampilkan semua resolusi yang ditemukan, dan menyimpan MP4 — atau hanya audionya sebagai MP3.",
+				body: "Tempel halaman video, postingan, atau URL video langsung. Fetchly membaca tautan, menampilkan semua resolusi yang ditemukan, dan menyimpan MP4 — atau hanya audionya sebagai MP3. Juga audio M4A, seluruh playlist dan channel, atau beberapa tautan sekaligus.",
 			},
 			{
 				title: "Buka halamannya",
@@ -61,11 +61,11 @@ export const id: Messages = {
 		features: [
 			{
 				title: "MP4 yang bisa diputar di mana saja",
-				body: "Video disimpan sebagai H.264 dan AAC, jadi bisa dibuka langsung di QuickTime dan iPhone. Atau simpan audionya saja, sebagai MP3.",
+				body: "Video disimpan sebagai H.264 dan AAC, jadi bisa dibuka langsung di QuickTime dan iPhone. Atau simpan audionya saja, sebagai MP3. Subtitle bisa disematkan ke dalam file.",
 			},
 			{
 				title: "Jeda, keluar, lanjutkan nanti",
-				body: "Beberapa unduhan dapat berjalan sekaligus. Jeda salah satu unduhan atau tutup Fetchly, proses akan dilanjutkan kembali tepat dari titik terakhir.",
+				body: "Beberapa unduhan dapat berjalan sekaligus. Jeda salah satu unduhan atau tutup Fetchly, proses akan dilanjutkan kembali tepat dari titik terakhir. Bar menu menampilkan berapa yang tersisa.",
 			},
 			{
 				title: "Pertahankan sesi login",

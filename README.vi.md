@@ -8,10 +8,10 @@
 
 ## Tính năng
 
-- **Dán liên kết**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) đọc liên kết (hơn 1.800 trang); chọn độ phân giải hoặc MP3.
+- **Dán liên kết**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) đọc liên kết (hơn 1.800 trang); chọn độ phân giải hoặc MP3. Cũng hỗ trợ âm thanh M4A, cả danh sách phát hoặc kênh, hay nhiều liên kết cùng lúc.
 - **Mở trang**: với trang chỉ hiện video sau khi phát hoặc đăng nhập, trình duyệt tích hợp sẽ bắt luồng HLS/DASH.
-- **MP4 phát được ở mọi nơi**: H.264 + AAC, mở được trong QuickTime và trên iPhone.
-- **Hàng đợi**: tải nhiều video cùng lúc; tạm dừng, tiếp tục, kể cả sau khi thoát ứng dụng.
+- **MP4 phát được ở mọi nơi**: H.264 + AAC, mở được trong QuickTime và trên iPhone. Có thể nhúng phụ đề vào tệp.
+- **Hàng đợi**: tải nhiều video cùng lúc; tạm dừng, tiếp tục, kể cả sau khi thoát ứng dụng. Thanh menu cho biết còn lại bao nhiêu.
 - **Đăng nhập**: đăng nhập trong trình duyệt tích hợp, hoặc dùng cookie từ Safari, Chrome, Firefox và các trình duyệt khác.
 - **Chỉ chạy trên máy**: không máy chủ, không tài khoản, không theo dõi. 13 ngôn ngữ, giao diện sáng và tối.
 - **Tự cập nhật**: yt-dlp mỗi ngày, ứng dụng qua bản cập nhật Sparkle có chữ ký.

@@ -49,7 +49,7 @@ export const vi: Messages = {
 		ways: [
 			{
 				title: "Dán liên kết",
-				body: "Dán trang video, bài đăng hoặc URL video trực tiếp. Fetchly đọc liên kết, liệt kê mọi độ phân giải tìm được và lưu MP4 — hoặc chỉ âm thanh dưới dạng MP3.",
+				body: "Dán trang video, bài đăng hoặc URL video trực tiếp. Fetchly đọc liên kết, liệt kê mọi độ phân giải tìm được và lưu MP4 — hoặc chỉ âm thanh dưới dạng MP3. Cũng hỗ trợ âm thanh M4A, cả danh sách phát hoặc kênh, hay nhiều liên kết cùng lúc.",
 			},
 			{
 				title: "Mở trang",
@@ -60,11 +60,11 @@ export const vi: Messages = {
 		features: [
 			{
 				title: "MP4 phát được ở mọi nơi",
-				body: "Video được lưu dưới dạng H.264 và AAC, nên mở trực tiếp trong QuickTime và trên iPhone. Hoặc chỉ giữ âm thanh, dưới dạng MP3.",
+				body: "Video được lưu dưới dạng H.264 và AAC, nên mở trực tiếp trong QuickTime và trên iPhone. Hoặc chỉ giữ âm thanh, dưới dạng MP3. Có thể nhúng phụ đề vào tệp.",
 			},
 			{
 				title: "Tạm dừng, thoát, tiếp tục sau",
-				body: "Hỗ trợ tải nhiều tác vụ cùng lúc. Tạm dừng hoặc thoát Fetchly bất cứ lúc nào, quá trình tải sẽ tiếp tục từ đúng điểm dừng.",
+				body: "Hỗ trợ tải nhiều tác vụ cùng lúc. Tạm dừng hoặc thoát Fetchly bất cứ lúc nào, quá trình tải sẽ tiếp tục từ đúng điểm dừng. Thanh menu cho biết còn lại bao nhiêu.",
 			},
 			{
 				title: "Duy trì phiên đăng nhập",

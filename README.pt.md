@@ -8,10 +8,10 @@ Um app gratuito e de código aberto para Mac que salva o vídeo por trás de um 
 
 ## Recursos
 
-- **Cole um link**: o [yt-dlp](https://github.com/yt-dlp/yt-dlp) lê o link (mais de 1.800 sites); escolha uma resolução ou MP3.
+- **Cole um link**: o [yt-dlp](https://github.com/yt-dlp/yt-dlp) lê o link (mais de 1.800 sites); escolha uma resolução ou MP3. Também áudio M4A, playlists e canais inteiros, ou vários links de uma vez.
 - **Abra a página**: se o vídeo só aparece depois de reproduzir ou entrar na conta, o navegador integrado captura o stream HLS/DASH.
-- **MP4 que toca em qualquer lugar**: H.264 + AAC, abre no QuickTime e no iPhone.
-- **Fila**: vários downloads ao mesmo tempo; pause, retome e continue depois de fechar o app.
+- **MP4 que toca em qualquer lugar**: H.264 + AAC, abre no QuickTime e no iPhone. As legendas podem ir dentro do arquivo.
+- **Fila**: vários downloads ao mesmo tempo; pause, retome e continue depois de fechar o app. A barra de menus mostra quantos faltam.
 - **Contas**: entre no navegador integrado ou use os cookies do Safari, Chrome, Firefox e outros.
 - **Só no seu Mac**: sem servidor, sem conta, sem rastreamento. 13 idiomas, claro e escuro.
 - **Atualiza sozinho**: o yt-dlp todo dia, o app com atualizações Sparkle assinadas.

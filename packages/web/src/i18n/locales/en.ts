@@ -47,7 +47,7 @@ export const en = {
 		ways: [
 			{
 				title: "Paste a link",
-				body: "Paste a video page, a post, or a direct video URL. Fetchly reads the link, lists every resolution it finds, and saves MP4 — or just the audio as MP3.",
+				body: "Paste a video page, a post, or a direct video URL. Fetchly reads the link, lists every resolution it finds, and saves MP4 — or just the audio as MP3. Also M4A audio, whole playlists and channels, or several links pasted at once.",
 			},
 			{
 				title: "Open the page",
@@ -58,11 +58,11 @@ export const en = {
 		features: [
 			{
 				title: "MP4 that plays everywhere",
-				body: "Video is saved as H.264 and AAC, so it opens in QuickTime and on iPhone. Or keep only the audio, as MP3.",
+				body: "Video is saved as H.264 and AAC, so it opens in QuickTime and on iPhone. Or keep only the audio, as MP3. Subtitles can be embedded in the file.",
 			},
 			{
 				title: "Pause, quit, pick up later",
-				body: "Downloads run several at a time. Pause one or quit Fetchly, and it carries on where it stopped.",
+				body: "Downloads run several at a time. Pause one or quit Fetchly, and it carries on where it stopped. The menu bar shows how many are left.",
 			},
 			{
 				title: "Your sign-ins",

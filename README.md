@@ -10,10 +10,10 @@ A free, open-source Mac app that saves the video behind a link as MP4 or MP3.
 
 ## Features
 
-- **Paste a link**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) reads it (1,800+ sites); pick a resolution, or MP3.
+- **Paste a link**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) reads it (1,800+ sites); pick a resolution, or MP3. Also M4A audio, whole playlists and channels, or several links pasted at once.
 - **Open the page**: for a page that only shows its video after playback or sign-in, the built-in browser catches the HLS/DASH stream.
-- **MP4 that plays everywhere**: H.264 + AAC, opens in QuickTime and on iPhone.
-- **Queue**: several downloads at once; pause, resume, survives quitting.
+- **MP4 that plays everywhere**: H.264 + AAC, opens in QuickTime and on iPhone. Subtitles can be embedded in the file.
+- **Queue**: several downloads at once; pause, resume, survives quitting. The menu bar shows how many are left.
 - **Sign-ins**: use the built-in browser, or cookies from Safari, Chrome, Firefox and others.
 - **Local only**: no server, no account, no tracking. 13 languages, light and dark.
 - **Updates itself**: yt-dlp daily, the app via signed Sparkle updates.
