@@ -10,9 +10,9 @@ enum Brand {
 	static let accent = adaptive(light: 0x7C3AED, dark: 0xA78BFA)
 	static let light = adaptive(light: 0x6D28D9, dark: 0xC4B5FD)
 	static let onAccent = adaptive(light: 0xFFFFFF, dark: 0x000000)
-	static let ink = adaptive(light: 0xF5F5F7, dark: 0x000000)
-	static let sidebar = adaptive(light: 0xEBEBF0, dark: 0x000000)
-	static let surface = adaptive(light: 0x000000, dark: 0xFFFFFF).opacity(0.04)
+	static let ink = adaptive(light: 0xF5F5F7, dark: 0x1C1C1E)
+	static let sidebar = adaptive(light: 0xEBEBF0, dark: 0x141416)
+	static let surface = adaptive(light: 0x000000, dark: 0xFFFFFF).opacity(0.05)
 	static let stroke = adaptive(light: 0x000000, dark: 0xFFFFFF).opacity(0.12)
 	static let gradient = LinearGradient(
 		colors: [accent, light], startPoint: .leading, endPoint: .trailing
