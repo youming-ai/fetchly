@@ -295,6 +295,9 @@ struct DownloadsPage: View {
 				if let info = store.pending {
 					ChoicePicker(info: info) { store.linkDraft = "" }
 				}
+				if let list = store.pendingPlaylist {
+					PlaylistPicker(list: list) { store.linkDraft = "" }
+				}
 				if jobs.isEmpty {
 					if store.installed.contains(.engine) {
 						ContentUnavailableView(
@@ -535,6 +538,66 @@ struct InstallCard: View {
 					.buttonStyle(.borderedProminent)
 					.foregroundStyle(Brand.onAccent)
 					.disabled(store.installing != nil)
+			}
+		}
+		.padding(16)
+		.background(Brand.surface, in: RoundedRectangle(cornerRadius: 14))
+		.overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Brand.stroke))
+		.frame(maxWidth: 760)
+	}
+}
+
+/// A playlist: its size, a few of its titles, and one quality for all of it.
+struct PlaylistPicker: View {
+	@Environment(Store.self) private var store
+	let list: Playlist
+	let onPick: () -> Void
+
+	var body: some View {
+		HStack(alignment: .top, spacing: 16) {
+			Thumbnail(url: list.entries.first?.thumbnail)
+				.frame(width: 192, height: 108)
+			VStack(alignment: .leading, spacing: 10) {
+				HStack(alignment: .firstTextBaseline) {
+					Text(list.title).font(.headline).lineLimit(2)
+					Spacer()
+					Button {
+						store.pendingPlaylist = nil
+					} label: {
+						Image(systemName: "xmark")
+					}
+					.buttonStyle(.borderless)
+					.help("Close")
+					.accessibilityLabel(Text("Close"))
+				}
+				Text(String(format: String(localized: "%lld videos, saved into the folder “%@”."), list.entries.count, list.folderName))
+					.font(.caption)
+					.foregroundStyle(.secondary)
+				VStack(alignment: .leading, spacing: 2) {
+					ForEach(Array(list.entries.prefix(4).enumerated()), id: \.offset) { index, entry in
+						Text("\(index + 1). \(entry.title)").lineLimit(1)
+					}
+					if list.entries.count > 4 { Text("…") }
+				}
+				.font(.callout)
+				.foregroundStyle(.secondary)
+				LazyVGrid(
+					columns: [GridItem(.adaptive(minimum: 110), alignment: .leading)], alignment: .leading
+				) {
+					ForEach(playlistChoices) { choice in
+						Button {
+							store.add(list, choice)
+							onPick()
+						} label: {
+							HStack(spacing: 6) {
+								Image(systemName: choice.kind == .video ? "film" : "music.note")
+								Text(choice.label)
+							}
+							.frame(maxWidth: .infinity, alignment: .leading)
+						}
+						.controlSize(.large)
+					}
+				}
 			}
 		}
 		.padding(16)

@@ -122,3 +122,4 @@
 "yt-dlp took too long to read this page." = "yt-dlpがこのページを読み取るのに時間がかかりすぎました。";
 "yt-dlp stopped without saying why." = "yt-dlpが理由不明のまま停止しました。";
 "Could not start %@: %@" = "%@ を起動できませんでした: %@";
+"%lld videos, saved into the folder “%@”." = "%lld 本の動画を「%@」フォルダに保存します。";
