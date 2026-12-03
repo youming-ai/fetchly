@@ -33,14 +33,17 @@ trap 'rm -rf "$WORK"' EXIT
 # (macOS's openssl) adds a critical CA:true basicConstraints of its own, and the
 # extra basicConstraints from -addext makes a certificate codesign refuses
 # ("Unknown critical cert extension"). codesign does not need it trusted.
-openssl req -new -newkey rsa:2048 -nodes \
+# macOS's own: a Homebrew OpenSSL 3 first on PATH writes a .p12 `security import`
+# rejects ("MAC verification failed").
+OPENSSL=/usr/bin/openssl
+"$OPENSSL" req -new -newkey rsa:2048 -nodes \
 	-keyout "$WORK/key.pem" -out "$WORK/cert.csr" -subj "/CN=$IDENTITY"
 printf 'basicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=critical,codeSigning\n' \
 	> "$WORK/ext.cnf"
-openssl x509 -req -in "$WORK/cert.csr" -signkey "$WORK/key.pem" -days 3650 -sha256 \
+"$OPENSSL" x509 -req -in "$WORK/cert.csr" -signkey "$WORK/key.pem" -days 3650 -sha256 \
 	-extfile "$WORK/ext.cnf" -out "$WORK/cert.pem"
 # The non-empty .p12 password keeps `security import` happy.
-openssl pkcs12 -export -inkey "$WORK/key.pem" -in "$WORK/cert.pem" \
+"$OPENSSL" pkcs12 -export -inkey "$WORK/key.pem" -in "$WORK/cert.pem" \
 	-name "$IDENTITY" -out "$WORK/identity.p12" -passout pass:fetchly
 
 if [ "$KEYCHAIN" = "$HOME/Library/Keychains/login.keychain-db" ]; then
