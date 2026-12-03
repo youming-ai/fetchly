@@ -11,7 +11,6 @@ enum Brand {
 	static let light = adaptive(light: 0x6D28D9, dark: 0xC4B5FD)
 	static let onAccent = adaptive(light: 0xFFFFFF, dark: 0x000000)
 	static let ink = adaptive(light: 0xF5F5F7, dark: 0x1C1C1E)
-	static let sidebar = adaptive(light: 0xEBEBF0, dark: 0x141416)
 	static let surface = adaptive(light: 0x000000, dark: 0xFFFFFF).opacity(0.05)
 	static let stroke = adaptive(light: 0x000000, dark: 0xFFFFFF).opacity(0.12)
 	static let gradient = LinearGradient(
@@ -247,9 +246,10 @@ struct RootView: View {
 	@Environment(Store.self) private var store
 
 	var body: some View {
-		HStack(spacing: 0) {
-			Sidebar().frame(width: 230)
-			Rectangle().fill(Brand.stroke).frame(width: 1)
+		NavigationSplitView {
+			Sidebar()
+				.navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 320)
+		} detail: {
 			Group {
 				switch store.section {
 				case .settings: SettingsPage()
@@ -260,7 +260,6 @@ struct RootView: View {
 			.frame(maxWidth: .infinity, maxHeight: .infinity)
 			.background(Brand.ink)
 		}
-		.ignoresSafeArea()
 		.frame(minWidth: 760, minHeight: 480)
 		// "Drop one on this window" has to mean the window, not just the grid.
 		.dropDestination(for: URL.self) { urls, _ in
@@ -289,86 +288,66 @@ struct Sidebar: View {
 		.flatMap(NSImage.init(contentsOf:)) ?? NSApp.applicationIconImage!
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 4) {
-			HStack(spacing: 10) {
-				Image(nsImage: Self.logo)
-					.resizable()
-					.interpolation(.high)
-					.frame(width: 34, height: 34)
-				VStack(alignment: .leading, spacing: 1) {
-					Text("Fetchly").font(.headline)
-					Text(
-						store.jobs.count == 1
-							? String(localized: "1 download")
-							: String(format: String(localized: "%lld downloads"), store.jobs.count)
-					)
-					.font(.caption)
-					.foregroundStyle(.secondary)
-				}
+		// A system sidebar list: its material, arrow keys, type-select, resizing and
+		// collapsing, and VoiceOver's "selected" all come with it.
+		List(selection: Binding(get: { store.section }, set: { if let item = $0 { store.section = item } })) {
+			Section("Downloads") {
+				row(.all, "All Downloads", "square.stack")
+				row(.inProgress, "In Progress", "arrow.down.circle")
+				row(.finished, "Finished", "checkmark.circle")
 			}
-			.padding(.horizontal, 10)
-			.padding(.top, 44)
-			.padding(.bottom, 18)
-
-			heading("Downloads")
-			row(.all, "All Downloads", "square.stack")
-			row(.inProgress, "In Progress", "arrow.down.circle")
-			row(.finished, "Finished", "checkmark.circle")
-			heading("Find Videos").padding(.top, 14)
-			row(.browse, "Browse", "globe", count: false)
-			heading("Settings").padding(.top, 14)
-			row(.settings, "General", "gearshape", count: false)
-
-			Spacer()
+			Section("Find Videos") {
+				row(.browse, "Browse", "globe", count: false)
+			}
+			Section("Settings") {
+				row(.settings, "General", "gearshape", count: false)
+			}
+		}
+		.listStyle(.sidebar)
+		.safeAreaInset(edge: .top) { header }
+		.safeAreaInset(edge: .bottom) {
 			Link(destination: URL(string: "https://github.com/youming-ai/fetchly")!) {
 				Label("Free and open source", systemImage: "chevron.left.forwardslash.chevron.right")
 					.font(.callout)
 			}
 			.buttonStyle(.plain)
 			.foregroundStyle(.secondary)
-			.padding(10)
-			.padding(.bottom, 6)
+			.frame(maxWidth: .infinity, alignment: .leading)
+			.padding(.horizontal, 20)
+			.padding(.vertical, 14)
 		}
-		.padding(.horizontal, 10)
-		.frame(maxHeight: .infinity, alignment: .top)
-		.background(Brand.sidebar)
 	}
 
-	private func heading(_ title: LocalizedStringKey) -> some View {
-		Text(title)
-			.font(.caption.weight(.semibold))
-			// `.tertiary` is ~30% white on #100E18 — about 2.2:1, below AA for text.
-			.foregroundStyle(.secondary)
-			.padding(.horizontal, 10)
-			.padding(.bottom, 2)
+	private var header: some View {
+		HStack(spacing: 10) {
+			Image(nsImage: Self.logo)
+				.resizable()
+				.interpolation(.high)
+				.frame(width: 34, height: 34)
+			VStack(alignment: .leading, spacing: 1) {
+				Text("Fetchly").font(.headline)
+				Text(
+					store.jobs.count == 1
+						? String(localized: "1 download")
+						: String(format: String(localized: "%lld downloads"), store.jobs.count)
+				)
+				.font(.caption)
+				.foregroundStyle(.secondary)
+			}
+		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.padding(.horizontal, 20)
+		.padding(.top, 8)
+		.padding(.bottom, 10)
 	}
 
 	private func row(
 		_ item: SidebarItem, _ title: LocalizedStringKey, _ symbol: String, count: Bool = true
 	) -> some View {
-		let selected = store.section == item
-		return Button {
-			store.section = item
-		} label: {
-			HStack(spacing: 10) {
-				Image(systemName: symbol)
-					.foregroundStyle(selected ? Brand.light : .secondary)
-					.frame(width: 20)
-				Text(title).fontWeight(selected ? .semibold : .regular)
-				Spacer()
-				if count, store.count(item) > 0 {
-					Text("\(store.count(item))").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-				}
-			}
-			.padding(.horizontal, 10)
-			.padding(.vertical, 7)
-			.frame(minHeight: 32)
-			.background(
-				selected ? Brand.accent.opacity(0.22) : .clear, in: RoundedRectangle(cornerRadius: 8)
-			)
-			.contentShape(Rectangle())
-		}
-		.buttonStyle(.plain)
+		// A zero badge is not drawn.
+		Label(title, systemImage: symbol)
+			.badge(count ? store.count(item) : 0)
+			.tag(item)
 	}
 }
 
