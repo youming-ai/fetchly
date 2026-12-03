@@ -189,13 +189,18 @@ func mediaInfo(_ info: RawInfo, pageURL: String) -> MediaInfo {
 }
 
 /// A playlist's formats are unknown until each video is read, so its choices cap the
-/// resolution (by the short side, like the labels) instead of naming one.
+/// resolution by the short side. The match filters reject yt-dlp's larger fallback.
 public let playlistChoices: [Choice] = [nil, 2160, 1080, 720, 480].map { height in
-	Choice(
+	let arguments = height.map { cap in
+		[
+			"-S", "res:\(cap),vcodec:h264,acodec:m4a", "--format-sort-force",
+			"--match-filters", "width<=\(cap)", "--match-filters", "height<=\(cap)",
+		]
+	} ?? ["-S", "vcodec:h264,res,acodec:m4a"]
+	return Choice(
 		id: height.map { "v\($0)" } ?? "vbest", kind: .video,
 		label: height.map { "\($0)p" } ?? String(localized: "Best"), sizeEstimate: nil,
-		arguments: ["-f", "bv*+ba/b", "-S", "vcodec:h264,res\(height.map { ":\($0)" } ?? ""),acodec:m4a"]
-			+ mp4Container
+		arguments: ["-f", "bv*+ba/b"] + arguments + mp4Container
 	)
 } + audioChoices(size: nil)
 

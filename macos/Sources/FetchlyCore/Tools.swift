@@ -8,8 +8,7 @@ public enum AppPaths {
 		return base.appendingPathComponent("Fetchly", isDirectory: true)
 	}()
 	public static let bin = support.appendingPathComponent("bin", isDirectory: true)
-	/// yt-dlp writes `.part` files and fragments here, one folder per job, and only
-	/// moves the finished file into the download folder.
+	/// Each job keeps its fragments and staged output here until delivery.
 	public static let partials = support.appendingPathComponent("partials", isDirectory: true)
 	public static let jobs = support.appendingPathComponent("downloads.json")
 	/// Creates `url` and re-asserts 0700, which `createDirectory` skips for existing dirs.
