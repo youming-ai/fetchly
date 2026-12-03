@@ -32,9 +32,9 @@ export const ja: Messages = {
 			"Fetchlyは、リンク先の動画をMP4またはMP3でMacに保存します。1,800以上のサイトのリンクを貼るか、ページを開いて再生するだけです。DRMで保護された配信は対象外です。",
 		download: "Mac版をダウンロード",
 		requirements: "無料。Apple Silicon 搭載、macOS 14 以降に対応。",
-		unsignedNote: "未署名ビルド：初回起動時に macOS から確認が求められます。",
+		unsignedNote:
+			"オープンソースで App Store 外の配布のため、初回起動前に macOS が一度だけ確認します。",
 		closingTitle: "最初のリンクを貼り付けてみましょう。",
-		stepsToggle: "操作手順を見る",
 		demo: {
 			get: "取得",
 			downloadVideo: "動画を保存",

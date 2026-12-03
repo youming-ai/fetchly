@@ -32,9 +32,9 @@ export const de: Messages = {
 			"Fetchly speichert das Video hinter einem Link als MP4 oder MP3 auf deinem Mac – füge einen Link von über 1.800 Websites ein oder öffne die Seite und spiele das Video ab. Kopiergeschützte DRM-Streams sind die Ausnahme.",
 		download: "Für Mac herunterladen",
 		requirements: "Kostenlos, für macOS 14 oder neuer auf Apple Silicon.",
-		unsignedNote: "Unsignierter Build: macOS bittet beim ersten Start einmalig um Bestätigung.",
+		unsignedNote:
+			"Open Source, nicht aus dem App Store: macOS fragt vor dem ersten Öffnen einmal nach.",
 		closingTitle: "Füge deinen ersten Link ein.",
-		stepsToggle: "Schritte anzeigen",
 		demo: {
 			get: "Laden",
 			downloadVideo: "Video laden",

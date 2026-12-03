@@ -32,9 +32,9 @@ export const pt: Messages = {
 			"O Fetchly salva no seu Mac o vídeo por trás de um link, em MP4 ou MP3: cole um link de mais de 1.800 sites ou abra a página e reproduza o vídeo. As transmissões protegidas por DRM são a exceção.",
 		download: "Baixar para Mac",
 		requirements: "Grátis, para macOS 14 ou posterior com Apple Silicon.",
-		unsignedNote: "Versão não assinada: o macOS solicitará uma confirmação na primeira abertura.",
+		unsignedNote:
+			"Código aberto, fora da App Store: o macOS pede confirmação uma vez antes da primeira abertura.",
 		closingTitle: "Cole o seu primeiro link.",
-		stepsToggle: "Ver os passos",
 		demo: {
 			get: "Obter",
 			downloadVideo: "Baixar vídeo",

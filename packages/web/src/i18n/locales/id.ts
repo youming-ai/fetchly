@@ -33,9 +33,8 @@ export const id: Messages = {
 		download: "Unduh untuk Mac",
 		requirements: "Gratis, untuk macOS 14 atau lebih baru di Apple Silicon.",
 		unsignedNote:
-			"Build tanpa sertifikat Apple: macOS akan meminta konfirmasi satu kali saat pertama dibuka.",
+			"Open source, di luar App Store: macOS meminta konfirmasi sekali sebelum pertama kali dibuka.",
 		closingTitle: "Tempel tautan pertama Anda.",
-		stepsToggle: "Lihat langkah-langkahnya",
 		demo: {
 			get: "Ambil",
 			downloadVideo: "Unduh video",

@@ -32,9 +32,8 @@ export const zhTW: Messages = {
 			"Fetchly 能把連結中的影片儲存到你的 Mac，格式為 MP4 或 MP3——貼上 1,800 多個網站的連結，或開啟網頁播放影片即可。受 DRM 保護的串流除外。",
 		download: "下載 Mac 版",
 		requirements: "免費，適用於搭載 Apple 晶片且執行 macOS 14 或以上版本的 Mac。",
-		unsignedNote: "未簽署版本：macOS 會在首次開啟時提示確認一次。",
+		unsignedNote: "開源、不經 App Store 發行：首次開啟前 macOS 會請你確認一次。",
 		closingTitle: "貼上你的第一個連結。",
-		stepsToggle: "查看操作步驟",
 		demo: {
 			get: "解析",
 			downloadVideo: "下載影片",
