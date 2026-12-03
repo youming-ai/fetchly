@@ -8,10 +8,10 @@ Une app Mac gratuite et open source qui enregistre la vidéo derrière un lien e
 
 ## Fonctionnalités
 
-- **Collez un lien** : [yt-dlp](https://github.com/yt-dlp/yt-dlp) le lit (plus de 1 800 sites) ; choisissez une résolution, ou MP3.
+- **Collez un lien** : [yt-dlp](https://github.com/yt-dlp/yt-dlp) le lit (plus de 1 800 sites) ; choisissez une résolution, ou MP3. Aussi l’audio M4A, des playlists et chaînes entières, ou plusieurs liens d’un coup.
 - **Ouvrez la page** : si la vidéo n'apparaît qu'après lecture ou connexion, le navigateur intégré capte le flux HLS/DASH.
-- **Un MP4 lisible partout** : H.264 + AAC, s'ouvre dans QuickTime et sur iPhone.
-- **File d'attente** : plusieurs téléchargements à la fois ; pause, reprise, même après avoir quitté l'app.
+- **Un MP4 lisible partout** : H.264 + AAC, s'ouvre dans QuickTime et sur iPhone. Les sous-titres peuvent être intégrés au fichier.
+- **File d'attente** : plusieurs téléchargements à la fois ; pause, reprise, même après avoir quitté l'app. La barre des menus indique combien il en reste.
 - **Connexions** : connectez-vous dans le navigateur intégré, ou utilisez les cookies de Safari, Chrome, Firefox et d'autres.
 - **100 % local** : pas de serveur, pas de compte, pas de pistage. 13 langues, clair et sombre.
 - **Mises à jour automatiques** : yt-dlp chaque jour, l'app via des mises à jour Sparkle signées.

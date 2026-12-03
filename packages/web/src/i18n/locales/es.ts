@@ -50,7 +50,7 @@ export const es: Messages = {
 		ways: [
 			{
 				title: "Pega un enlace",
-				body: "Pega una página de vídeo, una publicación o una URL de vídeo directa. Fetchly lee el enlace, muestra todas las resoluciones que encuentra y guarda MP4, o solo el audio en MP3.",
+				body: "Pega una página de vídeo, una publicación o una URL de vídeo directa. Fetchly lee el enlace, muestra todas las resoluciones que encuentra y guarda MP4, o solo el audio en MP3. También audio M4A, listas y canales completos, o varios enlaces a la vez.",
 			},
 			{
 				title: "Abre la página",
@@ -61,11 +61,11 @@ export const es: Messages = {
 		features: [
 			{
 				title: "MP4 que se reproduce en todas partes",
-				body: "El vídeo se guarda en H.264 y AAC, así que se abre directamente en QuickTime y en el iPhone. O quédate solo con el audio, en MP3.",
+				body: "El vídeo se guarda en H.264 y AAC, así que se abre directamente en QuickTime y en el iPhone. O quédate solo con el audio, en MP3. Los subtítulos pueden ir dentro del archivo.",
 			},
 			{
 				title: "Pausa, cierra y sigue después",
-				body: "Se descargan varios vídeos a la vez. Pausa una descarga o cierra Fetchly, y continuará exactamente desde donde se quedó.",
+				body: "Se descargan varios vídeos a la vez. Pausa una descarga o cierra Fetchly, y continuará exactamente desde donde se quedó. La barra de menús muestra cuántas quedan.",
 			},
 			{
 				title: "Mantén tus sesiones",

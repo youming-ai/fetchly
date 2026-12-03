@@ -8,10 +8,10 @@ Aplikasi Mac gratis dan open source yang menyimpan video di balik sebuah tautan 
 
 ## Fitur
 
-- **Tempel tautan**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) membacanya (1.800+ situs); pilih resolusi, atau MP3.
+- **Tempel tautan**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) membacanya (1.800+ situs); pilih resolusi, atau MP3. Juga audio M4A, seluruh playlist dan channel, atau beberapa tautan sekaligus.
 - **Buka halamannya**: untuk halaman yang baru menampilkan video setelah diputar atau masuk akun, browser bawaan menangkap stream HLS/DASH.
-- **MP4 yang bisa diputar di mana saja**: H.264 + AAC, terbuka di QuickTime dan iPhone.
-- **Antrean**: beberapa unduhan sekaligus; jeda, lanjutkan, tetap berlanjut setelah aplikasi ditutup.
+- **MP4 yang bisa diputar di mana saja**: H.264 + AAC, terbuka di QuickTime dan iPhone. Subtitle bisa disematkan ke dalam file.
+- **Antrean**: beberapa unduhan sekaligus; jeda, lanjutkan, tetap berlanjut setelah aplikasi ditutup. Bar menu menampilkan berapa yang tersisa.
 - **Akun**: masuk di browser bawaan, atau gunakan cookie dari Safari, Chrome, Firefox, dan lainnya.
 - **Hanya lokal**: tanpa server, tanpa akun, tanpa pelacakan. 13 bahasa, mode terang dan gelap.
 - **Memperbarui sendiri**: yt-dlp setiap hari, aplikasi lewat pembaruan Sparkle yang ditandatangani.

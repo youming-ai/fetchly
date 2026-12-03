@@ -49,7 +49,7 @@ export const zhCN: Messages = {
 		ways: [
 			{
 				title: "粘贴链接",
-				body: "粘贴视频页面、帖子或直接的视频链接。Fetchly 会读取链接，列出找到的所有分辨率并保存为 MP4——也可以只保存 MP3 音频。",
+				body: "粘贴视频页面、帖子或直接的视频链接。Fetchly 会读取链接，列出找到的所有分辨率并保存为 MP4——也可以只保存 MP3 音频。也支持 M4A 音频、整个播放列表或频道，以及一次粘贴多条链接。",
 			},
 			{
 				title: "打开网页",
@@ -60,11 +60,11 @@ export const zhCN: Messages = {
 		features: [
 			{
 				title: "随处可播的 MP4",
-				body: "视频保存为兼容性极佳的 H.264 和 AAC 编码，可在 QuickTime 和 iPhone 上直接流畅播放。也可仅保留音频并存为 MP3。",
+				body: "视频保存为兼容性极佳的 H.264 和 AAC 编码，可在 QuickTime 和 iPhone 上直接流畅播放。也可仅保留音频并存为 MP3。字幕可以嵌入文件。",
 			},
 			{
 				title: "随时暂停、退出，稍后继续",
-				body: "支持多个任务同时下载。暂停任务或退出 Fetchly，下次启动都能从断点处继续下载。",
+				body: "支持多个任务同时下载。暂停任务或退出 Fetchly，下次启动都能从断点处继续下载。菜单栏会显示还剩几个。",
 			},
 			{
 				title: "沿用你的登录状态",

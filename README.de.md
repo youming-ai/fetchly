@@ -8,10 +8,10 @@ Eine kostenlose Open-Source-App für den Mac, die das Video hinter einem Link al
 
 ## Funktionen
 
-- **Link einfügen**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) liest ihn (über 1.800 Websites); Auflösung wählen oder MP3.
+- **Link einfügen**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) liest ihn (über 1.800 Websites); Auflösung wählen oder MP3. Auch M4A-Audio, ganze Playlists und Kanäle oder mehrere Links auf einmal.
 - **Seite öffnen**: Zeigt eine Seite ihr Video erst nach dem Abspielen oder Anmelden, fängt der eingebaute Browser den HLS/DASH-Stream ab.
-- **MP4, das überall läuft**: H.264 + AAC, öffnet sich in QuickTime und auf dem iPhone.
-- **Warteschlange**: mehrere Downloads gleichzeitig; pausieren, fortsetzen, übersteht das Beenden.
+- **MP4, das überall läuft**: H.264 + AAC, öffnet sich in QuickTime und auf dem iPhone. Untertitel lassen sich in die Datei einbetten.
+- **Warteschlange**: mehrere Downloads gleichzeitig; pausieren, fortsetzen, übersteht das Beenden. Die Menüleiste zeigt, wie viele noch ausstehen.
 - **Anmeldungen**: im eingebauten Browser anmelden oder Cookies aus Safari, Chrome, Firefox und anderen nutzen.
 - **Nur lokal**: kein Server, kein Konto, kein Tracking. 13 Sprachen, hell und dunkel.
 - **Aktualisiert sich selbst**: yt-dlp täglich, die App per signiertem Sparkle-Update.

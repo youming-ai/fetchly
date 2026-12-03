@@ -49,7 +49,7 @@ export const de: Messages = {
 		ways: [
 			{
 				title: "Link einfügen",
-				body: "Füge eine Videoseite, einen Beitrag oder eine direkte Video-URL ein. Fetchly liest den Link, listet alle gefundenen Auflösungen auf und speichert MP4 – oder nur den Ton als MP3.",
+				body: "Füge eine Videoseite, einen Beitrag oder eine direkte Video-URL ein. Fetchly liest den Link, listet alle gefundenen Auflösungen auf und speichert MP4 – oder nur den Ton als MP3. Auch M4A-Audio, ganze Playlists und Kanäle oder mehrere Links auf einmal.",
 			},
 			{
 				title: "Seite öffnen",
@@ -60,11 +60,11 @@ export const de: Messages = {
 		features: [
 			{
 				title: "MP4, das überall läuft",
-				body: "Videos werden als H.264 und AAC gespeichert, also öffnen sie sich direkt in QuickTime und auf dem iPhone. Oder behalte nur die Tonspur als MP3.",
+				body: "Videos werden als H.264 und AAC gespeichert, also öffnen sie sich direkt in QuickTime und auf dem iPhone. Oder behalte nur die Tonspur als MP3. Untertitel lassen sich in die Datei einbetten.",
 			},
 			{
 				title: "Pausieren, beenden, später weitermachen",
-				body: "Mehrere Downloads laufen gleichzeitig. Pausiere einen Download oder beende Fetchly – der Vorgang wird nahtlos an der unterbrochenen Stelle fortgesetzt.",
+				body: "Mehrere Downloads laufen gleichzeitig. Pausiere einen Download oder beende Fetchly – der Vorgang wird nahtlos an der unterbrochenen Stelle fortgesetzt. Die Menüleiste zeigt, wie viele noch ausstehen.",
 			},
 			{
 				title: "Bestehende Logins nutzen",

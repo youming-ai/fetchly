@@ -8,10 +8,10 @@ Una app gratuita y de código abierto para Mac que guarda el vídeo de un enlace
 
 ## Funciones
 
-- **Pega un enlace**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) lo lee (más de 1.800 sitios); elige una resolución o MP3.
+- **Pega un enlace**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) lo lee (más de 1.800 sitios); elige una resolución o MP3. También audio M4A, listas y canales completos, o varios enlaces a la vez.
 - **Abre la página**: si el vídeo solo aparece tras reproducirlo o iniciar sesión, el navegador integrado captura el stream HLS/DASH.
-- **MP4 que se reproduce en todas partes**: H.264 + AAC, se abre en QuickTime y en el iPhone.
-- **Cola**: varias descargas a la vez; pausa, reanuda y sigue tras cerrar la app.
+- **MP4 que se reproduce en todas partes**: H.264 + AAC, se abre en QuickTime y en el iPhone. Los subtítulos pueden ir dentro del archivo.
+- **Cola**: varias descargas a la vez; pausa, reanuda y sigue tras cerrar la app. La barra de menús muestra cuántas quedan.
 - **Sesiones**: inicia sesión en el navegador integrado o usa las cookies de Safari, Chrome, Firefox y otros.
 - **Solo local**: sin servidor, sin cuenta, sin rastreo. 13 idiomas, modo claro y oscuro.
 - **Se actualiza solo**: yt-dlp a diario y la app con actualizaciones firmadas de Sparkle.
