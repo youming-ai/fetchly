@@ -214,12 +214,7 @@ struct RootView: View {
 			}
 			let text = urls.map(\.absoluteString).joined(separator: "\n")
 			store.linkDraft = text
-			// Before yt-dlp exists a drop cannot resolve: keep it for the install to pick up.
-			if store.canProbe {
-				Task { await store.probe(text) }
-			} else {
-				store.deferredLink = text
-			}
+			Task { await store.probe(text) }
 			return true
 		}
 	}
@@ -992,7 +987,7 @@ struct SettingsPage: View {
 					.foregroundStyle(.secondary)
 			}
 			.confirmationDialog("Clear the built-in browser's sign-ins?", isPresented: $confirmingClear) {
-				Button("Clear", role: .destructive) { Task { await browser.clearData() } }
+				Button("Clear", role: .destructive) { Task { await browser.clearData(with: store) } }
 			} message: {
 				Text("You'll be signed out of every site, and its history and caches are cleared too.")
 			}

@@ -71,11 +71,14 @@ import Testing
 	#expect(name(String(repeating: "x", count: 300))?.count == 100)
 }
 
-/// Playlist choices cap the resolution by yt-dlp's `res` (the short side), still H.264 first.
+/// A playlist's resolution takes priority over codec and extractor preferences.
 @Test func playlistChoicesCapTheResolution() {
 	#expect(playlistChoices.map(\.label).dropFirst() == ["2160p", "1080p", "720p", "480p", "MP3", "M4A"])
 	let p720 = playlistChoices.first { $0.id == "v720" }
-	#expect(p720?.arguments.contains("vcodec:h264,res:720,acodec:m4a") == true)
+	#expect(p720?.arguments.contains("res:720,vcodec:h264,acodec:m4a") == true)
+	#expect(p720?.arguments.contains("--format-sort-force") == true)
+	#expect(p720?.arguments.contains("width<=720") == true)
+	#expect(p720?.arguments.contains("height<=720") == true)
 	#expect(playlistChoices.first?.arguments.contains("vcodec:h264,res,acodec:m4a") == true)
 }
 
@@ -176,10 +179,12 @@ import Testing
 	)
 	let choice = Choice(id: "best", kind: .video, label: "Best", sizeEstimate: nil, arguments: [])
 	let args = Engine.downloadArguments(
-		pageURL: "https://cdn.test/index.m3u8", choice: choice, folder: URL(fileURLWithPath: "/tmp"),
+		pageURL: "https://cdn.test/index.m3u8", choice: choice,
 		partials: URL(fileURLWithPath: "/tmp/p"), options: options
 	)
 	#expect(args.contains("50%% off- a-b%(height& [{}p]|)s.%(ext)s"))
+	#expect(args.contains("home:/tmp/p/finished"))
+	#expect(args.contains("temp:/tmp/p"))
 	#expect(args.contains("--ignore-config"))
 	// Each job is one video, even when its link names a playlist.
 	#expect(args.contains("--no-playlist") && args.contains("--playlist-items"))
@@ -190,11 +195,33 @@ import Testing
 		cookies: .none, browser: BrowserContext(referer: "https://a.test/v", title: "no jar")
 	)
 	let noJarArgs = Engine.downloadArguments(
-		pageURL: "https://cdn.test/index.m3u8", choice: choice, folder: URL(fileURLWithPath: "/tmp"),
+		pageURL: "https://cdn.test/index.m3u8", choice: choice,
 		partials: URL(fileURLWithPath: "/tmp/p"), options: noJar
 	)
 	#expect(!noJarArgs.contains("--cookies"))
 	#expect(noJarArgs.contains("--referer"))
+}
+
+@Test func deliveryKeepsBothFilesWithTheSameName() throws {
+	let files = FileManager.default
+	let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+	defer { try? files.removeItem(at: root) }
+	let one = root.appendingPathComponent("one")
+	let two = root.appendingPathComponent("two")
+	try files.createDirectory(at: one, withIntermediateDirectories: true)
+	try files.createDirectory(at: two, withIntermediateDirectories: true)
+	let first = one.appendingPathComponent("Video.mp4")
+	let second = two.appendingPathComponent("Video.mp4")
+	try Data([1]).write(to: first)
+	try Data([2]).write(to: second)
+
+	let folder = root.appendingPathComponent("Downloads")
+	let firstSaved = try DownloadRun.deliver(first, to: folder)
+	let secondSaved = try DownloadRun.deliver(second, to: folder)
+	#expect(firstSaved.lastPathComponent == "Video.mp4")
+	#expect(secondSaved.lastPathComponent == "Video (2).mp4")
+	#expect(try Data(contentsOf: firstSaved) == Data([1]))
+	#expect(try Data(contentsOf: secondSaved) == Data([2]))
 }
 
 /// A browser title is literal: `$VAR` must not expand, and a long CJK title must fit a

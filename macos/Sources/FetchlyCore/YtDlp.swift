@@ -109,13 +109,13 @@ public enum Engine {
 	/// job never leaves `.part` files in the download folder; rerunning the same
 	/// command resumes them.
 	static func downloadArguments(
-		pageURL: String, choice: Choice, folder: URL, partials: URL, options: EngineOptions
+		pageURL: String, choice: Choice, partials: URL, options: EngineOptions
 	) -> [String] {
 		// ` [720p]` only when the height is known, never ` [NAp]`.
 		let title = options.browser.map { literalTitle($0.title) } ?? "%(title).150B"
 		let name = choice.kind == .video ? "\(title)%(height& [{}p]|)s.%(ext)s" : "\(title).%(ext)s"
 		return options.common + ["--playlist-items", "1"] + choice.arguments + [
-			"-P", "home:\(folder.path)", "-P", "temp:\(partials.path)",
+			"-P", "home:\(partials.appendingPathComponent("finished").path)", "-P", "temp:\(partials.path)",
 			"-o", name,
 			"--newline", "--progress",
 			"--progress-template", "download:\(progressPrefix)%(progress.downloaded_bytes)s/%(progress.total_bytes,progress.total_bytes_estimate)s/%(progress.speed)s/%(progress.eta)s",
@@ -197,13 +197,14 @@ public final class DownloadRun: Sendable {
 	private let child: ChildProcess
 
 	public init(
-		pageURL: String, choice: Choice, folder: URL, partials: URL, options: EngineOptions
+		pageURL: String, choice: Choice, partials: URL, options: EngineOptions
 	) throws {
 		AppPaths.ensurePrivateDirectory(partials)
+		let finished = partials.appendingPathComponent("finished").resolvingSymlinksInPath()
 		let child = try ChildProcess(
 			AppPaths.ytDlp,
 			Engine.downloadArguments(
-				pageURL: pageURL, choice: choice, folder: folder, partials: partials, options: options)
+				pageURL: pageURL, choice: choice, partials: partials, options: options)
 		)
 		self.child = child
 		events = AsyncStream { continuation in
@@ -222,7 +223,10 @@ public final class DownloadRun: Sendable {
 				let status = await child.wait()
 				// yt-dlp can exit 0 without producing anything (a failed merge), so
 				// success is the file existing, not the exit status.
-				if status == 0, let file, FileManager.default.fileExists(atPath: file.path) {
+				if status == 0, let file,
+					file.deletingLastPathComponent().resolvingSymlinksInPath().path == finished.path,
+					(try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true
+				{
 					continuation.yield(.finished(file))
 				} else {
 					continuation.yield(.failed(engineError(from: errors)))
@@ -230,6 +234,25 @@ public final class DownloadRun: Sendable {
 				continuation.finish()
 			}
 			continuation.onTermination = { _ in task.cancel() }
+		}
+	}
+
+	/// Move a job's staged file without reusing a destination owned by another job.
+	public static func deliver(_ file: URL, to folder: URL) throws -> URL {
+		let files = FileManager.default
+		try files.createDirectory(at: folder, withIntermediateDirectories: true)
+		let stem = file.deletingPathExtension().lastPathComponent
+		let ext = file.pathExtension
+		var attempt = 1
+		while true {
+			let name = attempt == 1 ? file.lastPathComponent : "\(stem) (\(attempt))" + (ext.isEmpty ? "" : ".\(ext)")
+			let destination = folder.appendingPathComponent(name)
+			do {
+				try files.moveItem(at: file, to: destination)
+				return destination
+			} catch let error as CocoaError where error.code == .fileWriteFileExists {
+				attempt += 1
+			}
 		}
 	}
 
