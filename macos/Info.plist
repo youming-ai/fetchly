@@ -43,7 +43,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>MIT License</string>
+	<string>GNU General Public License v3.0</string>
 	<!-- Sparkle: the appcast is attached to every GitHub release under this fixed
 	     name, and releases/latest always redirects to the newest one. -->
 	<key>SUFeedURL</key>

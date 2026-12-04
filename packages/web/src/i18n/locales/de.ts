@@ -76,7 +76,7 @@ export const de: Messages = {
 			},
 			{
 				title: "Vollständig Open Source",
-				body: "Unter MIT-Lizenz auf GitHub verfügbar. Die zugrundeliegende Engine yt-dlp wird täglich aktualisiert, um mit Änderungen der Webseiten Schritt zu halten.",
+				body: "Unter GPL-3.0-Lizenz auf GitHub verfügbar. Die zugrundeliegende Engine yt-dlp wird täglich aktualisiert, um mit Änderungen der Webseiten Schritt zu halten.",
 			},
 			{
 				title: "Nicht unterstützte Inhalte",

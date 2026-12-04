@@ -75,7 +75,7 @@ export const zhCN: Messages = {
 			},
 			{
 				title: "完全开源",
-				body: "采用 MIT 开源协议，代码托管于 GitHub。底层引擎 yt-dlp 每天自动更新，紧跟各网站变动。",
+				body: "采用 GPL-3.0 开源协议，代码托管于 GitHub。底层引擎 yt-dlp 每天自动更新，紧跟各网站变动。",
 			},
 			{
 				title: "关于不支持的内容",

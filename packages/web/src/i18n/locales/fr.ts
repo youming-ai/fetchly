@@ -76,7 +76,7 @@ export const fr: Messages = {
 			},
 			{
 				title: "Totalement open source",
-				body: "Sous licence MIT, sur GitHub. yt-dlp, le moteur sous le capot, est mis à jour chaque jour pour suivre les évolutions des sites.",
+				body: "Sous licence GPL-3.0, sur GitHub. yt-dlp, le moteur sous le capot, est mis à jour chaque jour pour suivre les évolutions des sites.",
 			},
 			{
 				title: "Contenus protégés non pris en charge",

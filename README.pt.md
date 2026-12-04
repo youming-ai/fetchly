@@ -33,6 +33,6 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md). Arquitetura: [AGENTS.md](AGENTS.md). Se
 
 ## Licença e aviso legal
 
-[MIT](LICENSE). yt-dlp, ffmpeg e QuickJS mantêm suas próprias licenças e são baixados da origem, não redistribuídos aqui.
+[GPL-3.0](LICENSE). yt-dlp, ffmpeg e QuickJS mantêm suas próprias licenças e são baixados da origem, não redistribuídos aqui.
 
 Baixe apenas vídeos que você tem o direito de guardar. O uso é de sua responsabilidade; baixar material protegido por direitos autorais sem permissão pode violar a lei e os termos do site. O Fetchly não contorna DRM, não hospeda nem distribui vídeos e não tem vínculo com YouTube, Google ou qualquer outro site. Fornecido "no estado em que se encontra", sem garantia.

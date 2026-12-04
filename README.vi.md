@@ -33,6 +33,6 @@ Xem [CONTRIBUTING.md](CONTRIBUTING.md). Kiến trúc: [AGENTS.md](AGENTS.md). B�
 
 ## Giấy phép và miễn trừ trách nhiệm
 
-[MIT](LICENSE). yt-dlp, ffmpeg và QuickJS giữ giấy phép riêng và được tải trực tiếp từ nguồn, không được phân phối lại ở đây.
+[GPL-3.0](LICENSE). yt-dlp, ffmpeg và QuickJS giữ giấy phép riêng và được tải trực tiếp từ nguồn, không được phân phối lại ở đây.
 
 Chỉ tải những video bạn có quyền lưu giữ. Bạn chịu trách nhiệm về cách sử dụng; tải nội dung có bản quyền khi chưa được phép có thể vi phạm pháp luật và điều khoản của trang web. Fetchly không vượt qua DRM, không lưu trữ hay phân phối video, và không liên kết với YouTube, Google hay bất kỳ trang nào khác. Phần mềm được cung cấp "nguyên trạng", không kèm bảo đảm.

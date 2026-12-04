@@ -33,6 +33,6 @@ Lihat [CONTRIBUTING.md](CONTRIBUTING.md). Arsitektur: [AGENTS.md](AGENTS.md). Ke
 
 ## Lisensi dan penafian
 
-[MIT](LICENSE). yt-dlp, ffmpeg, dan QuickJS memakai lisensinya sendiri dan diunduh dari sumber aslinya, tidak didistribusikan ulang di sini.
+[GPL-3.0](LICENSE). yt-dlp, ffmpeg, dan QuickJS memakai lisensinya sendiri dan diunduh dari sumber aslinya, tidak didistribusikan ulang di sini.
 
 Unduh hanya video yang berhak Anda simpan. Anda bertanggung jawab atas penggunaannya; mengunduh materi berhak cipta tanpa izin dapat melanggar hukum dan ketentuan situs. Fetchly tidak mengakali DRM, tidak menghosting atau mendistribusikan video, dan tidak berafiliasi dengan YouTube, Google, atau situs lain mana pun. Disediakan "apa adanya", tanpa jaminan.
