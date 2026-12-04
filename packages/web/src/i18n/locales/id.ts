@@ -76,7 +76,7 @@ export const id: Messages = {
 			},
 			{
 				title: "Sepenuhnya sumber terbuka",
-				body: "Berlisensi MIT, di GitHub. Engine bawaan yt-dlp diperbarui setiap hari mengikuti perubahan pada setiap platform.",
+				body: "Berlisensi GPL-3.0, di GitHub. Engine bawaan yt-dlp diperbarui setiap hari mengikuti perubahan pada setiap platform.",
 			},
 			{
 				title: "Konten yang tidak didukung",

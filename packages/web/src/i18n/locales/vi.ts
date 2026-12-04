@@ -76,7 +76,7 @@ export const vi: Messages = {
 			},
 			{
 				title: "Mã nguồn mở hoàn toàn",
-				body: "Giấy phép MIT trên GitHub. Công cụ cốt lõi yt-dlp được cập nhật tự động mỗi ngày theo sự thay đổi của các nền tảng.",
+				body: "Giấy phép GPL-3.0 trên GitHub. Công cụ cốt lõi yt-dlp được cập nhật tự động mỗi ngày theo sự thay đổi của các nền tảng.",
 			},
 			{
 				title: "Nội dung không hỗ trợ",

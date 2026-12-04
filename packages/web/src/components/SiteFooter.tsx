@@ -41,7 +41,7 @@ export function SiteFooter() {
 						href={`${REPO_URL}/blob/main/LICENSE`}
 						className="transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 					>
-						MIT
+						GPL-3.0
 					</a>
 				</div>
 			</div>

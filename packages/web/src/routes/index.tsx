@@ -20,7 +20,7 @@ const softwareApplication = JSON.stringify({
 	operatingSystem: "macOS 14 or later",
 	downloadUrl: DOWNLOAD_URL,
 	isAccessibleForFree: true,
-	license: "https://opensource.org/licenses/MIT",
+	license: "https://www.gnu.org/licenses/gpl-3.0.html",
 	offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 	featureList: en.home.features.map((feature) => feature.title),
 });

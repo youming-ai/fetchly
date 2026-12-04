@@ -33,6 +33,6 @@ Fetchly 未经 Apple 公证，macOS 会拦截一次：
 
 ## 许可与免责声明
 
-[MIT](LICENSE)。yt-dlp、ffmpeg 和 QuickJS 各自遵循其许可证，从上游下载，本仓库不分发。
+[GPL-3.0](LICENSE)。yt-dlp、ffmpeg 和 QuickJS 各自遵循其许可证，从上游下载，本仓库不分发。
 
 请只下载你有权保存的视频。使用方式由你自行负责；未经许可下载受版权保护的内容可能违反法律及网站条款。Fetchly 不绕过 DRM，不托管或分发任何视频，与 YouTube、Google 及其他网站均无关联。本软件按“原样”提供，不附带任何担保。

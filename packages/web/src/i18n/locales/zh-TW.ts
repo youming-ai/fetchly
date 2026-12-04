@@ -75,7 +75,7 @@ export const zhTW: Messages = {
 			},
 			{
 				title: "完全開源",
-				body: "採用 MIT 開源授權，原始碼託管於 GitHub。核心引擎 yt-dlp 每日自動更新，隨時跟進各網站變更。",
+				body: "採用 GPL-3.0 開源授權，原始碼託管於 GitHub。核心引擎 yt-dlp 每日自動更新，隨時跟進各網站變更。",
 			},
 			{
 				title: "關於不支援的受限內容",
