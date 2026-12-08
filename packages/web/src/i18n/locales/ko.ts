@@ -22,18 +22,17 @@ export const ko: Messages = {
 		details: "오류 세부정보",
 	},
 	seo: {
-		homeTitle: "Fetchly – Mac용 무료 동영상 다운로더 | 모든 동영상 링크",
+		homeTitle: "Fetchly – Mac용 무료 동영상 다운로더",
 		homeDescription:
-			"Fetchly는 DRM으로 보호되지 않은 모든 링크의 동영상을 붙여넣은 링크, 동영상 페이지, 페이지에서 재생되는 스트림에서 MP4 또는 MP3로 저장하는 무료 오픈 소스 Mac 앱입니다.",
+			"동영상은 MP4로, 소리만 저장할 때는 MP3로 받으세요. Fetchly는 1,800개가 넘는 사이트의 링크를 지원하는 무료 오픈 소스 Mac 앱입니다.",
 	},
 	home: {
-		tagline: "링크를 붙여넣고,\n영상을 간직하세요.",
+		tagline: "링크를 붙여넣고,\n영상을 저장하세요.",
 		subtitle:
-			"Fetchly는 링크 속 동영상을 MP4 또는 MP3로 Mac에 저장합니다. 1,800개 이상 사이트의 링크를 붙여넣거나 페이지를 열어 재생하기만 하면 됩니다. DRM으로 보호된 스트림은 예외입니다.",
+			"1,800개가 넘는 지원 사이트에서 동영상 링크를 복사해 붙여넣거나 Fetchly의 내장 브라우저에서 영상을 재생하세요. 영상은 MP4로, 소리만 필요하면 MP3로 저장할 수 있어요. DRM으로 보호된 영상은 저장할 수 없습니다.",
 		download: "Mac용 다운로드",
 		requirements: "무료, Apple Silicon 탑재 macOS 14 이상 지원.",
-		unsignedNote:
-			"오픈 소스이며 App Store 밖에서 배포되므로, 처음 열기 전에 macOS가 한 번 확인합니다.",
+		unsignedNote: "무료 오픈 소스 앱입니다. GitHub에서 바로 받을 수 있습니다.",
 		closingTitle: "첫 링크를 붙여넣어 보세요.",
 		demo: {
 			get: "가져오기",
@@ -45,7 +44,7 @@ export const ko: Messages = {
 			browse: "둘러보기",
 			general: "일반",
 		},
-		waysTitle: "모든 동영상을 저장하는 두 가지 방법",
+		waysTitle: "동영상을 저장하는 두 가지 방법",
 		ways: [
 			{
 				title: "링크 붙여넣기",
@@ -84,14 +83,13 @@ export const ko: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Fetchly는 무료 오픈 소스 앱이며 Apple 공증을 받지 않아, 최초 실행 시 macOS에서 확인이 필요합니다.",
+			"Fetchly를 응용 프로그램 폴더로 옮긴 뒤, 안내에 따라 다운로드에 필요한 도구를 설치하세요.",
 		firstOpenSteps: [
 			"Fetchly.dmg를 열고 Fetchly를 '응용 프로그램' 폴더로 드래그합니다.",
-			"Fetchly를 실행합니다. macOS가 확인할 수 없다고 표시하면 '완료'를 클릭합니다.",
-			"시스템 설정 → 개인정보 보호 및 보안에서 '확인 없이 열기'를 클릭합니다.",
+			"응용 프로그램 폴더에서 Fetchly를 여세요.",
+			"처음 열 때 macOS에서 실행을 차단하면 ‘시스템 설정 → 개인정보 보호 및 보안’에서 ‘그래도 열기’를 선택하세요.",
 			"Fetchly가 yt-dlp(약 55MB) 설치 여부를 확인합니다. 처음 영상을 저장할 때는 ffmpeg 설치도 함께 안내합니다.",
 		],
-		legal:
-			"저작권 및 소장 권리가 있는 영상만 다운로드하고, 각 사이트의 서비스 이용약관을 준수해 주세요.",
+		legal: "저장할 권리가 있는 영상만 다운로드하고, 각 사이트의 이용약관을 준수해 주세요.",
 	},
 };

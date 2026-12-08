@@ -35,7 +35,7 @@
 "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run.";
 "Install yt-dlp." = "Install yt-dlp.";
 "Install yt-dlp" = "Install yt-dlp";
-"Pick a quality. ffmpeg asks to install the first time you save." = "Pick a quality. ffmpeg asks to install the first time you save.";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Choose a quality. Fetchly will ask to install ffmpeg the first time you save a video.";
 "Install" = "Install";
 "Best" = "Best";
 "Untitled" = "Untitled";
@@ -65,7 +65,7 @@
 "Enter an address or search" = "Enter an address or search";
 "Copy-protected, can't download" = "Copy-protected, can't download";
 "Open a page with a video" = "Open a page with a video";
-"No video found yet. Start playing it." = "No video found yet. Start playing it.";
+"No video found yet. Start playing it." = "No video detected yet. Start playback on the page.";
 "Download Video" = "Download Video";
 "Download Video · %lld" = "Download Video · %lld";
 "Video %lld · %@" = "Video %lld · %@";

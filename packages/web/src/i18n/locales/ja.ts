@@ -22,18 +22,17 @@ export const ja: Messages = {
 		details: "エラーの詳細",
 	},
 	seo: {
-		homeTitle: "Fetchly – Mac用の無料動画ダウンローダー | あらゆる動画リンクに対応",
+		homeTitle: "Fetchly – Mac用の無料動画ダウンローダー",
 		homeDescription:
-			"Fetchlyは、DRMで保護されていないあらゆるリンクの動画を、貼り付けたリンク・動画ページ・ページ上で再生されるストリームからMP4またはMP3で保存できる、無料・オープンソースのMacアプリです。",
+			"動画をMP4で、音声だけならMP3で保存。Fetchlyは1,800以上のサイトに対応する、無料のオープンソースMacアプリです。",
 	},
 	home: {
 		tagline: "リンクを貼るだけで、\n動画を手元に。",
 		subtitle:
-			"Fetchlyは、リンク先の動画をMP4またはMP3でMacに保存します。1,800以上のサイトのリンクを貼るか、ページを開いて再生するだけです。DRMで保護された配信は対象外です。",
+			"1,800以上の対応サイトから動画のリンクを貼り付けるか、Fetchlyの内蔵ブラウザで動画を再生。動画はMP4、音声だけならMP3で保存できます。DRMで保護された動画は保存できません。",
 		download: "Mac版をダウンロード",
 		requirements: "無料。Apple Silicon 搭載、macOS 14 以降に対応。",
-		unsignedNote:
-			"オープンソースで App Store 外の配布のため、初回起動前に macOS が一度だけ確認します。",
+		unsignedNote: "無料・オープンソース。GitHubからダウンロードできます。",
 		closingTitle: "最初のリンクを貼り付けてみましょう。",
 		demo: {
 			get: "取得",
@@ -45,7 +44,7 @@ export const ja: Messages = {
 			browse: "ブラウズ",
 			general: "一般",
 		},
-		waysTitle: "あらゆる動画を保存する2つの方法",
+		waysTitle: "動画を保存する2つの方法",
 		ways: [
 			{
 				title: "リンクを貼る",
@@ -68,7 +67,7 @@ export const ja: Messages = {
 			},
 			{
 				title: "ログイン状態をそのまま活用",
-				body: "ご自身のアカウントでしか視聴できない限定動画も保存可能。内蔵ブラウザでログインするか、Safari、Chrome、Firefoxの既存ログイン情報をFetchlyに読み込ませることができます。",
+				body: "ログインが必要な限定動画も保存できます。内蔵ブラウザでログインするか、Safari、Chrome、Firefoxのログイン状態をFetchlyに引き継ぐことも可能です。",
 			},
 			{
 				title: "Macの外には何も送信されません",
@@ -84,12 +83,12 @@ export const ja: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Fetchlyは無料のオープンソースアプリであり、Appleの公証を受けていないため、初回起動時のみmacOSのセキュリティ確認が必要です。",
+			"Fetchlyを「アプリケーション」フォルダに移し、案内に沿ってダウンロードに必要なツールをインストールします。",
 		firstOpenSteps: [
 			"Fetchly.dmg を開き、Fetchly を「アプリケーション」フォルダにドラッグ＆ドロップします。",
-			"Fetchly を開きます。macOS が開発元を確認できない旨を表示したら、「完了」をクリックします。",
-			"「システム設定」→「プライバシーとセキュリティ」を開き、「このまま開く」をクリックします。",
-			"Fetchly が yt-dlp（約 55 MB）の自動ダウンロードを案内します。初回動画保存時には ffmpeg の追加も案内されます。",
+			"「アプリケーション」フォルダからFetchlyを開きます。",
+			"初回起動がブロックされた場合は、「システム設定」→「プライバシーとセキュリティ」で「このまま開く」をクリックします。",
+			"Fetchly が yt-dlp（約 55 MB）のインストールを案内します。初めて動画を保存する際には ffmpeg のインストールも案内されます。",
 		],
 		legal:
 			"保存する正当な権利を持つ動画のみをダウンロードし、各サイトの利用規約を遵守してください。",

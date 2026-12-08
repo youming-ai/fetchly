@@ -35,7 +35,7 @@
 "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly không đóng gói công cụ nào: chúng được tải ở lần dùng đầu tiên. Khoảng 55 MB cho yt-dlp và QuickJS, được kiểm tra bằng SHA-256 trước khi chạy.";
 "Install yt-dlp." = "Cài yt-dlp.";
 "Install yt-dlp" = "Cài yt-dlp";
-"Pick a quality. ffmpeg asks to install the first time you save." = "Chọn chất lượng. ffmpeg sẽ được đề nghị cài ở lần lưu đầu tiên.";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Chọn chất lượng video. Lần đầu lưu video, Fetchly sẽ yêu cầu bạn cài đặt ffmpeg.";
 "Install" = "Cài";
 "Best" = "Tốt nhất";
 "Untitled" = "Không có tiêu đề";
@@ -65,7 +65,7 @@
 "Enter an address or search" = "Nhập địa chỉ hoặc tìm kiếm";
 "Copy-protected, can't download" = "Được bảo vệ bằng DRM, không thể tải";
 "Open a page with a video" = "Mở trang có video";
-"No video found yet. Start playing it." = "Chưa tìm thấy video. Hãy bắt đầu phát.";
+"No video found yet. Start playing it." = "Chưa phát hiện video nào. Hãy phát video ngay trên trang.";
 "Download Video" = "Tải video";
 "Download Video · %lld" = "Tải video · %lld";
 "Video %lld · %@" = "Video %lld · %@";

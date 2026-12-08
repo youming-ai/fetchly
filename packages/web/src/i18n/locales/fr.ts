@@ -22,18 +22,17 @@ export const fr: Messages = {
 		details: "Détails de l'erreur",
 	},
 	seo: {
-		homeTitle: "Fetchly – Téléchargeur de vidéos gratuit pour Mac | Tout lien vidéo",
+		homeTitle: "Fetchly – Téléchargez gratuitement des vidéos sur Mac",
 		homeDescription:
-			"Fetchly est une app Mac gratuite et open source qui enregistre la vidéo derrière n’importe quel lien non protégé par DRM en MP4 ou MP3 : liens collés, pages vidéo et flux lus par une page.",
+			"Téléchargez des vidéos en MP4 ou gardez uniquement le son en MP3. Fetchly est gratuit, open source et compatible avec les liens de plus de 1 800 sites.",
 	},
 	home: {
 		tagline: "Collez un lien. Gardez la vidéo.",
 		subtitle:
-			"Fetchly enregistre sur votre Mac la vidéo derrière un lien, en MP4 ou MP3 : collez un lien parmi plus de 1 800 sites, ou ouvrez la page et lancez la vidéo. Les flux protégés par DRM font exception.",
+			"Collez un lien provenant de l’un des 1 800 sites compatibles ou lancez la vidéo dans le navigateur intégré de Fetchly. Enregistrez la vidéo en MP4 ou seulement le son en MP3. Les flux protégés par DRM ne sont pas pris en charge.",
 		download: "Télécharger pour Mac",
 		requirements: "Gratuit, pour macOS 14 ou ultérieur sur Apple Silicon.",
-		unsignedNote:
-			"Open source, hors App Store : macOS demande une seule confirmation avant la première ouverture.",
+		unsignedNote: "Gratuit et open source. À télécharger directement sur GitHub.",
 		closingTitle: "Collez votre premier lien.",
 		demo: {
 			get: "Obtenir",
@@ -45,7 +44,7 @@ export const fr: Messages = {
 			browse: "Parcourir",
 			general: "Général",
 		},
-		waysTitle: "Deux façons d’enregistrer n’importe quelle vidéo",
+		waysTitle: "Deux façons de télécharger des vidéos",
 		ways: [
 			{
 				title: "Collez un lien",
@@ -76,7 +75,7 @@ export const fr: Messages = {
 			},
 			{
 				title: "Totalement open source",
-				body: "Sous licence GPL-3.0, sur GitHub. yt-dlp, le moteur sous le capot, est mis à jour chaque jour pour suivre les évolutions des sites.",
+				body: "Sous licence GPL-3.0, sur GitHub. Le moteur interne yt-dlp est mis à jour chaque jour pour suivre les évolutions des sites.",
 			},
 			{
 				title: "Contenus protégés non pris en charge",
@@ -84,11 +83,11 @@ export const fr: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Fetchly est gratuit et n’est pas notarié par Apple, donc macOS vous demande une confirmation lors de la première ouverture.",
+			"Déplacez Fetchly dans Applications, puis installez les outils de téléchargement quand l’app vous le propose.",
 		firstOpenSteps: [
 			"Ouvrez Fetchly.dmg et glissez Fetchly dans le dossier Applications.",
-			"Ouvrez Fetchly. Quand macOS indique qu’il ne peut pas vérifier le développeur, cliquez sur « Terminé ».",
-			"Dans Réglages Système → Confidentialité et sécurité, cliquez sur « Ouvrir quand même ».",
+			"Ouvrez Fetchly depuis le dossier Applications.",
+			"Si macOS bloque la première ouverture, allez dans Réglages Système → Confidentialité et sécurité et cliquez sur « Ouvrir quand même ».",
 			"Fetchly propose d’installer yt-dlp (environ 55 Mo). Lors du premier téléchargement, il propose aussi d’installer ffmpeg.",
 		],
 		legal:

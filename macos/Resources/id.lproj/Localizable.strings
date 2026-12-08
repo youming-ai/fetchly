@@ -35,7 +35,7 @@
 "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly tidak menyertakan alat apa pun: alat diunduh saat pertama kali digunakan. Sekitar 55 MB untuk yt-dlp dan QuickJS, diperiksa dengan SHA-256 sebelum dijalankan.";
 "Install yt-dlp." = "Instal yt-dlp.";
 "Install yt-dlp" = "Instal yt-dlp";
-"Pick a quality. ffmpeg asks to install the first time you save." = "Pilih kualitas. ffmpeg akan diminta dipasang saat pertama kali menyimpan.";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Pilih kualitas video. Saat pertama kali menyimpan video, Fetchly akan meminta Anda memasang ffmpeg.";
 "Install" = "Instal";
 "Best" = "Terbaik";
 "Untitled" = "Tanpa judul";
@@ -65,7 +65,7 @@
 "Enter an address or search" = "Masukkan alamat atau cari";
 "Copy-protected, can't download" = "Dilindungi DRM, tidak dapat diunduh";
 "Open a page with a video" = "Buka halaman berisi video";
-"No video found yet. Start playing it." = "Belum ada video yang ditemukan. Mulai putar videonya.";
+"No video found yet. Start playing it." = "Belum ada video yang terdeteksi. Putar videonya di halaman ini.";
 "Download Video" = "Unduh video";
 "Download Video · %lld" = "Unduh video · %lld";
 "Video %lld · %@" = "Video %lld · %@";

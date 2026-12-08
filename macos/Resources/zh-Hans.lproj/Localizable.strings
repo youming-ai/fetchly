@@ -35,7 +35,7 @@
 "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly 不捆绑任何工具，首次使用时会下载。yt-dlp 和 QuickJS 约 55 MB，运行前会校验 SHA-256。";
 "Install yt-dlp." = "安装 yt-dlp。";
 "Install yt-dlp" = "安装 yt-dlp";
-"Pick a quality. ffmpeg asks to install the first time you save." = "选择画质。首次保存时会提示安装 ffmpeg。";
+"Pick a quality. ffmpeg asks to install the first time you save." = "选择画质。首次保存视频时，Fetchly 会提示安装 ffmpeg。";
 "Install" = "安装";
 "Best" = "最佳";
 "Untitled" = "无标题";
@@ -65,7 +65,7 @@
 "Enter an address or search" = "输入网址或搜索";
 "Copy-protected, can't download" = "受 DRM 保护，无法下载";
 "Open a page with a video" = "打开包含视频的网页";
-"No video found yet. Start playing it." = "还没有发现视频。请先播放视频。";
+"No video found yet. Start playing it." = "尚未检测到视频，请先在网页上播放。";
 "Download Video" = "下载视频";
 "Download Video · %lld" = "下载视频 · %lld";
 "Video %lld · %@" = "视频 %lld · %@";
@@ -127,7 +127,7 @@
 "%lld videos, saved into the download folder." = "%lld 个视频，保存到下载文件夹。";
 "Show in menu bar" = "在菜单栏中显示";
 "Embed subtitles" = "嵌入字幕";
-"In your Mac's languages and English, when the video has them." = "使用 Mac 的语言和英语，视频有字幕时嵌入。";
+"In your Mac's languages and English, when the video has them." = "视频包含字幕时，自动嵌入 Mac 所用语言及英语。";
 "None of these links could be read." = "这些链接都无法读取。";
 "%lld of these links could not be read." = "其中 %lld 个链接无法读取。";
 "Downloading: %lld" = "正在下载：%lld";
