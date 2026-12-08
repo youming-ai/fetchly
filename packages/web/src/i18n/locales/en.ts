@@ -20,17 +20,17 @@ export const en = {
 		details: "Error details",
 	},
 	seo: {
-		homeTitle: "Fetchly – Free Video Downloader for Mac | Any video link",
+		homeTitle: "Fetchly – Free Video Downloader for Mac",
 		homeDescription:
-			"Fetchly is a free, open-source Mac app that saves the video behind any non-DRM link as MP4 or MP3 — pasted links, video pages, and streams a page plays.",
+			"Download videos as MP4 or save just the audio as MP3. Fetchly is free and open source, with support for links from over 1,800 sites.",
 	},
 	home: {
 		tagline: "Paste a link. Keep the video.",
 		subtitle:
-			"Fetchly saves the video behind a link to your Mac as MP4 or MP3 — paste a link from 1,800+ sites, or open the page and play it. Copy-protected DRM streams are the exception.",
+			"Paste a link from over 1,800 sites or play the video in Fetchly’s built-in browser. Save it as MP4 or keep just the audio as MP3. DRM-protected streams aren’t supported.",
 		download: "Download for Mac",
 		requirements: "Free, for macOS 14 or later on Apple silicon.",
-		unsignedNote: "Open source, outside the App Store: macOS asks once before the first open.",
+		unsignedNote: "Free and open source. Download directly from GitHub.",
 		closingTitle: "Paste your first link.",
 		demo: {
 			get: "Get",
@@ -42,7 +42,7 @@ export const en = {
 			browse: "Browse",
 			general: "General",
 		},
-		waysTitle: "Two ways to save any video",
+		waysTitle: "Two ways to download videos",
 		ways: [
 			{
 				title: "Paste a link",
@@ -80,12 +80,11 @@ export const en = {
 				body: "Copy-protected streams, like Netflix or Disney+, stay encrypted. Fetchly tells you when a page uses them.",
 			},
 		],
-		firstOpenIntro:
-			"Fetchly is free and not notarized by Apple, so macOS asks you to confirm it once.",
+		firstOpenIntro: "Move Fetchly to Applications, then install the download tools when prompted.",
 		firstOpenSteps: [
 			"Open Fetchly.dmg and drag Fetchly to Applications.",
-			"Open Fetchly. When macOS says it can't check it, click Done.",
-			"In System Settings → Privacy & Security, click Open Anyway.",
+			"Open Fetchly from the Applications folder.",
+			"If macOS blocks the first launch, open System Settings → Privacy & Security and choose Open Anyway.",
 			"Fetchly asks to install yt-dlp, about 55 MB. The first time you save a video, it asks for ffmpeg too.",
 		],
 		legal: "Only download videos you have the right to keep, and respect each site's terms.",

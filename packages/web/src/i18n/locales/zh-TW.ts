@@ -22,17 +22,17 @@ export const zhTW: Messages = {
 		details: "錯誤詳細資訊",
 	},
 	seo: {
-		homeTitle: "Fetchly – 免費的 Mac 影片下載器 | 支援任意影片連結",
+		homeTitle: "Fetchly – 免費的 Mac 影片下載工具",
 		homeDescription:
-			"Fetchly 是一款免費開源的 Mac 應用程式，可將任意非 DRM 保護的影片連結儲存為 MP4 或 MP3——貼上的連結、影片頁面，以及網頁中播放的串流。",
+			"下載 MP4 影片，也能單獨儲存 MP3 音訊。Fetchly 免費開源，支援 1,800 多個網站的影片連結。",
 	},
 	home: {
 		tagline: "貼上連結，\n即可儲存影片。",
 		subtitle:
-			"Fetchly 能把連結中的影片儲存到你的 Mac，格式為 MP4 或 MP3——貼上 1,800 多個網站的連結，或開啟網頁播放影片即可。受 DRM 保護的串流除外。",
+			"貼上來自 1,800 多個支援網站的影片連結，或在 Fetchly 的內建瀏覽器播放影片。你可以儲存 MP4 影片，也可以只保留 MP3 音訊。受 DRM 保護的影片無法下載。",
 		download: "下載 Mac 版",
 		requirements: "免費，適用於搭載 Apple 晶片且執行 macOS 14 或以上版本的 Mac。",
-		unsignedNote: "開源、不經 App Store 發行：首次開啟前 macOS 會請你確認一次。",
+		unsignedNote: "免費開源，可直接從 GitHub 下載。",
 		closingTitle: "貼上你的第一個連結。",
 		demo: {
 			get: "解析",
@@ -44,7 +44,7 @@ export const zhTW: Messages = {
 			browse: "瀏覽",
 			general: "一般",
 		},
-		waysTitle: "兩種儲存任意影片的方式",
+		waysTitle: "下載影片的兩種方式",
 		ways: [
 			{
 				title: "貼上連結",
@@ -55,7 +55,7 @@ export const zhTW: Messages = {
 				body: "如果網頁只有在播放後才顯示影片，請在 Fetchly 的內建瀏覽器中開啟它。Fetchly 會擷取串流，並沿用你的登入狀態下載。",
 			},
 		],
-		featuresTitle: "特色細節",
+		featuresTitle: "功能細節",
 		features: [
 			{
 				title: "隨處皆可播放的 MP4",
@@ -82,14 +82,13 @@ export const zhTW: Messages = {
 				body: "受 DRM 數位版權保護的串流（如 Netflix、Disney+ 等）因加密限制無法儲存。若網頁使用了此類保護，Fetchly 會主動提示你。",
 			},
 		],
-		firstOpenIntro:
-			"Fetchly 是一款免費開源軟體，未經 Apple 公證，因此 macOS 在首次開啟時需要確認一次。",
+		firstOpenIntro: "將 Fetchly 移到「應用程式」資料夾，再依畫面提示安裝下載工具。",
 		firstOpenSteps: [
 			"開啟 Fetchly.dmg，將 Fetchly 拖移至「應用程式」檔案夾。",
-			"開啟 Fetchly。當 macOS 提示無法確認開發者身分時，按一下「完成」。",
-			"前往「系統設定」→「隱私權與安全性」，按一下「強制打開」。",
+			"從「應用程式」資料夾開啟 Fetchly。",
+			"如果 macOS 擋下首次啟動，請到「系統設定」→「隱私權與安全性」選擇「強制打開」。",
 			"Fetchly 會提示安裝 yt-dlp（約 55 MB）。首次儲存影片時，還會提示安裝 ffmpeg。",
 		],
-		legal: "請僅下載你有合法保留權限的影片，並嚴格遵守各網站的使用條款。",
+		legal: "請僅下載你有權保留的影片，並遵守各網站的服務條款。",
 	},
 };

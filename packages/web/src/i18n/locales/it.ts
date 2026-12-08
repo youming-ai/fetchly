@@ -22,18 +22,17 @@ export const it: Messages = {
 		details: "Dettagli dell'errore",
 	},
 	seo: {
-		homeTitle: "Fetchly – Downloader di video gratuito per Mac | Qualsiasi link video",
+		homeTitle: "Fetchly – Scarica video gratis sul Mac",
 		homeDescription:
-			"Fetchly è un'app per Mac gratuita e open source che salva il video dietro qualsiasi link non protetto da DRM in MP4 o MP3: link incollati, pagine video e stream riprodotti da una pagina.",
+			"Scarica video in MP4 o salva solo l’audio in MP3. Fetchly è gratis, open source e supporta i link di oltre 1.800 siti.",
 	},
 	home: {
 		tagline: "Incolla un link. Tieni il video.",
 		subtitle:
-			"Fetchly salva sul tuo Mac il video dietro un link, in MP4 o MP3: incolla un link da oltre 1.800 siti, oppure apri la pagina e avvia il video. Gli stream protetti da DRM sono l'eccezione.",
+			"Incolla un link da uno degli oltre 1.800 siti supportati o riproduci il video nel browser integrato di Fetchly. Salva il video in MP4 o solo l’audio in MP3. I contenuti protetti da DRM non si possono scaricare.",
 		download: "Scarica per Mac",
 		requirements: "Gratis, per macOS 14 o successivo su Apple Silicon.",
-		unsignedNote:
-			"Open source, fuori dall'App Store: macOS chiede conferma una volta prima della prima apertura.",
+		unsignedNote: "Gratis e open source. Scaricalo direttamente da GitHub.",
 		closingTitle: "Incolla il tuo primo link.",
 		demo: {
 			get: "Scarica",
@@ -45,7 +44,7 @@ export const it: Messages = {
 			browse: "Sfoglia",
 			general: "Generali",
 		},
-		waysTitle: "Due modi per salvare qualsiasi video",
+		waysTitle: "Due modi per scaricare video",
 		ways: [
 			{
 				title: "Incolla un link",
@@ -80,15 +79,15 @@ export const it: Messages = {
 			},
 			{
 				title: "Contenuti non supportati",
-				body: "Gli stream protetti da DRM anticopia (come Netflix o Disney+) restano cifrati e non possono essere salvati. Fetchly ti avvisa quando una pagina li utilizza.",
+				body: "Gli stream protetti da DRM (come Netflix o Disney+) restano cifrati e non possono essere salvati. Fetchly ti avvisa quando una pagina li utilizza.",
 			},
 		],
 		firstOpenIntro:
-			"Fetchly è gratuito e non è autenticato da Apple, quindi macOS ti chiede di confermarlo una volta.",
+			"Sposta Fetchly nella cartella Applicazioni e installa gli strumenti di download quando richiesto.",
 		firstOpenSteps: [
 			"Apri Fetchly.dmg e trascina Fetchly nella cartella Applicazioni.",
-			"Apri Fetchly. Quando macOS dice che non può verificarlo, fai clic su “Fine”.",
-			"In Impostazioni di Sistema → Privacy e sicurezza, fai clic su “Apri comunque”.",
+			"Apri Fetchly dalla cartella Applicazioni.",
+			"Se macOS blocca il primo avvio, vai in Impostazioni di Sistema → Privacy e Sicurezza e scegli “Apri comunque”.",
 			"Fetchly chiede di installare yt-dlp, circa 55 MB. Quando salvi il primo video, chiede anche ffmpeg.",
 		],
 		legal:

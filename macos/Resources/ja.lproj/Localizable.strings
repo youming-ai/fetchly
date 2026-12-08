@@ -35,7 +35,7 @@
 "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchlyはツールを同梱せず、初回使用時にダウンロードします。yt-dlpとQuickJSで約55 MB、実行前にSHA-256で検証されます。";
 "Install yt-dlp." = "yt-dlpをインストール。";
 "Install yt-dlp" = "yt-dlpをインストール";
-"Pick a quality. ffmpeg asks to install the first time you save." = "画質を選択してください。初回保存時にffmpegのインストールを求められます。";
+"Pick a quality. ffmpeg asks to install the first time you save." = "画質を選んでください。初めて動画を保存するときに、Fetchly が ffmpeg のインストールを案内します。";
 "Install" = "インストール";
 "Best" = "最高";
 "Untitled" = "無題";
@@ -65,7 +65,7 @@
 "Enter an address or search" = "アドレスを入力または検索";
 "Copy-protected, can't download" = "DRM保護のためダウンロードできません";
 "Open a page with a video" = "動画のあるページを開く";
-"No video found yet. Start playing it." = "動画はまだ見つかっていません。再生を開始してください。";
+"No video found yet. Start playing it." = "動画がまだ見つかりません。ページ上で動画を再生してください。";
 "Download Video" = "動画を保存";
 "Download Video · %lld" = "動画を保存 · %lld";
 "Video %lld · %@" = "動画 %lld · %@";

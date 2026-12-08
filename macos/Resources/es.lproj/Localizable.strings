@@ -35,7 +35,7 @@
 "Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly no incluye herramientas: las descarga la primera vez. Unos 55 MB para yt-dlp y QuickJS, verificados con su SHA-256 antes de ejecutarse.";
 "Install yt-dlp." = "Instala yt-dlp.";
 "Install yt-dlp" = "Instalar yt-dlp";
-"Pick a quality. ffmpeg asks to install the first time you save." = "Elige una calidad. ffmpeg pedirá instalarse la primera vez que guardes.";
+"Pick a quality. ffmpeg asks to install the first time you save." = "Elige la calidad. Cuando guardes tu primer vídeo, Fetchly te pedirá que instales ffmpeg.";
 "Install" = "Instalar";
 "Best" = "Mejor";
 "Untitled" = "Sin título";
@@ -65,7 +65,7 @@
 "Enter an address or search" = "Introduce una dirección o busca";
 "Copy-protected, can't download" = "Protegido por DRM, no se puede descargar";
 "Open a page with a video" = "Abre una página con un vídeo";
-"No video found yet. Start playing it." = "Aún no se ha encontrado ningún vídeo. Empieza a reproducirlo.";
+"No video found yet. Start playing it." = "Aún no se ha detectado ningún vídeo. Inicia la reproducción en la página.";
 "Download Video" = "Descargar vídeo";
 "Download Video · %lld" = "Descargar vídeo · %lld";
 "Video %lld · %@" = "Vídeo %lld · %@";

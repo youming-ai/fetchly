@@ -22,18 +22,17 @@ export const id: Messages = {
 		details: "Detail kesalahan",
 	},
 	seo: {
-		homeTitle: "Fetchly – Pengunduh Video Gratis untuk Mac | Tautan video apa pun",
+		homeTitle: "Fetchly – Aplikasi Unduh Video Gratis untuk Mac",
 		homeDescription:
-			"Fetchly adalah aplikasi Mac gratis dan open source yang menyimpan video di balik tautan apa pun yang tidak dilindungi DRM sebagai MP4 atau MP3 — tautan yang ditempel, halaman video, dan stream yang diputar halaman.",
+			"Unduh video dalam format MP4 atau simpan audionya saja sebagai MP3. Fetchly gratis, bersumber terbuka, dan mendukung tautan dari lebih dari 1.800 situs.",
 	},
 	home: {
 		tagline: "Tempel tautan. Simpan videonya.",
 		subtitle:
-			"Fetchly menyimpan video di balik sebuah tautan ke Mac Anda sebagai MP4 atau MP3 — tempel tautan dari 1.800+ situs, atau buka halamannya dan putar videonya. Stream yang dilindungi DRM adalah pengecualian.",
+			"Tempel tautan dari salah satu dari lebih dari 1.800 situs yang didukung, atau putar video di browser bawaan Fetchly. Simpan videonya sebagai MP4 atau audionya saja sebagai MP3. Video yang dilindungi DRM tidak bisa diunduh.",
 		download: "Unduh untuk Mac",
 		requirements: "Gratis, untuk macOS 14 atau lebih baru di Apple Silicon.",
-		unsignedNote:
-			"Open source, di luar App Store: macOS meminta konfirmasi sekali sebelum pertama kali dibuka.",
+		unsignedNote: "Gratis dan bersumber terbuka. Unduh langsung dari GitHub.",
 		closingTitle: "Tempel tautan pertama Anda.",
 		demo: {
 			get: "Ambil",
@@ -45,7 +44,7 @@ export const id: Messages = {
 			browse: "Jelajahi",
 			general: "Umum",
 		},
-		waysTitle: "Dua cara menyimpan video apa pun",
+		waysTitle: "Dua cara mengunduh video",
 		ways: [
 			{
 				title: "Tempel tautan",
@@ -80,15 +79,15 @@ export const id: Messages = {
 			},
 			{
 				title: "Konten yang tidak didukung",
-				body: "Stream dengan perlindungan DRM anticopy (seperti Netflix atau Disney+) tetap terenkripsi dan tidak dapat disimpan. Fetchly akan memberi tahu jika suatu halaman menggunakannya.",
+				body: "Stream yang dilindungi DRM (seperti Netflix atau Disney+) tetap terenkripsi dan tidak dapat disimpan. Fetchly akan memberi tahu jika suatu halaman menggunakannya.",
 			},
 		],
 		firstOpenIntro:
-			"Fetchly gratis dan tidak dinotarisasi oleh Apple, jadi macOS meminta Anda mengonfirmasinya sekali saat pertama dibuka.",
+			"Pindahkan Fetchly ke folder Applications, lalu pasang alat pengunduh saat diminta.",
 		firstOpenSteps: [
 			"Buka Fetchly.dmg dan seret Fetchly ke folder Aplikasi.",
-			"Buka Fetchly. Saat macOS menampilkan pesan tidak dapat memeriksa pengembang, klik “Selesai”.",
-			"Di Pengaturan Sistem → Privasi & Keamanan, klik “Tetap Buka”.",
+			"Buka Fetchly dari folder Applications.",
+			"Jika macOS memblokir pembukaan pertama, buka Pengaturan Sistem → Privasi & Keamanan, lalu pilih “Tetap Buka”.",
 			"Fetchly meminta izin memasang yt-dlp, sekitar 55 MB. Saat pertama kali menyimpan video, Fetchly juga meminta ffmpeg.",
 		],
 		legal: "Unduh hanya video yang berhak Anda simpan, dan patuhi ketentuan setiap situs.",

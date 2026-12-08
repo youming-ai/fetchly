@@ -22,18 +22,17 @@ export const de: Messages = {
 		details: "Fehlerdetails",
 	},
 	seo: {
-		homeTitle: "Fetchly – kostenloser Video-Downloader für den Mac | Jeder Videolink",
+		homeTitle: "Fetchly – Kostenloser Video-Downloader für den Mac",
 		homeDescription:
-			"Fetchly ist eine kostenlose Open-Source-App für den Mac, die das Video hinter jedem nicht DRM-geschützten Link als MP4 oder MP3 speichert – eingefügte Links, Videoseiten und Streams, die eine Seite abspielt.",
+			"Lade Videos als MP4 herunter oder speichere nur die Tonspur als MP3. Fetchly ist kostenlos, quelloffen und unterstützt Links von über 1.800 Websites.",
 	},
 	home: {
 		tagline: "Link einfügen. Video behalten.",
 		subtitle:
-			"Fetchly speichert das Video hinter einem Link als MP4 oder MP3 auf deinem Mac – füge einen Link von über 1.800 Websites ein oder öffne die Seite und spiele das Video ab. Kopiergeschützte DRM-Streams sind die Ausnahme.",
+			"Füge einen Link von einer der über 1.800 unterstützten Websites ein oder spiele das Video im integrierten Browser ab. Speichere das Video als MP4 oder nur die Tonspur als MP3. Streams mit DRM lassen sich nicht herunterladen.",
 		download: "Für Mac herunterladen",
 		requirements: "Kostenlos, für macOS 14 oder neuer auf Apple Silicon.",
-		unsignedNote:
-			"Open Source, nicht aus dem App Store: macOS fragt vor dem ersten Öffnen einmal nach.",
+		unsignedNote: "Kostenlos und quelloffen. Direkt von GitHub herunterladen.",
 		closingTitle: "Füge deinen ersten Link ein.",
 		demo: {
 			get: "Laden",
@@ -45,7 +44,7 @@ export const de: Messages = {
 			browse: "Durchsuchen",
 			general: "Allgemein",
 		},
-		waysTitle: "Zwei Wege, jedes Video zu speichern",
+		waysTitle: "Zwei Wege zum Video-Download",
 		ways: [
 			{
 				title: "Link einfügen",
@@ -64,7 +63,7 @@ export const de: Messages = {
 			},
 			{
 				title: "Pausieren, beenden, später weitermachen",
-				body: "Mehrere Downloads laufen gleichzeitig. Pausiere einen Download oder beende Fetchly – der Vorgang wird nahtlos an der unterbrochenen Stelle fortgesetzt. Die Menüleiste zeigt, wie viele noch ausstehen.",
+				body: "Mehrere Downloads laufen gleichzeitig. Pausiere einen Download oder beende Fetchly – beim nächsten Start läuft er genau dort weiter, wo er aufgehört hat. Die Menüleiste zeigt, wie viele noch ausstehen.",
 			},
 			{
 				title: "Bestehende Logins nutzen",
@@ -84,11 +83,11 @@ export const de: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Fetchly ist kostenlos und nicht von Apple notarisiert, deshalb bittet macOS dich beim ersten Öffnen um Bestätigung.",
+			"Verschiebe Fetchly in den Ordner „Programme“. Installiere die Download-Werkzeuge, sobald Fetchly danach fragt.",
 		firstOpenSteps: [
 			"Öffne Fetchly.dmg und ziehe Fetchly in den Ordner „Programme“.",
-			"Öffne Fetchly. Wenn macOS meldet, dass die App nicht überprüft werden kann, klicke auf „Fertig“.",
-			"Klicke in den Systemeinstellungen unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.",
+			"Öffne Fetchly im Ordner „Programme“.",
+			"Falls macOS den ersten Start blockiert, wähle unter „Systemeinstellungen → Datenschutz & Sicherheit“ die Option „Dennoch öffnen“.",
 			"Fetchly bittet um die Installation von yt-dlp (ca. 55 MB). Beim ersten Speichern eines Videos wird zusätzlich ffmpeg angefordert.",
 		],
 		legal:

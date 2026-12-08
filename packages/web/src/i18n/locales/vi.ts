@@ -22,18 +22,17 @@ export const vi: Messages = {
 		details: "Chi tiết lỗi",
 	},
 	seo: {
-		homeTitle: "Fetchly – Trình tải video miễn phí cho Mac | Mọi liên kết video",
+		homeTitle: "Fetchly – Ứng dụng tải video miễn phí cho Mac",
 		homeDescription:
-			"Fetchly là ứng dụng Mac miễn phí, mã nguồn mở, lưu video đằng sau mọi liên kết không có DRM dưới dạng MP4 hoặc MP3 — liên kết dán, trang video và luồng phát trên trang.",
+			"Tải video dưới dạng MP4 hoặc chỉ lưu âm thanh dưới dạng MP3. Fetchly miễn phí, có mã nguồn mở và hỗ trợ liên kết từ hơn 1.800 trang web.",
 	},
 	home: {
 		tagline: "Dán liên kết. Giữ lại video.",
 		subtitle:
-			"Fetchly lưu video từ một liên kết về máy Mac dưới dạng MP4 hoặc MP3 — dán liên kết từ hơn 1.800 trang, hoặc mở trang và phát video. Các luồng được bảo vệ bằng DRM là ngoại lệ.",
+			"Dán liên kết từ một trong hơn 1.800 trang được hỗ trợ hoặc phát video trong trình duyệt tích hợp của Fetchly. Bạn có thể lưu video dưới dạng MP4 hoặc chỉ lấy âm thanh dưới dạng MP3. Không thể tải video được bảo vệ bằng DRM.",
 		download: "Tải về cho Mac",
 		requirements: "Miễn phí, dành cho macOS 14 trở lên trên Apple Silicon.",
-		unsignedNote:
-			"Mã nguồn mở, không qua App Store: macOS hỏi xác nhận một lần trước khi mở lần đầu.",
+		unsignedNote: "Miễn phí, mã nguồn mở. Tải trực tiếp từ GitHub.",
 		closingTitle: "Dán liên kết đầu tiên của bạn.",
 		demo: {
 			get: "Lấy",
@@ -45,7 +44,7 @@ export const vi: Messages = {
 			browse: "Duyệt",
 			general: "Chung",
 		},
-		waysTitle: "Hai cách lưu mọi video",
+		waysTitle: "Hai cách tải video",
 		ways: [
 			{
 				title: "Dán liên kết",
@@ -84,11 +83,11 @@ export const vi: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Fetchly miễn phí và chưa được Apple công chứng, nên macOS sẽ yêu cầu bạn xác nhận một lần.",
+			"Chuyển Fetchly vào thư mục Ứng dụng rồi cài công cụ tải video khi ứng dụng yêu cầu.",
 		firstOpenSteps: [
 			"Mở tệp Fetchly.dmg và kéo biểu tượng Fetchly vào thư mục Ứng dụng (Applications).",
-			"Mở Fetchly. Khi macOS thông báo không thể xác minh nhà phát triển, bấm “Xong”.",
-			"Vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật, bấm “Vẫn mở”.",
+			"Mở Fetchly từ thư mục Ứng dụng.",
+			"Nếu macOS chặn lần mở đầu tiên, vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật rồi chọn “Vẫn mở”.",
 			"Fetchly sẽ yêu cầu cài đặt yt-dlp (khoảng 55 MB). Khi lưu video đầu tiên, ứng dụng sẽ tiếp tục yêu cầu cài đặt thêm ffmpeg.",
 		],
 		legal: "Chỉ tải những video bạn có quyền lưu giữ và tôn trọng điều khoản của từng trang.",
