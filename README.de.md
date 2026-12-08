@@ -33,6 +33,6 @@ Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Architektur: [AGENTS.md](AGENTS.md). S
 
 ## Lizenz und Haftungsausschluss
 
-[MIT](LICENSE). yt-dlp, ffmpeg und QuickJS behalten ihre eigenen Lizenzen und werden direkt von der Quelle geladen, nicht hier weiterverbreitet.
+[GPL-3.0](LICENSE). yt-dlp, ffmpeg und QuickJS behalten ihre eigenen Lizenzen und werden direkt von der Quelle geladen, nicht hier weiterverbreitet.
 
 Lade nur Videos herunter, die du behalten darfst. Du bist für die Nutzung verantwortlich; urheberrechtlich geschütztes Material ohne Erlaubnis herunterzuladen kann gegen Gesetze und die Nutzungsbedingungen der Website verstoßen. Fetchly umgeht kein DRM, hostet oder verbreitet keine Videos und steht in keiner Verbindung zu YouTube, Google oder anderen Websites. Bereitgestellt „wie besehen“, ohne Gewährleistung.

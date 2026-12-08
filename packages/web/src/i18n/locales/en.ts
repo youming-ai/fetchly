@@ -73,7 +73,7 @@ export const en = {
 			},
 			{
 				title: "Open source",
-				body: "MIT licensed, on GitHub. yt-dlp, the engine underneath, is updated every day as sites change.",
+				body: "GPL-3.0 licensed, on GitHub. yt-dlp, the engine underneath, is updated every day as sites change.",
 			},
 			{
 				title: "What it can't save",
