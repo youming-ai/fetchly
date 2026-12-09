@@ -32,8 +32,8 @@ export const zhCN: Messages = {
 			"粘贴来自 1,800 多个受支持网站的视频链接，或在 Fetchly 的内置浏览器里播放视频。你可以保存 MP4 视频，也可以只保存 MP3 音频。受 DRM 保护的视频无法下载。",
 		download: "下载 Mac 版",
 		requirements: "免费，适用于搭载 Apple 芯片且运行 macOS 14 或更高版本的 Mac。",
-		unsignedNote: "免费开源，可直接从 GitHub 下载。",
-		closingTitle: "粘贴你的第一个链接。",
+		unsignedNote: "GitHub 发行版：首次启动指南",
+		closingTitle: "准备好保存第一个视频了吗？",
 		demo: {
 			get: "解析",
 			downloadVideo: "下载视频",
@@ -48,7 +48,7 @@ export const zhCN: Messages = {
 		ways: [
 			{
 				title: "粘贴链接",
-				body: "粘贴视频页面、帖子或直接的视频链接。Fetchly 会读取链接，列出找到的所有分辨率并保存为 MP4——也可以只保存 MP3 音频。也支持 M4A 音频、整个播放列表或频道，以及一次粘贴多条链接。",
+				body: "粘贴视频页面、帖子或视频直链。你可以从 Fetchly 找到的分辨率中选择，将视频保存为 MP4，也可只保存 MP3 或 M4A 音频。还可以下载整个播放列表或频道，或一次粘贴多个链接。",
 			},
 			{
 				title: "打开网页",
@@ -58,12 +58,12 @@ export const zhCN: Messages = {
 		featuresTitle: "功能细节",
 		features: [
 			{
-				title: "随处可播的 MP4",
+				title: "可在 QuickTime 和 iPhone 上播放的 MP4",
 				body: "视频保存为兼容性极佳的 H.264 和 AAC 编码，可在 QuickTime 和 iPhone 上直接流畅播放。也可仅保留音频并存为 MP3。字幕可以嵌入文件。",
 			},
 			{
 				title: "随时暂停、退出，稍后继续",
-				body: "支持多个任务同时下载。暂停任务或退出 Fetchly，下次启动都能从断点处继续下载。菜单栏会显示还剩几个。",
+				body: "可同时下载多项内容。暂停下载或退出 Fetchly 后，你可以从中断处继续。菜单栏会显示还有多少项未完成。",
 			},
 			{
 				title: "沿用你的登录状态",
@@ -82,12 +82,13 @@ export const zhCN: Messages = {
 				body: "受 DRM 版权保护的流媒体（如 Netflix、Disney+ 等）因加密限制无法下载。若网页使用了此类保护，Fetchly 会主动提示你。",
 			},
 		],
-		firstOpenIntro: "将 Fetchly 移到「应用程序」文件夹，再按应用提示安装下载工具。",
+		firstOpenIntro:
+			"GitHub 正式发布流程会使用 Developer ID 签名 Fetchly，并在磁盘映像通过 Apple 公证后才发布。",
 		firstOpenSteps: [
 			"打开 Fetchly.dmg，把 Fetchly 拖移到“应用程序”文件夹。",
 			"从「应用程序」文件夹打开 Fetchly。",
-			"如果 macOS 拦截首次打开，请在「系统设置」→「隐私与安全性」中点按「仍要打开」。",
-			"Fetchly 会提示安装 yt-dlp（约 55 MB）。首次保存视频时，还会提示安装 ffmpeg。",
+			"如果 macOS 阻止 Fetchly 打开，请使用上方的下载按钮重新下载。",
+			"Fetchly 会先征求同意，再安装 yt-dlp 和 QuickJS。首次保存视频时，也会询问是否安装 ffmpeg。",
 		],
 		legal: "请仅下载您有权保存的视频，并遵守各网站的服务条款。",
 	},

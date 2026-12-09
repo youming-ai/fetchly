@@ -22,12 +22,12 @@ DRM-protected streams (Netflix, Disney+, …) cannot be saved.
 
 ## First launch
 
-Fetchly is not notarized, so macOS blocks it once:
+The official GitHub release workflow signs Fetchly with a Developer ID and notarizes the disk image with Apple before publishing it.
 
-1. Drag Fetchly from `Fetchly.dmg` to Applications and open it.
-2. System Settings → Privacy & Security → **Open Anyway**.
+1. Open `Fetchly.dmg` from the download link above.
+2. Drag Fetchly to Applications, then open it from there.
 
-Fetchly then asks before downloading its tools (yt-dlp, QuickJS, ffmpeg; about 110 MB) into `~/Library/Application Support/Fetchly/bin`, and checks each against a SHA-256 before running it.
+When a tool is needed, Fetchly asks before downloading it (yt-dlp, QuickJS, or ffmpeg) to `~/Library/Application Support/Fetchly/bin`. It checks each download against its SHA-256 checksum before running it.
 
 ## Development
 

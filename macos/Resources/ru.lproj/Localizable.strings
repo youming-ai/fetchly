@@ -24,15 +24,15 @@
 "No downloads yet" = "Загрузок пока нет";
 "Fetchly quit while downloading. %lld paused." = "Fetchly закрылся во время загрузки. %lld приостановлено.";
 "Install ffmpeg to save videos" = "Установить ffmpeg для сохранения видео";
-"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg объединяет видео и звук в один MP4 и преобразует звук в MP3. Около 56 МБ, проверяется по SHA-256. Ожидающие загрузки начнутся, когда он будет готов.";
-"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp не может прочитать этот сайт. Откройте страницу во встроенном браузере, включите видео и нажмите «Скачать видео».";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready." = "ffmpeg объединяет видео и звук в один MP4 и преобразует звук в MP3. Перед запуском Fetchly сверяет контрольную сумму SHA-256. Ожидающие загрузки начнутся, когда он будет готов.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "Попробуйте встроенный браузер: выберите «Открыть в браузере», запустите видео и нажмите «Скачать видео».";
 "Open in Browser" = "Открыть в браузере";
 "Clear Finished" = "Очистить завершённые";
 "Paste a video link above, or drop one on this window." = "Вставьте ссылку на видео выше или перетащите её в это окно.";
 "Paste a video link, or drop one here" = "Вставьте ссылку на видео или перетащите её сюда";
 "Get" = "Получить";
 "Three steps to your first video" = "Три шага к первому видео";
-"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly не включает инструменты: они скачиваются при первом использовании. Около 55 МБ для yt-dlp и QuickJS, проверяются по SHA-256 перед запуском.";
+"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them." = "Для начала установите yt-dlp и QuickJS. Fetchly скачает инструменты по вашему запросу и проверит их контрольные суммы SHA-256 перед запуском.";
 "Install yt-dlp." = "Установите yt-dlp.";
 "Install yt-dlp" = "Установить yt-dlp";
 "Pick a quality. ffmpeg asks to install the first time you save." = "Выберите качество. При первом сохранении видео Fetchly предложит установить ffmpeg.";
@@ -51,7 +51,7 @@
 "Show in Finder" = "Показать в Finder";
 "Remove" = "Удалить";
 "Remove this download?" = "Удалить эту загрузку?";
-"Its partial download is deleted. A finished video stays in your folder." = "Незавершённая загрузка будет удалена. Готовое видео останется в вашей папке.";
+"Its partial download is deleted. A finished video stays in your folder." = "Данные незавершённой загрузки будут удалены. Уже сохранённые файлы останутся в вашей папке.";
 "Open" = "Открыть";
 "Copy Link" = "Копировать ссылку";
 "Starting…" = "Запуск…";

@@ -20,12 +20,12 @@ Stream yang dilindungi DRM (Netflix, Disney+, …) tidak dapat disimpan.
 
 ## Pembukaan pertama
 
-Fetchly belum dinotarisasi Apple, jadi macOS memblokirnya sekali:
+Untuk rilis resmi di GitHub, Fetchly ditandatangani dengan Developer ID dan image disk dinotarisasi oleh Apple sebelum dirilis.
 
-1. Seret Fetchly dari `Fetchly.dmg` ke Aplikasi lalu buka.
-2. Pengaturan Sistem → Privasi & Keamanan → **Tetap Buka**.
+1. Buka `Fetchly.dmg` dari tautan unduhan di atas.
+2. Seret Fetchly ke folder Aplikasi, lalu buka dari folder tersebut.
 
-Setelah itu Fetchly meminta izin sebelum mengunduh alatnya (yt-dlp, QuickJS, ffmpeg; sekitar 110 MB) ke `~/Library/Application Support/Fetchly/bin`, dan memeriksa SHA-256 masing-masing sebelum menjalankannya.
+Saat memerlukan alat (yt-dlp, QuickJS, atau ffmpeg), Fetchly meminta izin sebelum mengunduhnya ke `~/Library/Application Support/Fetchly/bin`. Fetchly memeriksa checksum SHA-256 setiap unduhan sebelum menjalankan alatnya.
 
 ## Pengembangan
 

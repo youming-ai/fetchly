@@ -423,7 +423,7 @@ struct DownloadsPage: View {
 		if store.needsFFmpeg {
 			InstallCard(
 				component: .ffmpeg, title: "Install ffmpeg to save videos",
-				detail: "ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready."
+				detail: "ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready."
 			)
 		}
 		if let error = store.probeError {
@@ -530,7 +530,7 @@ struct FirstRunGuide: View {
 			VStack(alignment: .leading, spacing: 6) {
 				Text("Three steps to your first video").font(.title3.weight(.semibold))
 				Text(
-					"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run."
+					"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them."
 				)
 				.font(.callout)
 				.foregroundStyle(.secondary)

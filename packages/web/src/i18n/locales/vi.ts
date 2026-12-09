@@ -32,8 +32,8 @@ export const vi: Messages = {
 			"Dán liên kết từ một trong hơn 1.800 trang được hỗ trợ hoặc phát video trong trình duyệt tích hợp của Fetchly. Bạn có thể lưu video dưới dạng MP4 hoặc chỉ lấy âm thanh dưới dạng MP3. Không thể tải video được bảo vệ bằng DRM.",
 		download: "Tải về cho Mac",
 		requirements: "Miễn phí, dành cho macOS 14 trở lên trên Apple Silicon.",
-		unsignedNote: "Miễn phí, mã nguồn mở. Tải trực tiếp từ GitHub.",
-		closingTitle: "Dán liên kết đầu tiên của bạn.",
+		unsignedNote: "Bản GitHub: hướng dẫn mở lần đầu",
+		closingTitle: "Bạn đã sẵn sàng lưu video đầu tiên?",
 		demo: {
 			get: "Lấy",
 			downloadVideo: "Tải video",
@@ -48,7 +48,7 @@ export const vi: Messages = {
 		ways: [
 			{
 				title: "Dán liên kết",
-				body: "Dán trang video, bài đăng hoặc URL video trực tiếp. Fetchly đọc liên kết, liệt kê mọi độ phân giải tìm được và lưu MP4 — hoặc chỉ âm thanh dưới dạng MP3. Cũng hỗ trợ âm thanh M4A, cả danh sách phát hoặc kênh, hay nhiều liên kết cùng lúc.",
+				body: "Dán liên kết tới trang video, bài đăng hoặc URL trực tiếp của video. Chọn một trong các độ phân giải Fetchly tìm được rồi lưu video dưới dạng MP4, hoặc chỉ lưu âm thanh dưới dạng MP3 hay M4A. Bạn cũng có thể tải cả danh sách phát hoặc kênh, hoặc dán nhiều liên kết cùng lúc.",
 			},
 			{
 				title: "Mở trang",
@@ -58,12 +58,12 @@ export const vi: Messages = {
 		featuresTitle: "Chi tiết",
 		features: [
 			{
-				title: "MP4 phát được ở mọi nơi",
+				title: "MP4 phát được trên QuickTime và iPhone",
 				body: "Video được lưu dưới dạng H.264 và AAC, nên mở trực tiếp trong QuickTime và trên iPhone. Hoặc chỉ giữ âm thanh, dưới dạng MP3. Có thể nhúng phụ đề vào tệp.",
 			},
 			{
 				title: "Tạm dừng, thoát, tiếp tục sau",
-				body: "Hỗ trợ tải nhiều tác vụ cùng lúc. Tạm dừng hoặc thoát Fetchly bất cứ lúc nào, quá trình tải sẽ tiếp tục từ đúng điểm dừng. Thanh menu cho biết còn lại bao nhiêu.",
+				body: "Tải nhiều mục cùng lúc. Nếu tạm dừng một lượt tải hoặc thoát Fetchly, bạn có thể tiếp tục từ chỗ đã dừng. Thanh menu cho biết còn bao nhiêu lượt tải chưa xong.",
 			},
 			{
 				title: "Duy trì phiên đăng nhập",
@@ -83,12 +83,12 @@ export const vi: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Chuyển Fetchly vào thư mục Ứng dụng rồi cài công cụ tải video khi ứng dụng yêu cầu.",
+			"Với các bản phát hành chính thức trên GitHub, Fetchly được ký bằng Developer ID, còn ảnh đĩa được Apple công chứng trước khi phát hành.",
 		firstOpenSteps: [
 			"Mở tệp Fetchly.dmg và kéo biểu tượng Fetchly vào thư mục Ứng dụng (Applications).",
 			"Mở Fetchly từ thư mục Ứng dụng.",
-			"Nếu macOS chặn lần mở đầu tiên, vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật rồi chọn “Vẫn mở”.",
-			"Fetchly sẽ yêu cầu cài đặt yt-dlp (khoảng 55 MB). Khi lưu video đầu tiên, ứng dụng sẽ tiếp tục yêu cầu cài đặt thêm ffmpeg.",
+			"Nếu macOS chặn Fetchly, hãy dùng nút tải ở trên để tải lại ứng dụng.",
+			"Fetchly xin phép cài đặt yt-dlp và QuickJS. Khi bạn lưu video lần đầu, ứng dụng cũng sẽ hỏi trước khi cài ffmpeg.",
 		],
 		legal: "Chỉ tải những video bạn có quyền lưu giữ và tôn trọng điều khoản của từng trang.",
 	},

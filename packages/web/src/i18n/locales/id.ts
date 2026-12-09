@@ -32,8 +32,8 @@ export const id: Messages = {
 			"Tempel tautan dari salah satu dari lebih dari 1.800 situs yang didukung, atau putar video di browser bawaan Fetchly. Simpan videonya sebagai MP4 atau audionya saja sebagai MP3. Video yang dilindungi DRM tidak bisa diunduh.",
 		download: "Unduh untuk Mac",
 		requirements: "Gratis, untuk macOS 14 atau lebih baru di Apple Silicon.",
-		unsignedNote: "Gratis dan bersumber terbuka. Unduh langsung dari GitHub.",
-		closingTitle: "Tempel tautan pertama Anda.",
+		unsignedNote: "Versi GitHub: panduan membuka aplikasi pertama kali",
+		closingTitle: "Siap menyimpan video pertama Anda?",
 		demo: {
 			get: "Ambil",
 			downloadVideo: "Unduh video",
@@ -48,7 +48,7 @@ export const id: Messages = {
 		ways: [
 			{
 				title: "Tempel tautan",
-				body: "Tempel halaman video, postingan, atau URL video langsung. Fetchly membaca tautan, menampilkan semua resolusi yang ditemukan, dan menyimpan MP4 — atau hanya audionya sebagai MP3. Juga audio M4A, seluruh playlist dan channel, atau beberapa tautan sekaligus.",
+				body: "Tempel tautan ke halaman video atau postingan, atau masukkan URL langsung ke video. Pilih salah satu resolusi yang ditemukan Fetchly, lalu simpan video sebagai MP4 atau audionya saja sebagai MP3 atau M4A. Anda juga bisa mengunduh seluruh playlist atau kanal, atau menempel beberapa tautan sekaligus.",
 			},
 			{
 				title: "Buka halamannya",
@@ -58,12 +58,12 @@ export const id: Messages = {
 		featuresTitle: "Detailnya",
 		features: [
 			{
-				title: "MP4 yang bisa diputar di mana saja",
+				title: "MP4 untuk QuickTime dan iPhone",
 				body: "Video disimpan sebagai H.264 dan AAC, jadi bisa dibuka langsung di QuickTime dan iPhone. Atau simpan audionya saja, sebagai MP3. Subtitle bisa disematkan ke dalam file.",
 			},
 			{
 				title: "Jeda, keluar, lanjutkan nanti",
-				body: "Beberapa unduhan dapat berjalan sekaligus. Jeda salah satu unduhan atau tutup Fetchly, proses akan dilanjutkan kembali tepat dari titik terakhir. Bar menu menampilkan berapa yang tersisa.",
+				body: "Jalankan beberapa unduhan sekaligus. Jika Anda menjeda unduhan atau menutup Fetchly, Anda bisa melanjutkan dari titik terakhir. Jumlah unduhan yang tersisa ditampilkan di bilah menu.",
 			},
 			{
 				title: "Pertahankan sesi login",
@@ -83,12 +83,12 @@ export const id: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Pindahkan Fetchly ke folder Applications, lalu pasang alat pengunduh saat diminta.",
+			"Untuk rilis resmi di GitHub, Fetchly ditandatangani dengan Developer ID dan image disk dinotarisasi oleh Apple sebelum dirilis.",
 		firstOpenSteps: [
 			"Buka Fetchly.dmg dan seret Fetchly ke folder Aplikasi.",
-			"Buka Fetchly dari folder Applications.",
-			"Jika macOS memblokir pembukaan pertama, buka Pengaturan Sistem → Privasi & Keamanan, lalu pilih “Tetap Buka”.",
-			"Fetchly meminta izin memasang yt-dlp, sekitar 55 MB. Saat pertama kali menyimpan video, Fetchly juga meminta ffmpeg.",
+			"Buka Fetchly dari folder Aplikasi.",
+			"Jika macOS memblokir Fetchly, unduh ulang lewat tombol unduh di atas.",
+			"Fetchly meminta izin untuk memasang yt-dlp dan QuickJS. Saat Anda pertama kali menyimpan video, Fetchly juga meminta izin untuk memasang ffmpeg.",
 		],
 		legal: "Unduh hanya video yang berhak Anda simpan, dan patuhi ketentuan setiap situs.",
 	},

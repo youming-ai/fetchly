@@ -20,12 +20,12 @@ Gli stream protetti da DRM (Netflix, Disney+…) non si possono salvare.
 
 ## Primo avvio
 
-Fetchly non è autenticato da Apple, quindi macOS lo blocca una volta:
+Per le versioni ufficiali su GitHub, Fetchly viene firmato con un certificato Developer ID e l’immagine disco viene autenticata da Apple prima della pubblicazione.
 
-1. Trascina Fetchly da `Fetchly.dmg` in Applicazioni e aprilo.
-2. Impostazioni di Sistema → Privacy e sicurezza → **Apri comunque**.
+1. Apri `Fetchly.dmg` dal link per il download qui sopra.
+2. Trascina Fetchly in Applicazioni, poi aprilo da lì.
 
-Poi Fetchly chiede il consenso prima di scaricare i suoi strumenti (yt-dlp, QuickJS, ffmpeg; circa 110 MB) in `~/Library/Application Support/Fetchly/bin` e verifica lo SHA-256 di ciascuno prima di eseguirlo.
+Quando serve uno strumento (yt-dlp, QuickJS o ffmpeg), Fetchly chiede il tuo consenso prima di scaricarlo in `~/Library/Application Support/Fetchly/bin`. Verifica il checksum SHA-256 di ogni download prima di eseguire lo strumento.
 
 ## Sviluppo
 

@@ -32,8 +32,8 @@ export const fr: Messages = {
 			"Collez un lien provenant de l’un des 1 800 sites compatibles ou lancez la vidéo dans le navigateur intégré de Fetchly. Enregistrez la vidéo en MP4 ou seulement le son en MP3. Les flux protégés par DRM ne sont pas pris en charge.",
 		download: "Télécharger pour Mac",
 		requirements: "Gratuit, pour macOS 14 ou ultérieur sur Apple Silicon.",
-		unsignedNote: "Gratuit et open source. À télécharger directement sur GitHub.",
-		closingTitle: "Collez votre premier lien.",
+		unsignedNote: "Version GitHub : guide du premier lancement",
+		closingTitle: "Prêt à enregistrer votre première vidéo ?",
 		demo: {
 			get: "Obtenir",
 			downloadVideo: "Télécharger la vidéo",
@@ -48,7 +48,7 @@ export const fr: Messages = {
 		ways: [
 			{
 				title: "Collez un lien",
-				body: "Collez une page vidéo, une publication ou l’URL directe d’une vidéo. Fetchly lit le lien, affiche toutes les résolutions trouvées et enregistre en MP4, ou seulement l’audio en MP3. Aussi l’audio M4A, des playlists et chaînes entières, ou plusieurs liens d’un coup.",
+				body: "Collez le lien d’une page vidéo ou d’une publication, ou l’URL directe d’une vidéo. Choisissez une des résolutions trouvées par Fetchly et enregistrez la vidéo en MP4, ou seulement le son en MP3 ou M4A. Vous pouvez aussi télécharger des listes de lecture et des chaînes entières, ou coller plusieurs liens à la fois.",
 			},
 			{
 				title: "Ouvrez la page",
@@ -58,12 +58,12 @@ export const fr: Messages = {
 		featuresTitle: "Les détails",
 		features: [
 			{
-				title: "Du MP4 lisible partout",
+				title: "MP4 pour QuickTime et iPhone",
 				body: "La vidéo est enregistrée en H.264 et AAC, donc elle s’ouvre directement dans QuickTime et sur iPhone. Ou gardez seulement le son, en MP3. Les sous-titres peuvent être intégrés au fichier.",
 			},
 			{
 				title: "Pause, fermeture, reprise",
-				body: "Plusieurs téléchargements s’exécutent en même temps. Mettez-en un en pause ou quittez Fetchly : il reprendra exactement là où il s’était arrêté. La barre des menus indique combien il en reste.",
+				body: "Lancez plusieurs téléchargements en parallèle. Si vous mettez un téléchargement en pause ou quittez Fetchly, vous pouvez reprendre là où vous en étiez. La barre des menus indique combien de téléchargements il reste.",
 			},
 			{
 				title: "Conservez vos connexions",
@@ -83,12 +83,12 @@ export const fr: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Déplacez Fetchly dans Applications, puis installez les outils de téléchargement quand l’app vous le propose.",
+			"Pour les versions officielles sur GitHub, Fetchly est signé avec un certificat Developer ID et l’image disque est notariée par Apple avant sa publication.",
 		firstOpenSteps: [
 			"Ouvrez Fetchly.dmg et glissez Fetchly dans le dossier Applications.",
 			"Ouvrez Fetchly depuis le dossier Applications.",
-			"Si macOS bloque la première ouverture, allez dans Réglages Système → Confidentialité et sécurité et cliquez sur « Ouvrir quand même ».",
-			"Fetchly propose d’installer yt-dlp (environ 55 Mo). Lors du premier téléchargement, il propose aussi d’installer ffmpeg.",
+			"Si macOS bloque Fetchly, téléchargez une nouvelle copie avec le bouton ci-dessus.",
+			"Fetchly vous propose d’installer yt-dlp et QuickJS. La première fois que vous enregistrez une vidéo, il vous propose aussi d’installer ffmpeg.",
 		],
 		legal:
 			"Ne téléchargez que les vidéos que vous avez le droit de conserver, et respectez les conditions de chaque site.",

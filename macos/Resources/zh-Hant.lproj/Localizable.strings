@@ -24,15 +24,15 @@
 "No downloads yet" = "尚無下載";
 "Fetchly quit while downloading. %lld paused." = "Fetchly 結束時有下載未完成，%lld 個已暫停。";
 "Install ffmpeg to save videos" = "安裝 ffmpeg 以儲存影片";
-"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg 會將影片與音訊合併為一個 MP4，並將音訊轉換為 MP3。約 56 MB，執行前會校驗 SHA-256。等待中的下載會在安裝完成後自動開始。";
-"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp 無法讀取此網站。請在內建瀏覽器中開啟頁面、播放影片，然後按一下「下載影片」。";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready." = "ffmpeg 會將影片與音訊合併為一個 MP4，並將音訊轉換為 MP3。Fetchly 會在執行前核對 SHA-256 檢查碼。等待中的下載會在安裝完成後自動開始。";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "試試內建瀏覽器：選擇「在瀏覽器中開啟」，播放影片，再按一下「下載影片」。";
 "Open in Browser" = "在瀏覽器中開啟";
 "Clear Finished" = "清除已完成";
 "Paste a video link above, or drop one on this window." = "在上方貼上影片連結，或將連結拖入此視窗。";
 "Paste a video link, or drop one here" = "貼上影片連結，或拖放到這裡";
 "Get" = "解析";
 "Three steps to your first video" = "三步儲存你的第一支影片";
-"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly 不綁定任何工具，首次使用時會下載。yt-dlp 與 QuickJS 約 55 MB，執行前會校驗 SHA-256。";
+"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them." = "開始前，請先安裝 yt-dlp 和 QuickJS。Fetchly 會在你選擇安裝後下載工具，並在執行前驗證 SHA-256 檢查碼。";
 "Install yt-dlp." = "安裝 yt-dlp。";
 "Install yt-dlp" = "安裝 yt-dlp";
 "Pick a quality. ffmpeg asks to install the first time you save." = "選擇畫質。第一次儲存影片時，Fetchly 會提示你安裝 ffmpeg。";
@@ -51,7 +51,7 @@
 "Show in Finder" = "在 Finder 中顯示";
 "Remove" = "移除";
 "Remove this download?" = "移除此下載？";
-"Its partial download is deleted. A finished video stays in your folder." = "未完成的下載會被刪除；已完成的影片會保留在你的檔案夾中。";
+"Its partial download is deleted. A finished video stays in your folder." = "未下載完成的資料會被刪除。已儲存的檔案仍會保留在資料夾中。";
 "Open" = "開啟";
 "Copy Link" = "複製連結";
 "Starting…" = "正在開始…";
