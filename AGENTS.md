@@ -9,7 +9,7 @@ Fetchly is a free, open-source **macOS app** that downloads video with [yt-dlp](
 | `macos/Sources/FetchlyCore/` | No SwiftUI, `Sendable`, tested. `Tools.swift`: install yt-dlp + QuickJS (`.engine`) and ffmpeg + ffprobe (`.ffmpeg`) into `~/Library/Application Support/Fetchly/bin` after a prompt, SHA-256 checked; yt-dlp re-downloaded daily when its release hash changes. `ProcessRunner.swift`: `ChildProcess` (own process group, SIGTERM→SIGKILL, optional time limit). `Media.swift`: `yt-dlp -J` → `MediaInfo` and per-resolution `Choice`s. `YtDlp.swift`: `Engine.probe`, `DownloadRun`, progress parsing, cookie browsers. |
 | `macos/Sources/Fetchly/` | SwiftUI. `Store.swift` (`@MainActor @Observable`: tools, probe, queue, pause/resume, `downloads.json`), `Browser.swift` (built-in browser + stream sniffer), `Views.swift` (window, sidebar, cards, Settings, menus). |
 | `macos/Resources/<lang>.lproj/` | 13 locales; `en.lproj` is the key set, `check-localizations.sh` enforces it. |
-| `macos/scripts/` | `bundle.sh` (arm64 `.app` + `.dmg`, signed with the stable `Fetchly Self-Signed` identity), `self-sign.sh` / `import-signing-identity.sh` (make or import that identity), `appcast.sh` (EdDSA-signed `appcast.xml`). |
+| `macos/scripts/` | `bundle.sh` (arm64 `.app` + `.dmg`, hardened runtime; releases sign with the Developer ID set in `SIGNING_IDENTITY`, PRs and local builds with `Fetchly Self-Signed`), `self-sign.sh` (make the self-signed identity), `import-signing-identity.sh` (CI: import the Developer ID .p12), `appcast.sh` (EdDSA-signed `appcast.xml`). |
 | `packages/web/` | TanStack Start, prerendered to one page (`routes/index.tsx`), 13 locales in `src/i18n/locales` (`Messages = typeof en`). Static assets on the Worker `fetchly` at `fetchly.um1ng.me` (`wrangler.jsonc`; URL in `.env.production`). |
 
 ## How a download works
@@ -22,7 +22,7 @@ Fetchly is a free, open-source **macOS app** that downloads video with [yt-dlp](
 
 ## Updates and releases
 
-`SUFeedURL` points at `releases/latest/download/appcast.xml`. Every merge to `main` that touches `macos/**` or the workflow makes `.github/workflows/macos.yml` release the next patch version (a pushed `v*` tag releases that exact version, for a minor or major bump): it builds with the `release` environment (`SPARKLE_PRIVATE_KEY`, `SIGNING_P12_BASE64`, `SIGNING_P12_PASSWORD`; only `main` and `v*` tags may use it), then publishes `Fetchly.dmg` and `appcast.xml`. Every build uses the same self-signed certificate so Full Disk Access survives updates. The `SUPublicEDKey` in `Info.plist` and the secret must stay paired.
+`SUFeedURL` points at `releases/latest/download/appcast.xml`. Every merge to `main` that touches `macos/**` or the workflow makes `.github/workflows/macos.yml` release the next patch version (a pushed `v*` tag releases that exact version, for a minor or major bump): it builds with the `release` environment (`SPARKLE_PRIVATE_KEY`, `SIGNING_P12_BASE64`, `SIGNING_P12_PASSWORD`, `APPLE_ID`, `APPLE_APP_PASSWORD`, `APPLE_TEAM_ID`; only `main` and `v*` tags may use it), notarizes and staples the dmg, then publishes `Fetchly.dmg` and `appcast.xml`. Every release uses the same Developer ID certificate (its SHA-1 is checked in the workflow) so Full Disk Access survives updates. The `SUPublicEDKey` in `Info.plist` and the secret must stay paired.
 
 The website is deployed by hand from `main`: `bun run build:web && bash scripts/deploy-web.sh`.
 

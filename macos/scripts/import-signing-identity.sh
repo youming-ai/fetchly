@@ -1,11 +1,10 @@
 #!/bin/bash
 # Imports the release signing identity into a throwaway keychain. CI only.
 #
-# Every release is signed with the same self-signed certificate, so the app's
-# designated requirement — and with it the user's Full Disk Access grant —
-# survives updates. The identity is made once on a Mac (scripts/self-sign.sh)
-# and exported from Keychain Access (My Certificates → "Fetchly Self-Signed" →
-# File ▸ Export Items…, with a password). Keep the .p12 out of the repository:
+# Every release is signed with the same Developer ID Application certificate,
+# so the app's designated requirement — and with it the user's Full Disk Access
+# grant — survives updates. The .p12 holds that certificate, its private key and
+# Apple's Developer ID G2 intermediate. Keep it out of the repository:
 #
 #   gh secret set --env release SIGNING_P12_BASE64 --body "$(base64 -i Fetchly.p12)"
 #   gh secret set --env release SIGNING_P12_PASSWORD

@@ -58,7 +58,7 @@ jobs:
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     needs: test
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 90
     # One release at a time, so two quick merges do not pick the same version.
     concurrency:
       group: release
@@ -91,16 +91,29 @@ jobs:
           SIGNING_P12_BASE64: ${{ secrets.SIGNING_P12_BASE64 }}
           SIGNING_P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
       - run: VERSION="${TAG#v}" macos/scripts/bundle.sh
-      - name: Check the release certificate
-        # Another certificate, even under the same name, changes the app's designated
-        # requirement, and every user silently loses the Full Disk Access grant.
         env:
-          RELEASE_CERT_SHA1: 78F62DC89F64902FF4690D4798A1752AAE892D36
+          SIGNING_IDENTITY: "Developer ID Application: Youming Tang (C4ZMU8RNA3)"
+      - name: Check the release certificate
+        # Another certificate changes the app's designated requirement, and every
+        # user silently loses the Full Disk Access grant.
+        env:
+          RELEASE_CERT_SHA1: 34E3EAB879D8D79566805F625BD193EDA3A3860C
         run: |
           codesign -d --extract-certificates="$RUNNER_TEMP/cert" macos/dist/Fetchly.app
           ACTUAL="$(shasum -a 1 "$RUNNER_TEMP/cert0" | cut -d' ' -f1 | tr a-f A-F)"
           echo "Signed by $ACTUAL"
           [ "$ACTUAL" = "$RELEASE_CERT_SHA1" ]
+      - name: Notarize
+        # Before appcast.sh: stapling changes the bytes its EdDSA signature covers.
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcrun notarytool submit macos/dist/Fetchly.dmg --wait --timeout 60m \
+            --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID"
+          xcrun stapler staple macos/dist/Fetchly.dmg
+          spctl --assess --type open --context context:primary-signature -v macos/dist/Fetchly.dmg
       - run: macos/scripts/appcast.sh "$TAG"
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
