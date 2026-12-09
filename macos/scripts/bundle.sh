@@ -1,13 +1,13 @@
 #!/bin/bash
 # Builds Fetchly.app (Apple silicon only) and Fetchly.dmg into macos/dist.
 #
-# Everything is signed with one stable self-signed identity, "Fetchly
-# Self-Signed": macOS keys the app's permissions (Full Disk Access, for Safari
-# cookies) to its signature, and an ad-hoc one changes every build. Create the
-# identity once with scripts/self-sign.sh; CI imports the same certificate from
-# the repository secrets. It is still not notarized, so Gatekeeper asks the user
-# to approve a downloaded copy once (see the README). yt-dlp, ffmpeg and QuickJS
-# are not bundled; the app asks before downloading and verifying each.
+# Releases are signed with the Developer ID Application certificate
+# (SIGNING_IDENTITY, imported by import-signing-identity.sh) and notarized by the
+# workflow. Without SIGNING_IDENTITY it signs with "Fetchly Self-Signed", which
+# scripts/self-sign.sh makes, so a pull request or a local build still proves
+# the bundle. Either way it is one stable certificate: macOS keys the app's
+# permissions (Full Disk Access, for Safari cookies) to it. yt-dlp, ffmpeg and
+# QuickJS are not bundled; the app asks before downloading and verifying each.
 #
 # Sparkle.framework is linked from SwiftPM's binary artifact and embedded in
 # Contents/Frameworks so the app can update itself. It is signed the same way,
@@ -30,6 +30,17 @@ if ! security find-identity -p codesigning | grep -Fq "$IDENTITY"; then
 	echo "No '$IDENTITY' identity in the keychain; run macos/scripts/self-sign.sh once" >&2
 	exit 1
 fi
+# Notarization needs the hardened runtime and a secure timestamp. Only a
+# Developer ID gets them: Apple's timestamp server stamps only its own
+# certificates, and under the hardened runtime a certificate without a Team ID
+# cannot load Sparkle.framework.
+STAMP=--timestamp=none
+SIGN=(codesign --force --sign "$IDENTITY")
+if [[ "$IDENTITY" == "Developer ID Application:"* ]]; then
+	STAMP=--timestamp
+	SIGN+=(--options runtime)
+fi
+SIGN+=("$STAMP")
 
 swift build -c release --arch arm64 --product Fetchly
 
@@ -73,10 +84,10 @@ for nested in \
 	"$SPARKLE/Versions/B/XPCServices/Installer.xpc" \
 	"$SPARKLE/Versions/B/Updater.app" \
 	"$SPARKLE/Versions/B/Autoupdate"; do
-	codesign --force --sign "$IDENTITY" --timestamp=none "$nested"
+	"${SIGN[@]}" --preserve-metadata=entitlements "$nested"
 done
-codesign --force --sign "$IDENTITY" --timestamp=none "$SPARKLE"
-codesign --force --sign "$IDENTITY" --timestamp=none "$APP"
+"${SIGN[@]}" "$SPARKLE"
+"${SIGN[@]}" "$APP"
 codesign --verify --deep --strict "$APP"
 
 STAGING="$WORK/staging"
@@ -84,4 +95,5 @@ mkdir -p "$STAGING"
 ditto "$APP" "$STAGING/Fetchly.app"
 ln -s /Applications "$STAGING/Applications"
 hdiutil create -volname Fetchly -srcfolder "$STAGING" -ov -format UDZO dist/Fetchly.dmg >/dev/null
+codesign --force --sign "$IDENTITY" "$STAMP" dist/Fetchly.dmg
 echo "Built $APP and dist/Fetchly.dmg ($VERSION)"

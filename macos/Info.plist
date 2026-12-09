@@ -52,8 +52,7 @@
 	<string>AHfmTOPnmFdnq+XjGOccJ0pCGS75TAHnmcoPgt/noNM=</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
-	<!-- Fetchly is self-signed and not notarized, so let the user approve each
-	     install instead of downloading and applying updates silently. -->
+	<!-- Let the user approve each install instead of applying updates silently. -->
 	<key>SUAllowsAutomaticUpdates</key>
 	<false/>
 	<key>NSAppTransportSecurity</key>
