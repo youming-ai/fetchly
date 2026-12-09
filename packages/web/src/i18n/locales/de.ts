@@ -32,8 +32,8 @@ export const de: Messages = {
 			"Füge einen Link von einer der über 1.800 unterstützten Websites ein oder spiele das Video im integrierten Browser ab. Speichere das Video als MP4 oder nur die Tonspur als MP3. Streams mit DRM lassen sich nicht herunterladen.",
 		download: "Für Mac herunterladen",
 		requirements: "Kostenlos, für macOS 14 oder neuer auf Apple Silicon.",
-		unsignedNote: "Kostenlos und quelloffen. Direkt von GitHub herunterladen.",
-		closingTitle: "Füge deinen ersten Link ein.",
+		unsignedNote: "GitHub-Version: Hilfe zum ersten Start",
+		closingTitle: "Bereit für dein erstes Video?",
 		demo: {
 			get: "Laden",
 			downloadVideo: "Video laden",
@@ -48,7 +48,7 @@ export const de: Messages = {
 		ways: [
 			{
 				title: "Link einfügen",
-				body: "Füge eine Videoseite, einen Beitrag oder eine direkte Video-URL ein. Fetchly liest den Link, listet alle gefundenen Auflösungen auf und speichert MP4 – oder nur den Ton als MP3. Auch M4A-Audio, ganze Playlists und Kanäle oder mehrere Links auf einmal.",
+				body: "Füge einen Link zu einer Videoseite, einem Beitrag oder direkt zu einem Video ein. Wähle eine der gefundenen Auflösungen und speichere das Video als MP4 oder nur den Ton als MP3 oder M4A. Du kannst auch ganze Playlists und Kanäle herunterladen oder mehrere Links auf einmal einfügen.",
 			},
 			{
 				title: "Seite öffnen",
@@ -58,12 +58,12 @@ export const de: Messages = {
 		featuresTitle: "Die Details",
 		features: [
 			{
-				title: "MP4, das überall läuft",
+				title: "MP4 für QuickTime und iPhone",
 				body: "Videos werden als H.264 und AAC gespeichert, also öffnen sie sich direkt in QuickTime und auf dem iPhone. Oder behalte nur die Tonspur als MP3. Untertitel lassen sich in die Datei einbetten.",
 			},
 			{
 				title: "Pausieren, beenden, später weitermachen",
-				body: "Mehrere Downloads laufen gleichzeitig. Pausiere einen Download oder beende Fetchly – beim nächsten Start läuft er genau dort weiter, wo er aufgehört hat. Die Menüleiste zeigt, wie viele noch ausstehen.",
+				body: "Du kannst mehrere Downloads gleichzeitig starten. Wenn du einen Download pausierst oder Fetchly beendest, kannst du dort weitermachen, wo du aufgehört hast. Die Menüleiste zeigt, wie viele Downloads noch ausstehen.",
 			},
 			{
 				title: "Bestehende Logins nutzen",
@@ -83,12 +83,12 @@ export const de: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Verschiebe Fetchly in den Ordner „Programme“. Installiere die Download-Werkzeuge, sobald Fetchly danach fragt.",
+			"Für offizielle GitHub-Releases wird Fetchly mit einer Developer ID signiert und das Disk-Image vor der Veröffentlichung von Apple notarisiert.",
 		firstOpenSteps: [
 			"Öffne Fetchly.dmg und ziehe Fetchly in den Ordner „Programme“.",
 			"Öffne Fetchly im Ordner „Programme“.",
-			"Falls macOS den ersten Start blockiert, wähle unter „Systemeinstellungen → Datenschutz & Sicherheit“ die Option „Dennoch öffnen“.",
-			"Fetchly bittet um die Installation von yt-dlp (ca. 55 MB). Beim ersten Speichern eines Videos wird zusätzlich ffmpeg angefordert.",
+			"Wenn macOS Fetchly blockiert, lade es über die Downloadschaltfläche oben erneut herunter.",
+			"Fetchly fragt, ob du yt-dlp und QuickJS installieren möchtest. Beim ersten Speichern eines Videos fragt es auch nach ffmpeg.",
 		],
 		legal:
 			"Lade nur Videos herunter, die du behalten darfst, und beachte die Nutzungsbedingungen jeder Seite.",

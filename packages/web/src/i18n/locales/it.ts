@@ -32,8 +32,8 @@ export const it: Messages = {
 			"Incolla un link da uno degli oltre 1.800 siti supportati o riproduci il video nel browser integrato di Fetchly. Salva il video in MP4 o solo l’audio in MP3. I contenuti protetti da DRM non si possono scaricare.",
 		download: "Scarica per Mac",
 		requirements: "Gratis, per macOS 14 o successivo su Apple Silicon.",
-		unsignedNote: "Gratis e open source. Scaricalo direttamente da GitHub.",
-		closingTitle: "Incolla il tuo primo link.",
+		unsignedNote: "Versione GitHub: guida al primo avvio",
+		closingTitle: "Vuoi salvare il tuo primo video?",
 		demo: {
 			get: "Scarica",
 			downloadVideo: "Scarica video",
@@ -48,7 +48,7 @@ export const it: Messages = {
 		ways: [
 			{
 				title: "Incolla un link",
-				body: "Incolla una pagina video, un post o l’URL diretto di un video. Fetchly legge il link, mostra tutte le risoluzioni trovate e salva in MP4, oppure solo l’audio in MP3. Anche audio M4A, playlist e canali interi, o più link insieme.",
+				body: "Incolla il link a una pagina video o a un post, oppure l’URL diretto del video. Scegli una delle risoluzioni trovate da Fetchly e salva il video in MP4 o solo l’audio in MP3 o M4A. Puoi anche scaricare intere playlist e canali o incollare più link insieme.",
 			},
 			{
 				title: "Apri la pagina",
@@ -58,12 +58,12 @@ export const it: Messages = {
 		featuresTitle: "I dettagli",
 		features: [
 			{
-				title: "MP4 che si apre ovunque",
+				title: "MP4 per QuickTime e iPhone",
 				body: "Il video viene salvato in H.264 e AAC, quindi si apre direttamente in QuickTime e su iPhone. Oppure tieni solo l’audio, in MP3. I sottotitoli possono essere incorporati nel file.",
 			},
 			{
 				title: "Metti in pausa, esci, riprendi",
-				body: "Più download procedono alla volta. Mettine uno in pausa o chiudi Fetchly: la procedura riprenderà esattamente da dove si era interrotta. La barra dei menu mostra quanti ne mancano.",
+				body: "Puoi scaricare più contenuti alla volta. Se metti in pausa un download o chiudi Fetchly, puoi riprenderlo da dove l’hai lasciato. La barra dei menu mostra quanti download restano.",
 			},
 			{
 				title: "Mantieni i tuoi accessi",
@@ -83,12 +83,12 @@ export const it: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Sposta Fetchly nella cartella Applicazioni e installa gli strumenti di download quando richiesto.",
+			"Per le versioni ufficiali su GitHub, Fetchly viene firmato con un certificato Developer ID e l’immagine disco viene autenticata da Apple prima della pubblicazione.",
 		firstOpenSteps: [
 			"Apri Fetchly.dmg e trascina Fetchly nella cartella Applicazioni.",
 			"Apri Fetchly dalla cartella Applicazioni.",
-			"Se macOS blocca il primo avvio, vai in Impostazioni di Sistema → Privacy e Sicurezza e scegli “Apri comunque”.",
-			"Fetchly chiede di installare yt-dlp, circa 55 MB. Quando salvi il primo video, chiede anche ffmpeg.",
+			"Se macOS blocca Fetchly, scaricalo di nuovo con il pulsante di download qui sopra.",
+			"Fetchly chiede il tuo consenso per installare yt-dlp e QuickJS. Quando salvi il primo video, chiede di installare anche ffmpeg.",
 		],
 		legal:
 			"Scarica solo i video che hai il diritto di conservare e rispetta le condizioni di ogni sito.",

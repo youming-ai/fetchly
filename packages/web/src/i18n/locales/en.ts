@@ -30,8 +30,8 @@ export const en = {
 			"Paste a link from over 1,800 sites or play the video in Fetchly’s built-in browser. Save it as MP4 or keep just the audio as MP3. DRM-protected streams aren’t supported.",
 		download: "Download for Mac",
 		requirements: "Free, for macOS 14 or later on Apple silicon.",
-		unsignedNote: "Free and open source. Download directly from GitHub.",
-		closingTitle: "Paste your first link.",
+		unsignedNote: "GitHub release: first-launch guide",
+		closingTitle: "Ready to save your first video?",
 		demo: {
 			get: "Get",
 			downloadVideo: "Download Video",
@@ -46,7 +46,7 @@ export const en = {
 		ways: [
 			{
 				title: "Paste a link",
-				body: "Paste a video page, a post, or a direct video URL. Fetchly reads the link, lists every resolution it finds, and saves MP4 — or just the audio as MP3. Also M4A audio, whole playlists and channels, or several links pasted at once.",
+				body: "Paste a link to a video page or post, or a direct video URL. Choose from the resolutions Fetchly finds and save as MP4, or save just the audio as MP3 or M4A. You can also download entire playlists and channels, or paste several links at once.",
 			},
 			{
 				title: "Open the page",
@@ -56,12 +56,12 @@ export const en = {
 		featuresTitle: "The details",
 		features: [
 			{
-				title: "MP4 that plays everywhere",
+				title: "MP4 for QuickTime and iPhone",
 				body: "Video is saved as H.264 and AAC, so it opens in QuickTime and on iPhone. Or keep only the audio, as MP3. Subtitles can be embedded in the file.",
 			},
 			{
 				title: "Pause, quit, pick up later",
-				body: "Downloads run several at a time. Pause one or quit Fetchly, and it carries on where it stopped. The menu bar shows how many are left.",
+				body: "Run several downloads at once. If you pause a download or quit Fetchly, you can resume where you left off. The menu bar shows how many downloads are left.",
 			},
 			{
 				title: "Your sign-ins",
@@ -80,12 +80,13 @@ export const en = {
 				body: "Copy-protected streams, like Netflix or Disney+, stay encrypted. Fetchly tells you when a page uses them.",
 			},
 		],
-		firstOpenIntro: "Move Fetchly to Applications, then install the download tools when prompted.",
+		firstOpenIntro:
+			"The official GitHub release is signed with a Developer ID and notarized by Apple before publication.",
 		firstOpenSteps: [
 			"Open Fetchly.dmg and drag Fetchly to Applications.",
 			"Open Fetchly from the Applications folder.",
-			"If macOS blocks the first launch, open System Settings → Privacy & Security and choose Open Anyway.",
-			"Fetchly asks to install yt-dlp, about 55 MB. The first time you save a video, it asks for ffmpeg too.",
+			"If macOS blocks Fetchly, download a fresh copy using the download button above.",
+			"Fetchly asks to install yt-dlp and QuickJS. The first time you save a video, it also asks to install ffmpeg.",
 		],
 		legal: "Only download videos you have the right to keep, and respect each site's terms.",
 	},

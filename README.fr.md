@@ -20,12 +20,12 @@ Les flux protégés par DRM (Netflix, Disney+…) ne peuvent pas être enregistr
 
 ## Premier lancement
 
-Fetchly n'est pas notarisé, donc macOS le bloque une fois :
+Pour les versions officielles sur GitHub, Fetchly est signé avec un certificat Developer ID et l’image disque est notariée par Apple avant sa publication.
 
-1. Glissez Fetchly depuis `Fetchly.dmg` dans Applications et ouvrez-le.
-2. Réglages Système → Confidentialité et sécurité → **Ouvrir quand même**.
+1. Ouvrez `Fetchly.dmg` à partir du lien de téléchargement ci-dessus.
+2. Glissez Fetchly dans le dossier Applications, puis ouvrez-le depuis ce dossier.
 
-Fetchly demande ensuite votre accord avant de télécharger ses outils (yt-dlp, QuickJS, ffmpeg ; environ 110 Mo) dans `~/Library/Application Support/Fetchly/bin`, et vérifie le SHA-256 de chacun avant de l'exécuter.
+Lorsque Fetchly a besoin d’un outil (yt-dlp, QuickJS ou ffmpeg), il demande votre accord avant de le télécharger dans `~/Library/Application Support/Fetchly/bin`. Il vérifie la somme de contrôle SHA-256 de chaque téléchargement avant d’exécuter l’outil.
 
 ## Développement
 

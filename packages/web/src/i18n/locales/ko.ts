@@ -32,8 +32,8 @@ export const ko: Messages = {
 			"1,800개가 넘는 지원 사이트에서 동영상 링크를 복사해 붙여넣거나 Fetchly의 내장 브라우저에서 영상을 재생하세요. 영상은 MP4로, 소리만 필요하면 MP3로 저장할 수 있어요. DRM으로 보호된 영상은 저장할 수 없습니다.",
 		download: "Mac용 다운로드",
 		requirements: "무료, Apple Silicon 탑재 macOS 14 이상 지원.",
-		unsignedNote: "무료 오픈 소스 앱입니다. GitHub에서 바로 받을 수 있습니다.",
-		closingTitle: "첫 링크를 붙여넣어 보세요.",
+		unsignedNote: "GitHub 배포판 첫 실행 안내",
+		closingTitle: "첫 동영상을 저장해 볼까요?",
 		demo: {
 			get: "가져오기",
 			downloadVideo: "동영상 저장",
@@ -48,7 +48,7 @@ export const ko: Messages = {
 		ways: [
 			{
 				title: "링크 붙여넣기",
-				body: "동영상 페이지, 게시물, 동영상 직접 URL을 붙여넣으세요. Fetchly가 링크를 읽고 찾은 모든 해상도를 표시한 뒤 MP4로 저장합니다. 오디오만 MP3로 저장할 수도 있습니다. M4A 오디오, 재생목록·채널 전체, 여러 링크 한 번에 붙여넣기도 지원합니다.",
+				body: "동영상 페이지나 게시물의 링크 또는 동영상의 직접 URL을 붙여넣으세요. Fetchly가 찾은 해상도 중 하나를 선택해 MP4로 저장하거나, 오디오만 MP3 또는 M4A로 저장할 수 있습니다. 재생목록이나 채널 전체를 다운로드하거나 링크 여러 개를 한 번에 붙여넣을 수도 있습니다.",
 			},
 			{
 				title: "페이지 열기",
@@ -58,12 +58,12 @@ export const ko: Messages = {
 		featuresTitle: "주요 특징",
 		features: [
 			{
-				title: "어디서나 재생되는 MP4",
+				title: "QuickTime과 iPhone에서 재생되는 MP4",
 				body: "호환성이 뛰어난 H.264 및 AAC 코덱으로 저장되어 QuickTime과 iPhone에서 바로 재생할 수 있습니다. 오디오만 MP3로 추출하여 보관할 수도 있습니다. 자막을 파일에 포함할 수 있습니다.",
 			},
 			{
 				title: "일시 정지, 종료 후 이어서 다운로드",
-				body: "여러 개의 다운로드가 동시에 진행됩니다. 다운로드를 일시 정지하거나 Fetchly를 종료해도 멈춘 지점부터 언제든 이어받을 수 있습니다. 남은 개수는 메뉴 막대에 표시됩니다.",
+				body: "여러 항목을 동시에 다운로드할 수 있습니다. 다운로드를 일시 정지하거나 Fetchly를 종료해도 중단한 부분부터 다시 시작할 수 있습니다. 메뉴 막대에 남은 다운로드 수가 표시됩니다.",
 			},
 			{
 				title: "로그인 상태 유지",
@@ -83,12 +83,12 @@ export const ko: Messages = {
 			},
 		],
 		firstOpenIntro:
-			"Fetchly를 응용 프로그램 폴더로 옮긴 뒤, 안내에 따라 다운로드에 필요한 도구를 설치하세요.",
+			"GitHub 공식 릴리스에서는 Fetchly를 Developer ID로 서명하고 디스크 이미지를 Apple 공증을 거쳐 게시합니다.",
 		firstOpenSteps: [
 			"Fetchly.dmg를 열고 Fetchly를 '응용 프로그램' 폴더로 드래그합니다.",
 			"응용 프로그램 폴더에서 Fetchly를 여세요.",
-			"처음 열 때 macOS에서 실행을 차단하면 ‘시스템 설정 → 개인정보 보호 및 보안’에서 ‘그래도 열기’를 선택하세요.",
-			"Fetchly가 yt-dlp(약 55MB) 설치 여부를 확인합니다. 처음 영상을 저장할 때는 ffmpeg 설치도 함께 안내합니다.",
+			"macOS가 Fetchly 실행을 차단하면 위의 다운로드 버튼으로 다시 내려받으세요.",
+			"Fetchly는 yt-dlp와 QuickJS를 설치하기 전에 동의를 구합니다. 처음 동영상을 저장할 때는 ffmpeg 설치 여부도 묻습니다.",
 		],
 		legal: "저장할 권리가 있는 영상만 다운로드하고, 각 사이트의 이용약관을 준수해 주세요.",
 	},

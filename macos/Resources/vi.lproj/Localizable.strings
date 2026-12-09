@@ -24,15 +24,15 @@
 "No downloads yet" = "Chưa có mục tải xuống";
 "Fetchly quit while downloading. %lld paused." = "Fetchly đã thoát khi đang tải. %lld mục đã tạm dừng.";
 "Install ffmpeg to save videos" = "Cài ffmpeg để lưu video";
-"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg ghép video và âm thanh thành một MP4 và chuyển âm thanh sang MP3. Khoảng 56 MB, được kiểm tra bằng SHA-256. Các mục đang chờ sẽ bắt đầu khi sẵn sàng.";
-"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp không đọc được trang này. Mở trang trong trình duyệt tích hợp, phát video rồi bấm “Tải video”.";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready." = "ffmpeg ghép video và âm thanh thành một MP4 và chuyển âm thanh sang MP3. Fetchly đối chiếu mã SHA-256 trước khi chạy ffmpeg. Các mục đang chờ sẽ bắt đầu khi sẵn sàng.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "Thử dùng trình duyệt tích hợp: chọn “Mở trong trình duyệt”, phát video rồi bấm “Tải video”.";
 "Open in Browser" = "Mở trong trình duyệt";
 "Clear Finished" = "Xóa mục đã xong";
 "Paste a video link above, or drop one on this window." = "Dán liên kết video ở trên hoặc kéo thả vào cửa sổ này.";
 "Paste a video link, or drop one here" = "Dán liên kết video hoặc kéo thả vào đây";
 "Get" = "Lấy";
 "Three steps to your first video" = "Ba bước để lưu video đầu tiên";
-"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly không đóng gói công cụ nào: chúng được tải ở lần dùng đầu tiên. Khoảng 55 MB cho yt-dlp và QuickJS, được kiểm tra bằng SHA-256 trước khi chạy.";
+"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them." = "Để bắt đầu, hãy cài đặt yt-dlp và QuickJS. Fetchly tải các công cụ khi bạn chọn cài đặt và kiểm tra mã SHA-256 trước khi chạy chúng.";
 "Install yt-dlp." = "Cài yt-dlp.";
 "Install yt-dlp" = "Cài yt-dlp";
 "Pick a quality. ffmpeg asks to install the first time you save." = "Chọn chất lượng video. Lần đầu lưu video, Fetchly sẽ yêu cầu bạn cài đặt ffmpeg.";
@@ -51,7 +51,7 @@
 "Show in Finder" = "Hiện trong Finder";
 "Remove" = "Xóa";
 "Remove this download?" = "Xóa mục tải xuống này?";
-"Its partial download is deleted. A finished video stays in your folder." = "Phần tải xuống chưa hoàn tất sẽ bị xóa. Video đã xong vẫn ở trong thư mục của bạn.";
+"Its partial download is deleted. A finished video stays in your folder." = "Dữ liệu tải xuống chưa hoàn tất sẽ bị xóa. Các tệp đã lưu vẫn nằm trong thư mục của bạn.";
 "Open" = "Mở";
 "Copy Link" = "Sao chép liên kết";
 "Starting…" = "Đang bắt đầu…";

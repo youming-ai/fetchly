@@ -20,12 +20,12 @@ Không thể lưu các luồng được bảo vệ bằng DRM (Netflix, Disney+�
 
 ## Lần mở đầu tiên
 
-Fetchly chưa được Apple công chứng nên macOS sẽ chặn một lần:
+Với các bản phát hành chính thức trên GitHub, Fetchly được ký bằng Developer ID, còn ảnh đĩa được Apple công chứng trước khi phát hành.
 
-1. Kéo Fetchly từ `Fetchly.dmg` vào Ứng dụng rồi mở.
-2. Cài đặt hệ thống → Quyền riêng tư & Bảo mật → **Vẫn mở**.
+1. Mở `Fetchly.dmg` đã tải từ liên kết ở trên.
+2. Kéo Fetchly vào thư mục Ứng dụng, rồi mở ứng dụng từ đó.
 
-Sau đó Fetchly hỏi ý bạn trước khi tải các công cụ (yt-dlp, QuickJS, ffmpeg; khoảng 110 MB) vào `~/Library/Application Support/Fetchly/bin`, và kiểm tra SHA-256 của từng tệp trước khi chạy.
+Khi cần một công cụ (yt-dlp, QuickJS hoặc ffmpeg), Fetchly xin phép trước khi tải vào `~/Library/Application Support/Fetchly/bin`. Fetchly đối chiếu mã SHA-256 của từng tệp tải về trước khi chạy công cụ.
 
 ## Phát triển
 

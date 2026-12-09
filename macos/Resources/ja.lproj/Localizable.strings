@@ -24,15 +24,15 @@
 "No downloads yet" = "ダウンロードはまだありません";
 "Fetchly quit while downloading. %lld paused." = "ダウンロード中にFetchlyが終了しました。%lld件が一時停止中です。";
 "Install ffmpeg to save videos" = "動画を保存するにはffmpegをインストール";
-"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpegは動画と音声を1つのMP4にまとめ、音声をMP3に変換します。約56 MBで、実行前にSHA-256で検証されます。準備ができると待機中のダウンロードが始まります。";
-"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlpはこのサイトを読み取れません。内蔵ブラウザでページを開き、動画を再生してから「動画を保存」をクリックしてください。";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready." = "ffmpegは動画と音声を1つのMP4にまとめ、音声をMP3に変換します。実行前に Fetchly が SHA-256 チェックサムを照合します。準備ができると待機中のダウンロードが始まります。";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "内蔵ブラウザをお試しください。「ブラウザで開く」を選んで動画を再生し、「動画を保存」をクリックします。";
 "Open in Browser" = "ブラウザで開く";
 "Clear Finished" = "完了した項目を消去";
 "Paste a video link above, or drop one on this window." = "上に動画リンクを貼り付けるか、このウィンドウにドロップしてください。";
 "Paste a video link, or drop one here" = "動画リンクを貼り付けるか、ここにドロップ";
 "Get" = "取得";
 "Three steps to your first video" = "最初の動画を保存する3つのステップ";
-"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchlyはツールを同梱せず、初回使用時にダウンロードします。yt-dlpとQuickJSで約55 MB、実行前にSHA-256で検証されます。";
+"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them." = "まず yt-dlp と QuickJSをインストールします。インストールを選ぶと Fetchly がツールをダウンロードし、実行前に SHA-256 チェックサムを確認します。";
 "Install yt-dlp." = "yt-dlpをインストール。";
 "Install yt-dlp" = "yt-dlpをインストール";
 "Pick a quality. ffmpeg asks to install the first time you save." = "画質を選んでください。初めて動画を保存するときに、Fetchly が ffmpeg のインストールを案内します。";
@@ -51,7 +51,7 @@
 "Show in Finder" = "Finderで表示";
 "Remove" = "削除";
 "Remove this download?" = "このダウンロードを削除しますか？";
-"Its partial download is deleted. A finished video stays in your folder." = "未完了のダウンロードは削除されます。完了した動画はフォルダに残ります。";
+"Its partial download is deleted. A finished video stays in your folder." = "ダウンロード途中のデータは削除されます。保存済みのファイルはフォルダに残ります。";
 "Open" = "開く";
 "Copy Link" = "リンクをコピー";
 "Starting…" = "開始中…";

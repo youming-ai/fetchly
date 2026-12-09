@@ -20,12 +20,12 @@ DRM で保護された動画（Netflix、Disney+ など）は保存できませ�
 
 ## 初回起動
 
-Fetchly は Apple の公証を受けていないため、macOS が一度だけブロックします。
+GitHub の公式リリースでは、Fetchly に Developer ID で署名し、ディスクイメージは Apple の公証を受けてから公開します。
 
-1. `Fetchly.dmg` を開き、Fetchly をアプリケーションへドラッグして起動。
-2. システム設定 → プライバシーとセキュリティ → **このまま開く**。
+1. 上のダウンロードリンクから入手した `Fetchly.dmg` を開きます。
+2. Fetchly を「アプリケーション」にドラッグし、そこから起動します。
 
-その後 Fetchly は確認を取ってから、必要なツール（yt-dlp、QuickJS、ffmpeg、合計約 110 MB）を `~/Library/Application Support/Fetchly/bin` にダウンロードし、それぞれ SHA-256 を照合してから実行します。
+yt-dlp、QuickJS、ffmpeg のいずれかが必要になると、Fetchly は確認を取ってから `~/Library/Application Support/Fetchly/bin` にダウンロードします。ツールを実行する前に、各ダウンロードの SHA-256 チェックサムを照合します。
 
 ## 開発
 

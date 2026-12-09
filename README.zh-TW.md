@@ -20,12 +20,12 @@
 
 ## 首次開啟
 
-Fetchly 未經 Apple 公證，macOS 會攔截一次：
+GitHub 正式發布流程會使用 Developer ID 簽署 Fetchly，並在磁碟映像通過 Apple 公證後才發布。
 
-1. 開啟 `Fetchly.dmg`，把 Fetchly 拖進「應用程式」並開啟。
-2. 系統設定 → 隱私權與安全性 → **強制打開**。
+1. 開啟從上方連結下載的 `Fetchly.dmg`。
+2. 將 Fetchly 拖入「應用程式」資料夾，再從該資料夾開啟。
 
-之後 Fetchly 會先徵求同意，再把所需工具（yt-dlp、QuickJS、ffmpeg，共約 110 MB）下載到 `~/Library/Application Support/Fetchly/bin`，每個檔案都核對 SHA-256 後才執行。
+需要用到 yt-dlp、QuickJS 或 ffmpeg 時，Fetchly 會先徵求同意，再將工具下載到 `~/Library/Application Support/Fetchly/bin`。執行工具前會核對下載檔案的 SHA-256 檢查碼。
 
 ## 開發
 

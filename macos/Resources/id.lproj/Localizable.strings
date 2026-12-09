@@ -24,15 +24,15 @@
 "No downloads yet" = "Belum ada unduhan";
 "Fetchly quit while downloading. %lld paused." = "Fetchly keluar saat mengunduh. %lld dijeda.";
 "Install ffmpeg to save videos" = "Instal ffmpeg untuk menyimpan video";
-"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg menggabungkan video dan audio menjadi satu MP4 dan mengonversi audio ke MP3. Sekitar 56 MB, diperiksa dengan SHA-256. Unduhan yang menunggu akan dimulai setelah siap.";
-"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp tidak dapat membaca situs ini. Buka halaman di browser bawaan, putar video, lalu klik “Unduh video”.";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready." = "ffmpeg menggabungkan video dan audio menjadi satu MP4 dan mengonversi audio ke MP3. Fetchly memeriksa checksum SHA-256 sebelum menjalankannya. Unduhan yang menunggu akan dimulai setelah siap.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "Coba gunakan browser bawaan: pilih “Buka di browser”, putar video, lalu klik “Unduh video”.";
 "Open in Browser" = "Buka di browser";
 "Clear Finished" = "Hapus yang selesai";
 "Paste a video link above, or drop one on this window." = "Tempel tautan video di atas atau seret ke jendela ini.";
 "Paste a video link, or drop one here" = "Tempel tautan video atau seret ke sini";
 "Get" = "Ambil";
 "Three steps to your first video" = "Tiga langkah untuk video pertama Anda";
-"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly tidak menyertakan alat apa pun: alat diunduh saat pertama kali digunakan. Sekitar 55 MB untuk yt-dlp dan QuickJS, diperiksa dengan SHA-256 sebelum dijalankan.";
+"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them." = "Untuk mulai, instal yt-dlp dan QuickJS. Fetchly mengunduh kedua alat saat Anda memilih untuk menginstalnya, lalu memeriksa checksum SHA-256 sebelum menjalankannya.";
 "Install yt-dlp." = "Instal yt-dlp.";
 "Install yt-dlp" = "Instal yt-dlp";
 "Pick a quality. ffmpeg asks to install the first time you save." = "Pilih kualitas video. Saat pertama kali menyimpan video, Fetchly akan meminta Anda memasang ffmpeg.";
@@ -51,7 +51,7 @@
 "Show in Finder" = "Tampilkan di Finder";
 "Remove" = "Hapus";
 "Remove this download?" = "Hapus unduhan ini?";
-"Its partial download is deleted. A finished video stays in your folder." = "Unduhan yang belum selesai akan dihapus. Video yang sudah selesai tetap ada di folder Anda.";
+"Its partial download is deleted. A finished video stays in your folder." = "Data unduhan yang belum selesai akan dihapus. File yang sudah disimpan tetap ada di folder Anda.";
 "Open" = "Buka";
 "Copy Link" = "Salin tautan";
 "Starting…" = "Memulai…";

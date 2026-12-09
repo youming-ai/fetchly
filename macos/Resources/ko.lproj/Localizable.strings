@@ -24,15 +24,15 @@
 "No downloads yet" = "아직 다운로드가 없습니다";
 "Fetchly quit while downloading. %lld paused." = "다운로드 중 Fetchly가 종료되었습니다. %lld개가 일시 정지되었습니다.";
 "Install ffmpeg to save videos" = "동영상을 저장하려면 ffmpeg 설치";
-"ffmpeg joins video and audio into one MP4 and converts audio to MP3. About 56 MB, checked against its SHA-256. Waiting downloads start once it is ready." = "ffmpeg는 동영상과 오디오를 하나의 MP4로 합치고 오디오를 MP3로 변환합니다. 약 56MB이며 실행 전에 SHA-256으로 확인합니다. 준비되면 대기 중인 다운로드가 시작됩니다.";
-"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "yt-dlp가 이 사이트를 읽을 수 없습니다. 내장 브라우저에서 페이지를 열고 동영상을 재생한 다음 ‘동영상 저장’을 클릭하세요.";
+"ffmpeg joins video and audio into one MP4 and converts audio to MP3. Fetchly checks its SHA-256 checksum before running it. Waiting downloads start once it is ready." = "ffmpeg는 동영상과 오디오를 하나의 MP4로 합치고 오디오를 MP3로 변환합니다. Fetchly는 실행 전에 SHA-256 체크섬을 확인합니다. 준비되면 대기 중인 다운로드가 시작됩니다.";
+"yt-dlp can't read this site. Open the page in the built-in browser, play the video, then click Download Video." = "내장 브라우저를 사용해 보세요. ‘브라우저에서 열기’를 선택해 동영상을 재생한 다음 ‘동영상 저장’을 클릭하세요.";
 "Open in Browser" = "브라우저에서 열기";
 "Clear Finished" = "완료된 항목 지우기";
 "Paste a video link above, or drop one on this window." = "위에 동영상 링크를 붙여넣거나 이 창에 끌어다 놓으세요.";
 "Paste a video link, or drop one here" = "동영상 링크를 붙여넣거나 여기에 놓기";
 "Get" = "가져오기";
 "Three steps to your first video" = "첫 동영상을 저장하는 세 단계";
-"Fetchly bundles nothing, so it downloads its tools on first use. About 55 MB for yt-dlp and QuickJS, checked against their SHA-256 before they run." = "Fetchly는 도구를 포함하지 않으며 처음 사용할 때 다운로드합니다. yt-dlp와 QuickJS에 약 55MB, 실행 전에 SHA-256으로 확인합니다.";
+"To get started, install yt-dlp and QuickJS. Fetchly downloads the tools when you choose to install and checks their SHA-256 checksums before running them." = "먼저 yt-dlp와 QuickJS를 설치하세요. 설치를 선택하면 Fetchly가 도구를 다운로드하고 실행 전에 SHA-256 체크섬을 확인합니다.";
 "Install yt-dlp." = "yt-dlp를 설치하세요.";
 "Install yt-dlp" = "yt-dlp 설치";
 "Pick a quality. ffmpeg asks to install the first time you save." = "화질을 선택하세요. 처음 동영상을 저장할 때 Fetchly가 ffmpeg 설치를 안내합니다.";
@@ -51,7 +51,7 @@
 "Show in Finder" = "Finder에서 보기";
 "Remove" = "제거";
 "Remove this download?" = "이 다운로드를 제거할까요?";
-"Its partial download is deleted. A finished video stays in your folder." = "미완성 다운로드는 삭제됩니다. 완료된 동영상은 폴더에 남습니다.";
+"Its partial download is deleted. A finished video stays in your folder." = "다운로드가 끝나지 않은 데이터는 삭제됩니다. 이미 저장된 파일은 폴더에 남습니다.";
 "Open" = "열기";
 "Copy Link" = "링크 복사";
 "Starting…" = "시작 중…";
