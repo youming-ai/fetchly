@@ -10,7 +10,7 @@ Fetchly is a free, open-source **macOS app** that downloads video with [yt-dlp](
 | `macos/Sources/Fetchly/` | SwiftUI. `Store.swift` (`@MainActor @Observable`: tools, probe, queue, pause/resume, `downloads.json`), `Browser.swift` (built-in browser + stream sniffer), `Views.swift` (window, sidebar, cards, Settings, menus). |
 | `macos/Resources/<lang>.lproj/` | 13 locales; `en.lproj` is the key set, `check-localizations.sh` enforces it. |
 | `macos/scripts/` | `bundle.sh` (arm64 `.app` + `.dmg`, hardened runtime; releases sign with the Developer ID set in `SIGNING_IDENTITY`, PRs and local builds with `Fetchly Self-Signed`), `self-sign.sh` (make the self-signed identity), `import-signing-identity.sh` (CI: import the Developer ID .p12), `appcast.sh` (EdDSA-signed `appcast.xml`). |
-| `packages/web/` | TanStack Start, prerendered to one page (`routes/index.tsx`), 13 locales in `src/i18n/locales` (`Messages = typeof en`). Static assets on the Worker `fetchly` at `fetchly.um1ng.me` (`wrangler.jsonc`; URL in `.env.production`). |
+| `packages/web/` | TanStack Start, prerendered to one page (`routes/index.tsx`), 13 locales in `src/i18n/locales` (`Messages = typeof en`). Static assets on the Worker `fetchly` at `fetchly.um1ng.me` (`cloudflare.config.ts`; URL in `.env.production`). |
 
 ## How a download works
 

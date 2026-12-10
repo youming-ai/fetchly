@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build && rm -rf dist/server dist/client/pages.json",
     "preview": "vite preview --config vite.preview.config.ts",
-    "deploy": "wrangler deploy",
+    "deploy": "cf deploy ./dist/client",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,9 +21,9 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "cf": "^1.0.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vite": "^8.3.4",
-    "wrangler": "^4.156.2"
+    "vite": "^8.3.4"
   }
 }
