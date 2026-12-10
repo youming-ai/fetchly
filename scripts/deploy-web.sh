@@ -2,8 +2,8 @@
 # Cloudflare Workers Builds deploy command for the SPA Worker.
 #
 # The Workers Builds build command (`bun run build:web`) has already produced
-# packages/web/dist/client. Vite owns the build; `wrangler deploy` only uploads that
-# directory as a static-assets Worker (packages/web/wrangler.jsonc).
+# packages/web/dist/client. Vite owns the build; `cf deploy ./dist/client` only uploads that
+# directory as a static-assets Worker (packages/web/cloudflare.config.ts).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

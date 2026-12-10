@@ -34,7 +34,6 @@ bun-debug.log*
 .dev.vars
 
 .cloudflare/
-.wrangler/
 .tanstack/
 
 # Exported signing identity (the release p12 lives in GitHub secrets)
